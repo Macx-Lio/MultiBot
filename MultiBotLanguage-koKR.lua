@@ -2439,6 +2439,16 @@ MultiBot.tips.every.talent =
 "|cffff0000 재능을 켜거나 끄려면 마우스 왼쪽 버튼을 클릭하세요|r\n"..
 "|cff999999(명령 실행: 로봇)|r";
 
+-- WIPE COMMAND --
+
+MultiBot.tips.every.wipe = 
+"Wipe|cffffffff\n"..
+"봇을 죽였다가 부활시켜 완전히 초기화합니다,\n".. 
+"위치, 생명력, 마나 등 상태를 초기화하는 데 유용합니다.|r\n\n"..
+"|cffff0000왼쪽 클릭: 선택된 봇에게 wipe 명령을 보냅니다|r\n"..
+"|cff999999(실행 순서: 봇)|r";
+
+
 -- SET TALENTS -- 
 
 MultiBot.tips.every.settalent =

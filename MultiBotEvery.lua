@@ -105,10 +105,19 @@ MultiBot.addEvery = function(pFrame, pCombat, pNormal)
 		end
 	end
 	
+	-- WIPE COMMAND --
+	
+	local btnWipe = pFrame
+	.addButton("Wipe", 304, 0, "Spell_Holy_GuardianSpirit", MultiBot.tips.every.wipe)
+	.setDisable()
+	btnWipe.doLeft = function(self)
+	MultiBot.ActionToTarget("wipe", self:getName())
+	end
+	
 	-- SET TALENTS --
 
 	local btn = pFrame
-	.addButton("SetTalents", 304, 0, "inv_sword_22", MultiBot.tips.every.settalent)
+	.addButton("SetTalents", 334, 0, "inv_sword_22", MultiBot.tips.every.settalent)
 	btn:setEnable()
 	
 	btn.doLeft = function(self)

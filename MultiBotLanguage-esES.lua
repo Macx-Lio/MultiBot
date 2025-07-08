@@ -2453,6 +2453,16 @@ MultiBot.tips.every.talent =
 "|cffff0000Clic izquierdo para abrir o cerrar los talentos|r\n".. 
 "|cff999999(Execution-Order: Bot)|r";
 
+-- WIPE COMMAND --
+
+MultiBot.tips.every.wipe = 
+"Wipe|cffffffff\n"..
+"Restablece completamente el bot matándolo y resucitándolo,\n".. 
+"útil para limpiar su estado (posición, salud, maná, etc.).|r\n\n"..
+"|cffff0000Clic izquierdo: envía el comando wipe al bot seleccionado|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+
 -- SET TALENTS -- 
 
 MultiBot.tips.every.settalent =

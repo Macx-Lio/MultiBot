@@ -2452,6 +2452,15 @@ MultiBot.tips.every.talent =
 "|cffff0000鼠标左键单击打开或关闭天赋|r\n"..
 "|cff999999(执行命令: 机器人)|r";
 
+-- WIPE COMMAND --
+
+MultiBot.tips.every.wipe = 
+"Wipe|cffffffff\n"..
+"通过击杀并复活来完全重置机器人，\n".. 
+"有助于清除其状态（位置、生命值、法力值等）。|r\n\n"..
+"|cffff0000左键单击：向所选机器人发送wipe命令|r\n"..
+"|cff999999(执行顺序：Bot)|r";
+
 -- SET TALENTS -- 
 
 MultiBot.tips.every.settalent =
