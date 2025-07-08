@@ -105,7 +105,21 @@ MultiBot.addEvery = function(pFrame, pCombat, pNormal)
 		end
 	end
 	
-	-- STRATEGIES --
+	-- SET TALENTS --
+
+	local btn = pFrame
+	.addButton("SetTalents", 304, 0, "inv_sword_22", MultiBot.tips.every.settalent)
+	btn:setEnable()
+	
+	btn.doLeft = function(self)
+	MultiBot.spec:RequestList(self:getName(), self)
+	end
+	
+	btn.doRight = function(self)
+	MultiBot.spec:HideDropdown()
+	end
+	
+-- STRATEGIES --
 	
 	if(MultiBot.isInside(pNormal, "food")) then pFrame.getButton("Food").setEnable() end
 	if(MultiBot.isInside(pNormal, "loot")) then pFrame.getButton("Loot").setEnable() end
