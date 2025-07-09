@@ -3,7 +3,7 @@ MultiBotSpecUI.lua  – Extension module for the MultiBot addon by TheWarlock ak
 Adds a “Set talents” button on each bot frame and builds a dynamic dropdown list
 with all spec builds returned by the command  /w <bot> "talents spec list".
 ]]--
-local Timer = C_Timer and C_Timer or nil
+-- local Timer = C_Timer and C_Timer or nil
 local icons = MultiBot.data.iconos or {}
 -- print("[SpecUI] Icones chargées:", #icons, icons[5633] and "OK pour 5633" or "KO pour 5633")
 local defaultIcon = "Interface\\Icons\\Achievement_Reputation_08"
@@ -213,6 +213,24 @@ local specIconMap = {
   },
 }
 
+---------------------------------------------------------------------
+-- Helper TimerAfter : retail => C_Timer.After / WotLK => Frame
+---------------------------------------------------------------------
+local function TimerAfter(delay, callback)
+    if C_Timer and C_Timer.After then            -- retail / 7.0+
+        return C_Timer.After(delay, callback)
+    end                                          -- WotLK / Cata / MoP
+    local f = CreateFrame("Frame")
+    f.elapsed = 0
+    f:SetScript("OnUpdate", function(self, dt)
+        self.elapsed = self.elapsed + dt
+        if self.elapsed >= delay then
+            self:SetScript("OnUpdate", nil)
+            if callback then pcall(callback) end
+        end
+    end)
+end
+
 -- renvoie le premier champ userdata trouvé dans un wrapper
 local function unwrapFrame(obj)
     if type(obj) == "userdata" then return obj end
@@ -231,7 +249,9 @@ local MultiBot = _G["MultiBot"] or {}
 _G["MultiBot"] = MultiBot
 
 local Spec = MultiBot.spec or {}
-Spec.currentBuild = {}  -- table pour conserver la build courante de chaque bot (ex : "0-13-58")
+-- Spec.currentBuild = {}  -- table pour conserver la build courante de chaque bot (ex : "0-13-58")
+Spec.currentBuild = Spec.currentBuild or {}
+Spec.busy = false 
 MultiBot.spec = Spec
 
 -- print("[MultiBotSpecUI] chargé")
@@ -244,6 +264,9 @@ Spec.initialised = true
 Spec.pending, Spec.buttons = nil, {}
 
 function Spec:RequestList(bot, wrapper)
+    if self.busy then           -- ← nouveau
+        return                  --    on ignore le clic
+    end                         --    (on pourrait afficher un message)
     local frame = unwrapFrame(wrapper)
     if type(frame) ~= "userdata" then
         -- print("|cffff0000[SpecUI] impossible de localiser le frame du bouton|r")
@@ -377,17 +400,17 @@ function Spec:HideDropdown()
 end
 
 function Spec:BuildDropdown()
+    --------------------------------------------------------------------
+    -- 0) PROTECTION : on refuse d’ouvrir la liste si un switch est en
+    --    cours ; l’utilisateur devra attendre ~1 s que ça se termine.
+    --------------------------------------------------------------------
+    if self.busy then return end          -- ★ AJOUT ★
+
     local p       = self.pending
+    if not p or #p.specs == 0 then return end
+
     local botKey  = short(p.bot)
     local current = (Spec.currentBuild or {})[botKey]
-    -- print("|cffffff00[SpecDEBUG]|r build courante pour", botKey, "=", tostring(current))
-
-    local className = p.wrapper:getClass()
-    className = className:sub(1,1):upper() .. className:sub(2):lower()
-
-    if not p or #p.specs == 0 then
-        return
-    end
 
     --------------------------------------------------------------------
     -- 1) Fenêtre conteneur (créée une seule fois)
@@ -399,8 +422,7 @@ function Spec:BuildDropdown()
             df:SetBackdrop({
                 bgFile   = "Interface/Tooltips/UI-Tooltip-Background",
                 edgeFile = "Interface/Tooltips/UI-Tooltip-Border",
-                tile     = true,
-                tileSize = 16,
+                tile     = true, tileSize = 16,
                 edgeSize = 16,
                 insets   = { left = 4, right = 4, top = 4, bottom = 4 },
             })
@@ -409,20 +431,18 @@ function Spec:BuildDropdown()
         df:SetFrameStrata("DIALOG")
         self.dropdown = df
     end
-
     df:ClearAllPoints()
-    -- df:SetPoint("TOP", p.anchor, "TOP", 0, 0)
     df:SetPoint("TOP", p.anchor, "BOTTOM", 0, -4)
 
     --------------------------------------------------------------------
     -- 2) Construit ou recycle les boutons
     --------------------------------------------------------------------
-    local step   = 37                -- hauteur + marge
+    local step   = 37
     local needed = #p.specs
 
     while #self.buttons < needed do
         local b = CreateFrame("Button", nil, df)
-        b:RegisterForClicks("AnyUp")     -- écoute tous les boutons
+        b:RegisterForClicks("AnyUp")
         b:SetSize(32, 32)
         b:SetPushedTexture("Interface\\Buttons\\UI-Quickslot-Depress")
         b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square")
@@ -433,16 +453,17 @@ function Spec:BuildDropdown()
     for i, b in ipairs(self.buttons) do
         if i <= needed then
             local spec  = p.specs[i]
-            local build = p.builds[i]   -- "58-0-13", "14-0-57", etc.
+            local build = p.builds[i]      -- « 58-0-13 », etc.
 
             -- Positionnement
+            b:ClearAllPoints()
             if i == 1 then
                 b:SetPoint("TOP", df, "TOP", 0, -4)
             else
                 b:SetPoint("TOP", self.buttons[i-1], "BOTTOM", 0, -4)
             end
 
-            -- Icône et tooltip
+            -- Icône + tooltip
             local mode   = spec:lower():find("pvp") and "pvp" or "pve"
             local prefix = spec:match("^[^%s]+"):lower()
             local canon  = specCanonical[prefix] or prefix:gsub("^%l", string.upper)
@@ -453,53 +474,53 @@ function Spec:BuildDropdown()
 
             b:SetNormalTexture(icon)
             b:SetDisabledTexture(icon)
-            b:SetPushedTexture("Interface\\Buttons\\UI-Quickslot-Depress")
-            b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square")
             b:Show()
 
+            ----------------------------------------------------------------
+            -- 3) Gestion du clic
+            ----------------------------------------------------------------
             local bot = p.bot
             if build == current then
-                b:SetAlpha(0.5)              -- grisé visuellement
-                b:EnableMouse(true)          -- garde la souris active pour la tooltip
-                b:SetScript("OnClick", nil)  -- désactive le clic
-                -- print("|cffffff00[SpecDEBUG]|r → gris bouton #"..i, p.specs[i], "build="..build)
-			
-			else
+                -- build déjà active → bouton grisé (pas cliquable)
+                b:SetAlpha(0.5)
+                b:SetScript("OnClick", nil)
+            else
+                b:SetAlpha(1)
+                b:SetScript("OnClick", function(self, btn)
+                    if Spec.busy then return end -- ★ AJOUT ★
+                    Spec.busy = true            -- ★ AJOUT : verrou ★
 
-				b:SetAlpha(1)                -- plein opaque
-				b:EnableMouse(true)
-				b:SetScript("OnClick", function(self, btn)
-					-- print("|cffffff00[SpecDEBUG]|r OnClick détecté pour", spec, "bouton:", btn)
-				
-					-- 1) interrompt un éventuel cast / boire / manger
-					SendChatMessage("stopcasting", "WHISPER", nil, bot)
-				
-					-- 2) détermine le slot à la souris
-					local slot = (btn == "RightButton") and 2 or 1
-					-- print("|cffffff00[SpecDEBUG]|r Slot sélectionné =", slot)
-					SendChatMessage("talents switch " .. slot, "WHISPER", nil, bot)
-				
-					-- 3) Délai pour laisser le switch se faire
-					if C_Timer and C_Timer.After then
-						C_Timer.After(0.2, function()
-							SendChatMessage("talents spec " .. spec, "WHISPER", nil, bot)
-							Spec:HideDropdown()
-						end)
-					else
-						-- fallback si pas de C_Timer
-						local t = CreateFrame("Frame")
-						t.elapsed = 0
-						t:SetScript("OnUpdate", function(self, dt)
-							self.elapsed = self.elapsed + dt
-							if self.elapsed >= 0.2 then
-								SendChatMessage("talents spec " .. spec, "WHISPER", nil, bot)
-								Spec:HideDropdown()
-								self:SetScript("OnUpdate", nil)
-							end
-						end)
-					end
-				end)
-			end
+                    ----------------------------------------------------------------
+                    -- 3-a stop toute action en cours
+                    ----------------------------------------------------------------
+                    SendChatMessage("stopcasting", "WHISPER", nil, bot)
+
+                    ----------------------------------------------------------------
+                    -- 3-b switch talent-group (clic-G = 1, clic-D = 2)
+                    ----------------------------------------------------------------
+                    local slot = (btn == "RightButton") and 2 or 1
+                    SendChatMessage("talents switch " .. slot, "WHISPER", nil, bot)
+
+                    ----------------------------------------------------------------
+                    -- 3-c après 0 ,4 s → « talents spec <build> »
+                    ----------------------------------------------------------------
+                    TimerAfter(0.4, function()
+                        SendChatMessage("talents spec " .. spec, "WHISPER", nil, bot)
+                    end)
+
+                    ----------------------------------------------------------------
+                    -- 3-d après 1 ,0 s → InspectUnit() + libère verrou
+                    ----------------------------------------------------------------
+                    TimerAfter(1.0, function()
+						local unit = MultiBot.toUnit(bot)
+						if unit then
+							NotifyInspect(unit)      -- ← silencieux, pas de fenêtre Blizzard
+						end
+						Spec.busy = false
+						Spec:HideDropdown()
+					end)
+                end)
+            end
 
             b:SetScript("OnEnter", function(self)
                 GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
