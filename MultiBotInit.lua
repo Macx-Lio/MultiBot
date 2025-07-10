@@ -23,7 +23,7 @@ end
 
 -- MULTIBAR --
 
-local tMultiBar = MultiBot.addFrame("MultiBar", -262, 144, 36)
+local tMultiBar = MultiBot.addFrame("MultiBar", -322, 144, 36)
 tMultiBar:SetMovable(true)
 
 -- LEFT --

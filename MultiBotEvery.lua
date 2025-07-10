@@ -1,34 +1,40 @@
 MultiBot.addEvery = function(pFrame, pCombat, pNormal)
-	pFrame.addButton("Summon", 64, 0, "ability_hunter_beastcall", MultiBot.tips.every.summon)
+	pFrame.addButton("Autogear", 64, 0, "inv_misc_enggizmos_30", MultiBot.tips.every.autogear)
+	.doLeft = function(pButton)
+		-- Un simple whisper « autogear » au bot concerné
+		SendChatMessage("autogear", "WHISPER", nil, pButton.getName())
+	end
+	
+	pFrame.addButton("Summon", 94, 0, "ability_hunter_beastcall", MultiBot.tips.every.summon)
 	.doLeft = function(pButton)
 		MultiBot.ActionToTarget("summon", pButton.getName())
 	end
 	
-	pFrame.addButton("Uninvite", 94, 0, "inv_misc_grouplooking", MultiBot.tips.every.uninvite).doShow()
+	pFrame.addButton("Uninvite", 124, 0, "inv_misc_grouplooking", MultiBot.tips.every.uninvite).doShow()
 	.doLeft = function(pButton)
 		MultiBot.doSlash("/uninvite", pButton.getName())
 		pButton.getButton("Invite").doShow()
 		pButton.doHide()
 	end
 	
-	pFrame.addButton("Invite", 94, 0, "inv_misc_groupneedmore", MultiBot.tips.every.invite).doHide()
+	pFrame.addButton("Invite", 124, 0, "inv_misc_groupneedmore", MultiBot.tips.every.invite).doHide()
 	.doLeft = function(pButton)
 		MultiBot.doSlash("/invite", pButton.getName())
 		pButton.getButton("Uninvite").doShow()
 		pButton.doHide()
 	end
 	
-	pFrame.addButton("Food", 124, 0, "inv_drink_24_sealwhey", MultiBot.tips.every.food).setDisable()
+	pFrame.addButton("Food", 154, 0, "inv_drink_24_sealwhey", MultiBot.tips.every.food).setDisable()
 	.doLeft = function(pButton)
 		MultiBot.OnOffActionToTarget(pButton, "nc +food,?", "nc -food,?", pButton.getName())
 	end
 	
-	pFrame.addButton("Loot", 154, 0, "inv_misc_coin_16", MultiBot.tips.every.loot).setDisable()
+	pFrame.addButton("Loot", 184, 0, "inv_misc_coin_16", MultiBot.tips.every.loot).setDisable()
 	.doLeft = function(pButton)
 		MultiBot.OnOffActionToTarget(pButton, "nc +loot,?", "nc -loot,?", pButton.getName())
 	end
 	
-	pFrame.addButton("Gather", 184, 0, "trade_mining", MultiBot.tips.every.gather).setDisable()
+	pFrame.addButton("Gather", 214, 0, "trade_mining", MultiBot.tips.every.gather).setDisable()
 	.doLeft = function(pButton)
 		MultiBot.OnOffActionToTarget(pButton, "nc +gather,?", "nc -gather,?", pButton.getName())
 	end
@@ -36,7 +42,7 @@ MultiBot.addEvery = function(pFrame, pCombat, pNormal)
 	-- Selfbot is not allowed to use these Tools --
 	if(pFrame.getName() == UnitName("player")) then return end
 	
-	pFrame.addButton("Inventory", 214, 0, "inv_misc_bag_08", MultiBot.tips.every.inventory).setDisable()
+	pFrame.addButton("Inventory", 244, 0, "inv_misc_bag_08", MultiBot.tips.every.inventory).setDisable()
 	.doLeft = function(pButton)
 		if(pButton.state) then
 			MultiBot.inventory:Hide()
@@ -56,7 +62,7 @@ MultiBot.addEvery = function(pFrame, pCombat, pNormal)
 		end
 	end
 	
-	pFrame.addButton("Spellbook", 244, 0, "inv_misc_book_09", MultiBot.tips.every.spellbook).setDisable()
+	pFrame.addButton("Spellbook", 274, 0, "inv_misc_book_09", MultiBot.tips.every.spellbook).setDisable()
 	.doLeft = function(pButton)
 		if(pButton.state) then
 			MultiBot.spellbook:Hide()
@@ -76,7 +82,7 @@ MultiBot.addEvery = function(pFrame, pCombat, pNormal)
 		end
 	end
 	
-	pFrame.addButton("Talent", 274, 0, "ability_marksmanship", MultiBot.tips.every.talent).setDisable()
+	pFrame.addButton("Talent", 304, 0, "ability_marksmanship", MultiBot.tips.every.talent).setDisable()
 	.doLeft = function(pButton)
 		if(pButton.state) then
 			pButton.setDisable()
@@ -108,7 +114,7 @@ MultiBot.addEvery = function(pFrame, pCombat, pNormal)
 	-- WIPE COMMAND --
 	
 	local btnWipe = pFrame
-	.addButton("Wipe", 304, 0, "Spell_Holy_GuardianSpirit", MultiBot.tips.every.wipe)
+	.addButton("Wipe", 334, 0, "Spell_Holy_GuardianSpirit", MultiBot.tips.every.wipe)
 	.setDisable()
 	btnWipe.doLeft = function(self)
 	MultiBot.ActionToTarget("wipe", self:getName())
@@ -117,7 +123,7 @@ MultiBot.addEvery = function(pFrame, pCombat, pNormal)
 	-- SET TALENTS --
 
 	local btn = pFrame
-	.addButton("SetTalents", 334, 0, "inv_sword_22", MultiBot.tips.every.settalent)
+	.addButton("SetTalents", 364, 0, "inv_sword_22", MultiBot.tips.every.settalent)
 	btn:setEnable()
 	
 	btn.doLeft = function(self)

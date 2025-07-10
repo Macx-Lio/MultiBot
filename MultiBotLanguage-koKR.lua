@@ -2382,6 +2382,13 @@ MultiBot.tips.warrior.tank =
 
 -- EVERY --
 
+MultiBot.tips.every.autogear =
+"AutoGear|cffffffff\n"..
+"설정된 AutoGear 한계(품질/GearScore)에 따라\n"..
+"이 Bot에 자동으로 장비를 착용합니다.|r\n\n"..
+"|cffff0000왼쪽 클릭하면 AutoGear 시작|r\n"..
+"|cff999999(실행 순서: Bot)|r";
+
 MultiBot.tips.every.summon =
 "소환|cffffffff\n"..
 "이 로봇을 당신의 위치로 소환합니다.|r\n\n"..

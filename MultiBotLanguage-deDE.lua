@@ -2383,6 +2383,14 @@ MultiBot.tips.warrior.tank =
 
 -- EVERY --
 
+MultiBot.tips.every.autogear =
+"AutoGear|cffffffff\n"..
+"Rüstet diesen Bot automatisch basierend auf\n"..
+"deinen AutoGear-Grenzen (Qualität / GearScore) aus.|r\n\n"..
+"|cffff0000Linksklick, um AutoGear zu starten|r\n"..
+"|cff999999(Ausführungsreihenfolge: Bot)|r";
+
+
 MultiBot.tips.every.summon =
 "Summon|cffffffff\n"..
 "Diese Schaltfläche beschwört den Bot an deine Position.|r\n\n"..

@@ -2395,6 +2395,13 @@ MultiBot.tips.warrior.tank =
 
 -- 所有的 --
 
+MultiBot.tips.every.autogear =
+"AutoGear|cffffffff\n"..
+"根据您的 AutoGear 限制（品质 / 装备评分），自动为该 Bot 装备。|r\n\n"..
+"|cffff0000左键单击以启动 AutoGear|r\n"..
+"|cff999999(执行顺序：Bot)|r";
+
+
 MultiBot.tips.every.summon =
 "召唤 |cffffffff\n"..
 "将此机器人召唤到你的位置。|r\n\n"..
