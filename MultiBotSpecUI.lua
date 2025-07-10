@@ -3,9 +3,9 @@ MultiBotSpecUI.lua  – Extension module for the MultiBot addon by TheWarlock ak
 Adds a “Set talents” button on each bot frame and builds a dynamic dropdown list
 with all spec builds returned by the command  /w <bot> "talents spec list".
 ]]--
--- local Timer = C_Timer and C_Timer or nil
+
 local icons = MultiBot.data.iconos or {}
--- print("[SpecUI] Icones chargées:", #icons, icons[5633] and "OK pour 5633" or "KO pour 5633")
+
 local defaultIcon = "Interface\\Icons\\Achievement_Reputation_08"
 
 -- canonicalisation des petits préfixes
@@ -214,12 +214,12 @@ local specIconMap = {
 }
 
 ---------------------------------------------------------------------
--- Helper TimerAfter : retail => C_Timer.After / WotLK => Frame
+-- Helper TimerAfter
 ---------------------------------------------------------------------
 local function TimerAfter(delay, callback)
-    if C_Timer and C_Timer.After then            -- retail / 7.0+
+    if C_Timer and C_Timer.After then            
         return C_Timer.After(delay, callback)
-    end                                          -- WotLK / Cata / MoP
+    end                                          
     local f = CreateFrame("Frame")
     f.elapsed = 0
     f:SetScript("OnUpdate", function(self, dt)
@@ -249,12 +249,11 @@ local MultiBot = _G["MultiBot"] or {}
 _G["MultiBot"] = MultiBot
 
 local Spec = MultiBot.spec or {}
--- Spec.currentBuild = {}  -- table pour conserver la build courante de chaque bot (ex : "0-13-58")
-Spec.currentBuild = Spec.currentBuild or {}
-Spec.busy = false 
+Spec.currentBuild = {}  -- table pour conserver la build courante de chaque bot (ex : "0-13-58")
+-- Spec.currentBuild = Spec.currentBuild or {}
+Spec.busy = false
+Spec.pendingRefresh = nil
 MultiBot.spec = Spec
-
--- print("[MultiBotSpecUI] chargé")
 
 if Spec.initialised then
     return
@@ -264,9 +263,9 @@ Spec.initialised = true
 Spec.pending, Spec.buttons = nil, {}
 
 function Spec:RequestList(bot, wrapper)
-    if self.busy then           -- ← nouveau
+    if self.busy then
         return                  --    on ignore le clic
-    end                         --    (on pourrait afficher un message)
+    end                        
     local frame = unwrapFrame(wrapper)
     if type(frame) ~= "userdata" then
         -- print("|cffff0000[SpecUI] impossible de localiser le frame du bouton|r")
@@ -283,12 +282,12 @@ function Spec:RequestList(bot, wrapper)
         builds  = {},
     }
 
-    -- 1) on demande D’ABORD la spé courante
+    -- 1) on demande d'abord la spé courante
     SendChatMessage("talents", "WHISPER", nil, bot)
+	print(">>> TALENTS demandé à", bot)
     -- print("|cffffff00[SpecDEBUG]|r Message TALENTSenvoyé!!!!!!!!!!!!!!!!!")
 
     -- 2) on attend ~0.2s puis on enchaîne sur la liste
-    --    (on crée ou réutilise une petite frame OnUpdate)
     local t = self._timerFrame or CreateFrame("Frame")
     self._timerFrame = t
     t.elapsed = 0
@@ -313,78 +312,84 @@ local function short(name)
     return dash and name:sub(1, dash-1) or name
 end
 
----------------------------------------------------------------------------
--- Listener des whispers ---------------------------------------------------
----------------------------------------------------------------------------
-local f = CreateFrame("Frame")
-f:RegisterEvent("CHAT_MSG_WHISPER")
-f:SetScript("OnEvent", function(_, _, msg, sender)
-    -- 1) strip color codes
-    -- print("|cffffff00[SpecDEBUG]|r Raw msg: ", msg)
-    -- local clean = msg:gsub("|c%x%x%x%x%x%x%x%x",""):gsub("|r","")
+--------------------------------------------------------------
+-- Listener des whispers  (capture build & liste des specs)
+--------------------------------------------------------------
+local whisperFrame = CreateFrame("Frame")
+whisperFrame:RegisterEvent("CHAT_MSG_WHISPER")
+whisperFrame:SetScript("OnEvent", function(_, _, msg, sender)
+
+    ----------------------------------------------------------------
+    -- 1) Nettoyage basique de la ligne reçue
+    ----------------------------------------------------------------
     local clean = msg
         :gsub("|c%x%x%x%x%x%x%x%x", "")   -- codes couleur
         :gsub("|r", "")
         :gsub("\r?\n", " ")               -- retours à la ligne → espace
 
-    -- 2) Si c’est la ligne “My current talent spec is: …”
-    if clean:match("^My current talent spec is:") then
-        -- a) repère la première "("
-        local open = clean:find("%(")
-        if open then
-            -- b) repère la première ")" après
-            local close = clean:find("%)", open + 1)
-            if close then
-                -- c) extrait “14/0/57” OU même “14-0-57” avec tout ce qui est à l’intérieur
-                local inside = clean:sub(open + 1, close - 1)
-                -- d) capture les trois nombres, quel que soit le séparateur, et reformate en slash
-                local a, b, c = inside:match("(%d+)[^%d]*(%d+)[^%d]*(%d+)")
-                if a and b and c then
-                    local key = short(sender)
-                    Spec.currentBuild = Spec.currentBuild or {}
-                    -- ici on stocke toujours en tirets, pour coller au format p.builds
-                    Spec.currentBuild[key] = a .. "-" .. b .. "-" .. c
-                    -- print("|cffffff00[SpecDEBUG]|r Captured currentBuild for", key, "=", Spec.currentBuild[key])
-                else
-                    -- print("|cffff0000[SpecDEBUG]|r Impossible d’extraire le trio dans :", inside)
-                end
-            else
-                -- print("|cffff0000[SpecDEBUG]|r Parenthèse fermante introuvable dans :", clean)
+    ----------------------------------------------------------------
+    -- 2) « My current talent spec is: … (x/x/x) »
+    ----------------------------------------------------------------
+    if clean:match("^%s*My current talent spec is:") then
+        -- a) extrait ce qu’il y a entre parenthèses
+        local inside = clean:match("%(([^%)]+)%)")
+        if inside then
+            -- b) récupère les trois nombres, séparateur quelconque
+            local a, b, c = inside:match("(%d+)[^%d]*(%d+)[^%d]*(%d+)")
+            if a and b and c then
+                local key = short(sender):lower()        -- clé normalisée
+                Spec.currentBuild[key] = a.."-"..b.."-"..c
+                -- print("Captured build for", key, "=", Spec.currentBuild[key])
             end
-        else
-            -- print("|cffff0000[SpecDEBUG]|r Parenthèse ouvrante introuvable dans :", clean)
         end
-        return
+
+        ----------------------------------------------------------------
+        -- 2-bis) refresh en attente 
+        ----------------------------------------------------------------
+        if Spec.pendingRefresh and short(sender) == short(Spec.pendingRefresh) then
+            local unit = MultiBot.toUnit(sender)
+            if unit then
+                if not MultiBot.talent:IsShown() then
+                    local _, token = UnitClass(unit)
+                    MultiBot.talent.name  = sender
+                    MultiBot.talent.class = MultiBot.toClass(token)
+                end
+                TimerAfter(0.6, function()
+                    MultiBot.auto.talent = true
+                    InspectUnit(unit)
+                    if InspectFrame then HideUIPanel(InspectFrame) end
+                    TimerAfter(0.1, function()
+                        if MultiBot.talent:IsShown() then MultiBot.talent:Hide() end
+                    end)
+                end)
+            end
+            Spec.pendingRefresh = nil
+            Spec.busy           = false
+        end
+        return           -- on stoppe là pour cette ligne
     end
 
-    -- 3) IGNORE la ligne “My current talent spec is:” (sans build)
-    if clean:match("^My current talent spec is:") then
-        return
-    end
-
-    -- 4) Tout le reste du traitement (liste des specs)
+    ----------------------------------------------------------------
+    -- 3) Liste des specs : “1) Feral pve (0-60-11)” … “Total …”
+    ----------------------------------------------------------------
     local P = Spec.pending
-    if not P then
-        return
-    end
-    if short(sender) ~= short(P.bot) then
-        return
-    end
+    if not P or short(sender) ~= short(P.bot) then return end
 
-    local name = clean:match("^%d+[%.%)]?%s*([^%(]+)%s*%(")
-               or clean:match("^([^%(]+)%s*%(")
+    -- a) ligne de spec
+    local name  = clean:match("^%d+[%.%)]?%s*([^%(]+)%s*%(")
+                or clean:match("^([^%(]+)%s*%(")
     if name then
         local build = clean:match("%((%d+%-%d+%-%d+)%)")
-        tinsert(P.specs, strtrim(name))
-        tinsert(P.builds, build)
+        tinsert(P.specs,  strtrim(name))
+        tinsert(P.builds, strtrim(build))
         return
     end
 
+    -- b) ligne de fin (« Total X specs found »)
     local plain = clean:lower()
     if plain:find("total") and plain:find("spec") then
         Spec:BuildDropdown()
         Spec.pending = nil
-        return
     end
 end)
 
@@ -400,21 +405,16 @@ function Spec:HideDropdown()
 end
 
 function Spec:BuildDropdown()
-    --------------------------------------------------------------------
-    -- 0) PROTECTION : on refuse d’ouvrir la liste si un switch est en
-    --    cours ; l’utilisateur devra attendre ~1 s que ça se termine.
-    --------------------------------------------------------------------
-    if self.busy then return end          -- ★ AJOUT ★
+    -- 0) Protection
+    if self.busy then return end
 
-    local p       = self.pending
+    local p = self.pending
     if not p or #p.specs == 0 then return end
 
-    local botKey  = short(p.bot)
-    local current = (Spec.currentBuild or {})[botKey]
+local botKey  = short(p.bot):lower()   -- ← ajoute :lower()
+local current = Spec.currentBuild[botKey]
 
-    --------------------------------------------------------------------
-    -- 1) Fenêtre conteneur (créée une seule fois)
-    --------------------------------------------------------------------
+    -- 1) Fenêtre conteneur
     local df = self.dropdown
     if not df then
         df = CreateFrame("Frame", nil, UIParent)
@@ -434,12 +434,8 @@ function Spec:BuildDropdown()
     df:ClearAllPoints()
     df:SetPoint("TOP", p.anchor, "BOTTOM", 0, -4)
 
-    --------------------------------------------------------------------
-    -- 2) Construit ou recycle les boutons
-    --------------------------------------------------------------------
-    local step   = 37
-    local needed = #p.specs
-
+    -- 2) Boutons --------------------------------------------------------
+    local step, needed = 37, #p.specs
     while #self.buttons < needed do
         local b = CreateFrame("Button", nil, df)
         b:RegisterForClicks("AnyUp")
@@ -450,12 +446,13 @@ function Spec:BuildDropdown()
         table.insert(self.buttons, b)
     end
 
-    for i, b in ipairs(self.buttons) do
+    local alreadyMarked = false
+	for i, b in ipairs(self.buttons) do
         if i <= needed then
-            local spec  = p.specs[i]
-            local build = p.builds[i]      -- « 58-0-13 », etc.
+            local spec  = p.specs[i]      -- « Balance pve »
+            local build = p.builds[i]     -- « 58-0-13 »
 
-            -- Positionnement
+            -- positionnement
             b:ClearAllPoints()
             if i == 1 then
                 b:SetPoint("TOP", df, "TOP", 0, -4)
@@ -463,7 +460,7 @@ function Spec:BuildDropdown()
                 b:SetPoint("TOP", self.buttons[i-1], "BOTTOM", 0, -4)
             end
 
-            -- Icône + tooltip
+            -- icône & tooltip
             local mode   = spec:lower():find("pvp") and "pvp" or "pve"
             local prefix = spec:match("^[^%s]+"):lower()
             local canon  = specCanonical[prefix] or prefix:gsub("^%l", string.upper)
@@ -476,48 +473,63 @@ function Spec:BuildDropdown()
             b:SetDisabledTexture(icon)
             b:Show()
 
-            ----------------------------------------------------------------
-            -- 3) Gestion du clic
-            ----------------------------------------------------------------
+            -- 3) CLIC -----------------------------------------------------
             local bot = p.bot
-            if build == current then
-                -- build déjà active → bouton grisé (pas cliquable)
-                b:SetAlpha(0.5)
-                b:SetScript("OnClick", nil)
+			    local buildNum   = (build   and strtrim(build))   or ""
+				local currentNum = (current and strtrim(current)) or ""
+				if (not alreadyMarked) and build == current then
+				alreadyMarked = true
+				b:SetAlpha(0.4)
+				local tex = b:GetNormalTexture()
+				if tex and tex.SetDesaturated then tex:SetDesaturated(true) end
+				b:SetScript("OnClick", nil)
             else
                 b:SetAlpha(1)
                 b:SetScript("OnClick", function(self, btn)
-                    if Spec.busy then return end -- ★ AJOUT ★
-                    Spec.busy = true            -- ★ AJOUT : verrou ★
+                    if Spec.busy then return end
+                    Spec.busy = true
 
-                    ----------------------------------------------------------------
-                    -- 3-a stop toute action en cours
-                    ----------------------------------------------------------------
+                    -- a) stopcasting
                     SendChatMessage("stopcasting", "WHISPER", nil, bot)
 
-                    ----------------------------------------------------------------
-                    -- 3-b switch talent-group (clic-G = 1, clic-D = 2)
-                    ----------------------------------------------------------------
+                    -- b) switch talent-group (G = 1, D = 2)
                     local slot = (btn == "RightButton") and 2 or 1
                     SendChatMessage("talents switch " .. slot, "WHISPER", nil, bot)
 
-                    ----------------------------------------------------------------
-                    -- 3-c après 0 ,4 s → « talents spec <build> »
-                    ----------------------------------------------------------------
+                    -- c) 0,4 s plus tard → talents spec <nom>
                     TimerAfter(0.4, function()
                         SendChatMessage("talents spec " .. spec, "WHISPER", nil, bot)
                     end)
 
-                    ----------------------------------------------------------------
-                    -- 3-d après 1 ,0 s → InspectUnit() + libère verrou
-                    ----------------------------------------------------------------
-                    TimerAfter(1.0, function()
-						local unit = MultiBot.toUnit(bot)
-						if unit then
-							NotifyInspect(unit)      -- ← silencieux, pas de fenêtre Blizzard
+                    -- d) attente du whisper ou timer-secours
+                    Spec.pendingRefresh = bot
+                    Spec:HideDropdown()
+
+                    -- timer-secours 1,3 s
+					TimerAfter(1.3, function()
+						if Spec.pendingRefresh and Spec.pendingRefresh == bot then
+							local unit      = MultiBot.toUnit(bot)
+							local className = p.wrapper:getClass()           -- "Druid", "Paladin", …
+					
+							if unit then
+								if not MultiBot.talent:IsShown() then
+									MultiBot.talent.name  = bot
+									MultiBot.talent.class = className        -- déjà normalisé
+								end
+					
+								TimerAfter(0.6, function()
+									MultiBot.auto.talent = true
+									InspectUnit(unit)
+					
+									if InspectFrame then HideUIPanel(InspectFrame) end
+									TimerAfter(0.1, function()
+										if MultiBot.talent:IsShown() then MultiBot.talent:Hide() end
+									end)
+								end)
+							end
+							Spec.pendingRefresh = nil
+							Spec.busy           = false
 						end
-						Spec.busy = false
-						Spec:HideDropdown()
 					end)
                 end)
             end
