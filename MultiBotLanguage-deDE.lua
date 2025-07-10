@@ -2382,6 +2382,7 @@ MultiBot.tips.warrior.tank =
 "|cf9999999(Ausführreihenfolge: Bot)|r";
 
 -- EVERY --
+MultiBot.tips.every = {}
 
 MultiBot.tips.every.autogear =
 "AutoGear|cffffffff\n"..

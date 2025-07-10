@@ -2394,6 +2394,7 @@ MultiBot.tips.warrior.tank =
 "|cf9999999(执行命令: 机器人)|r";
 
 -- 所有的 --
+MultiBot.tips.every = {}
 
 MultiBot.tips.every.autogear =
 "AutoGear|cffffffff\n"..

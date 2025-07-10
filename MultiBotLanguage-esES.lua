@@ -2395,6 +2395,8 @@ MultiBot.tips.warrior.tank =
 
 -- EVERY --
 
+MultiBot.tips.every = {}
+
 MultiBot.tips.every.autogear =
 "AutoGear|cffffffff\n"..
 "Equipa automáticamente este Bot según\n"..
