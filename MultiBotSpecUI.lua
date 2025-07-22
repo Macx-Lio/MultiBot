@@ -547,6 +547,3 @@ local current = Spec.currentBuild[botKey]
     df:SetHeight(needed * step)
     df:Show()
 end
-
---[[ TODO - Gérer l'affichage de la spé actuelle avec le bouton talents, peut-^tre créer des éparateurs spé 1 et spé 2 pour le moment la frame
-ne montre que la spé 1]]--
