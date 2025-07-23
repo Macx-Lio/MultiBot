@@ -11,8 +11,6 @@ MultiBot:RegisterEvent("CHAT_MSG_LOOT")
 MultiBot:RegisterEvent("QUEST_COMPLETE")
 MultiBot:RegisterEvent("QUEST_LOG_UPDATE")
 MultiBot:RegisterEvent("TRADE_CLOSED")
--- GLYPHES --
-MultiBot:RegisterEvent("INSPECT_READY")
 
 MultiBot:SetPoint("BOTTOMRIGHT", 0, 0)
 MultiBot:SetSize(1, 1)
