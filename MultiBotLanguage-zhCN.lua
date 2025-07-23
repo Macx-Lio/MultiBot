@@ -2396,6 +2396,13 @@ MultiBot.tips.warrior.tank =
 
 -- 所有的 --
 
+MultiBot.tips.every.misc =
+"杂项|cffffffff\n"..
+"打开杂项操作菜单。\n"..
+"包括：Wipe、Autogear 等。|r\n\n"..
+"|cffff0000左键单击切换此菜单|r\n"..
+"|cff999999(执行顺序：系统)|r"
+
 MultiBot.tips.every.autogear =
 "自动装备|cffffffff\n"..
 "根据你的AutoGear设置（品质 / 装备评分）\n"..
@@ -2472,12 +2479,11 @@ MultiBot.tips.every.wipe =
 -- SET TALENTS -- 
 
 MultiBot.tips.every.settalent =
-"设置天赋|cffffffff\n"..
-"显示所选机器人可用的专精菜单（PvE/PvP）。\n"..
-"第二专精在40级时解锁。|r\n\n"..
-"|cffff0000左键点击：打开机器人的模板选择器|r\n"..
-"|cffff0000右键点击：关闭机器人的模板选择器|r\n"..
-"|cff999999（执行顺序：Bot）|r";
+"天赋选择|cffffffff\n"..
+"显示所选机器人可用的专业（PvE/PvP）菜单。\n"..
+"次要专业在40级解锁。|r\n\n"..
+"|cffff0000左键单击以显示/隐藏机器人天赋模板选择器|r\n"..
+"|cff999999(执行顺序：机器人)|r"
 
 MultiBot.tips.spec.dkbloodpve =
   "鲜血 – PvE|cffffffff\n"..

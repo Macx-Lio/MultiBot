@@ -2457,13 +2457,19 @@ MultiBot.tips.every.wipe =
 
 -- SET TALENTS -- 
 
+MultiBot.tips.every.misc =
+"기타|cffffffff\n"..
+"여러 가지 작업 메뉴를 엽니다.\n"..
+"Wipe, Autogear 등을 포함합니다.|r\n\n"..
+"|cffff0000왼쪽 클릭하여 이 메뉴를 토글합니다|r\n"..
+"|cff999999(실행 순서: 시스템)|r"
+
 MultiBot.tips.every.settalent =
 "특성 설정|cffffffff\n"..
-"선택한 봇의 사용 가능한 전문화(PvE/PvP) 메뉴를 표시합니다.\n"..
-"보조 전문화는 40레벨부터 해제됩니다.|r\n\n"..
-"|cffff0000좌클릭: 봇의 템플릿 선택기 열기|r\n"..
-"|cffff0000우클릭: 봇의 템플릿 선택기 닫기|r\n"..
-"|cff999999(실행 순서: 봇)|r";
+"선택된 봇의 사용 가능한 특성(PvE/PvP) 메뉴를 표시합니다.\n"..
+"보조 특성은 레벨 40에 잠금 해제됩니다.|r\n\n"..
+"|cffff0000왼쪽 클릭하여 봇의 특성 템플릿 선택기를 켜거나 끕니다|r\n"..
+"|cff999999(실행 순서: 봇)|r"
 
 MultiBot.tips.spec.dkbloodpve =
   "혈기 – PvE|cffffffff\n"..

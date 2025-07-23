@@ -1,11 +1,36 @@
 MultiBot.addEvery = function(pFrame, pCombat, pNormal)
-
-	pFrame.addButton("Autogear", 64, 0, "inv_misc_enggizmos_30", MultiBot.tips.every.autogear)
-	.doLeft = function(pButton)
-		-- Un simple whisper « autogear » au bot concerné
-		SendChatMessage("autogear", "WHISPER", nil, pButton.getName())
-	end
 	
+    -- MENU MISC --------------------------------------------
+    -- Crée un sous-frame « Misc » au-dessus du bouton
+    local tMisc = pFrame.addFrame("Misc",  64,  32)   -- 64 = même X que l'ancien Autogear, 32 = hauteur du menu
+    tMisc:Hide()
+ 
+    -- Bouton parent « Misc »
+    local btnMisc = pFrame.addButton("Misc",  64,  0, "inv_misc_enggizmos_swissarmy", MultiBot.tips.every.misc)
+    btnMisc.doLeft = function(self)
+       if tMisc:IsShown() then
+          tMisc:Hide()
+       else
+          tMisc:Show()
+       end
+    end
+ 
+    -- Sous-boutons dans le menu « Misc » (déroulant vers le haut)
+	
+	tMisc.addButton("Wipe",       0,  0, "Spell_Holy_GuardianSpirit", MultiBot.tips.every.wipe)
+    .doLeft = function(pButton)
+       MultiBot.ActionToTarget("wipe", pButton.getName())
+       tMisc:Hide()
+    end
+	
+    tMisc.addButton("Autogear",   0,   32, "inv_misc_enggizmos_30", MultiBot.tips.every.autogear)
+    .doLeft = function(pButton)
+       SendChatMessage("autogear", "WHISPER", nil, pButton.getName())
+       tMisc:Hide()
+    end
+ 
+    -- MENU MISC END-----------------------------------------
+	   
 	pFrame.addButton("Summon", 94, 0, "ability_hunter_beastcall", MultiBot.tips.every.summon)
 	.doLeft = function(pButton)
 		MultiBot.ActionToTarget("summon", pButton.getName())
@@ -112,28 +137,23 @@ MultiBot.addEvery = function(pFrame, pCombat, pNormal)
 		end
 	end
 	
-	-- WIPE COMMAND --
+	-- BOUTON SETTALENTS : toggle affichage de la barre des specs
+    local btn = pFrame
+        .addButton("SetTalents", 334, 0, "inv_sword_22", MultiBot.tips.every.settalent)
+    -- état initial : toujours désactivé (zen, pas de barre affichée au load)
+    btn:setDisable()
 	
-	local btnWipe = pFrame
-	.addButton("Wipe", 334, 0, "Spell_Holy_GuardianSpirit", MultiBot.tips.every.wipe)
-	.setDisable()
-	btnWipe.doLeft = function(self)
-	MultiBot.ActionToTarget("wipe", self:getName())
-	end
-	
-	-- SET TALENTS --
-
-	local btn = pFrame
-	.addButton("SetTalents", 364, 0, "inv_sword_22", MultiBot.tips.every.settalent)
-	btn:setEnable()
-	
-	btn.doLeft = function(self)
-	MultiBot.spec:RequestList(self:getName(), self)
-	end
-	
-	btn.doRight = function(self)
-	MultiBot.spec:HideDropdown()
-	end
+    btn.doLeft = function(self)
+      -- si le dropdown existe et est visible → on le ferme
+      if MultiBot.spec.dropdown and MultiBot.spec.dropdown:IsShown() then
+        MultiBot.spec:HideDropdown()
+        self:setDisable()
+      else
+        -- sinon on envoie la requête au bot, et on active le bouton
+        MultiBot.spec:RequestList(self:getName(), self)
+        self:setEnable()
+      end
+    end	
 	
 -- STRATEGIES --
 	

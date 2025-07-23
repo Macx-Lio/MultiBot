@@ -11,6 +11,9 @@ MultiBot:RegisterEvent("CHAT_MSG_LOOT")
 MultiBot:RegisterEvent("QUEST_COMPLETE")
 MultiBot:RegisterEvent("QUEST_LOG_UPDATE")
 MultiBot:RegisterEvent("TRADE_CLOSED")
+-- GLYPHES --
+MultiBot:RegisterEvent("INSPECT_READY")
+
 MultiBot:SetPoint("BOTTOMRIGHT", 0, 0)
 MultiBot:SetSize(1, 1)
 MultiBot:Show()
@@ -2565,6 +2568,13 @@ MultiBot.tips.warrior.tank =
 
 MultiBot.tips.every = {}
 
+MultiBot.tips.every.misc =
+"Miscellaneous|cffffffff\n"..
+"Opens the menu of miscellaneous actions.\n"..
+"Includes: Wipe, Autogear, etc.|r\n\n"..
+"|cffff0000Left-click to toggle this menu|r\n"..
+"|cff999999(Execution order: System)|r"
+
 MultiBot.tips.every.autogear =
 "AutoGear|cffffffff\n"..
 "Automatically equips this Bot based on\n"..
@@ -2641,12 +2651,11 @@ MultiBot.tips.every.wipe =
  -- SET TALENTS --
  
 MultiBot.tips.every.settalent =
-"Set-Talents|cffffffff\n"..
+"Set Talents|cffffffff\n"..
 "Displays a menu of available specializations (PvE/PvP) for the selected bot.\n"..
 "Secondary specialization unlocks at level 40.|r\n\n"..
-"|cffff0000Left-click to open the bot's template selector|r\n"..
-"|cffff0000Right-click to close the bot's template selector|r\n"..
-"|cff999999(Execution order: Bot)|r";
+"|cffff0000Left-click to toggle the bot's talent template selector|r\n"..
+"|cff999999(Execution order: Bot)|r"
  
 -- DeathKnight
 MultiBot.tips.spec.dkbloodpve =

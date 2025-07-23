@@ -2416,6 +2416,13 @@ MultiBot.tips.warrior.tank =
 
 -- EVERY --
 
+MultiBot.tips.every.misc =
+"Divers|cffffffff\n"..
+"Ouvre le menu des actions diverses.\n"..
+"Comprend : Wipe, Autogear, etc.|r\n\n"..
+"|cffff0000Clic gauche pour afficher/masquer ce menu|r\n"..
+"|cff999999(Ordre d'exécution : Système)|r"
+
 MultiBot.tips.every.autogear =
 "AutoGear|cffffffff\n"..
 "Équipe automatiquement ce Bot en fonction\n"..
@@ -2492,12 +2499,11 @@ MultiBot.tips.every.wipe =
 -- SET Talents --
 
 MultiBot.tips.every.settalent =
-"Set-Talents|cffffffff\n"..
-"Affiche un menu des spécialisations (PvE/PvP) disponibles pour le bot sélectionné.\n"..
-"La spécialisation secondaire est débloquée à partir du niveau 40.|r\n\n"..
-"|cffff0000Clic gauche pour ouvrir le sélécteur de templatesdu bot|r\n"..
-"|cffff0000Clic droit pour fermer le sélécteur de templatesdu bot|r\n"..
-"|cff999999(Ordre d'exécution : Bot)|r";
+"Sélection des talents|cffffffff\n"..
+"Affiche un menu des spécialisations disponibles (PvE/PvP) pour le bot sélectionné.\n"..
+"La spécialisation secondaire se débloque au niveau 40.|r\n\n"..
+"|cffff0000Clic gauche pour afficher/masquer le sélecteur de modèles de talents du bot|r\n"..
+"|cff999999(Ordre d'exécution : Bot)|r"
 
 -- DeathKnight
 MultiBot.tips.spec.dkbloodpve =

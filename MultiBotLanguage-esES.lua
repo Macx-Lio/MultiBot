@@ -2394,6 +2394,14 @@ MultiBot.tips.warrior.tank =
 "|cf9999999(Execution-Order: Bot)|r";
 
 -- EVERY --
+
+MultiBot.tips.every.misc =
+"Misceláneo|cffffffff\n"..
+"Abre el menú de acciones misceláneas.\n"..
+"Incluye: Wipe, Autogear, etc.|r\n\n"..
+"|cffff0000Clic izquierdo para mostrar/ocultar este menú|r\n"..
+"|cff999999(Orden de ejecución: Sistema)|r"
+
 MultiBot.tips.every.autogear =
 "AutoGear|cffffffff\n"..
 "Equipa automáticamente este Bot según\n"..
@@ -2471,12 +2479,11 @@ MultiBot.tips.every.wipe =
 -- SET TALENTS -- 
 
 MultiBot.tips.every.settalent =
-"Asignar talentos|cffffffff\n"..
-"Muestra un menú con las especializaciones disponibles (PvE/PvP) para el bot seleccionado.\n"..
-"La especialización secundaria se desbloquea a partir del nivel 40.|r\n\n"..
-"|cffff0000Clic izquierdo para abrir el selector de plantillas del bot|r\n"..
-"|cffff0000Clic derecho para cerrar el selector de plantillas del bot|r\n"..
-"|cff999999(Orden de ejecución: Bot)|r";
+"Seleccionar talentos|cffffffff\n"..
+"Muestra un menú de especializaciones disponibles (PvE/PvP) para el bot seleccionado.\n"..
+"La especialización secundaria se desbloquea al nivel 40.|r\n\n"..
+"|cffff0000Clic izquierdo para alternar el selector de plantillas de talentos del bot|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r"
 
 MultiBot.tips.spec.dkbloodpve =
   "Sangre – PvE|cffffffff\n"..

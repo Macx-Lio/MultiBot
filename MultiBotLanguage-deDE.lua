@@ -2383,6 +2383,20 @@ MultiBot.tips.warrior.tank =
 
 -- EVERY --
 
+MultiBot.tips.every.misc =
+"Sonstiges|cffffffff\n"..
+"Öffnet das Menü für verschiedene Aktionen.\n"..
+"Enthält: Wipe, Autogear usw.|r\n\n"..
+"|cffff0000Linksklick zum Ein-/Ausblenden dieses Menüs|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r"
+
+MultiBot.tips.every.autogear =
+"Auto-Ausrüstung|cffffffff\n"..
+"Rüstet diesen Bot automatisch aus basierend auf\n"..
+"deinen AutoGear-Grenzen (Qualität / GearScore).|r\n\n"..
+"|cffff0000Linksklick zum Starten der Auto-Ausrüstung|r\n"..
+"|cff999999(Ausführungsreihenfolge: Bot)|r"
+
 MultiBot.tips.every.summon =
 "Summon|cffffffff\n"..
 "Diese Schaltfläche beschwört den Bot an deine Position.|r\n\n"..
@@ -2452,12 +2466,11 @@ MultiBot.tips.every.wipe =
 -- SET TALENTS -- 
 
 MultiBot.tips.every.settalent =
-"Talente festlegen|cffffffff\n"..
-"Zeigt ein Menü der verfügbaren Spezialisierungen (PvE/PvP) für den ausgewählten Bot.\n"..
-"Die Zweitspezialisierung wird ab Stufe 40 freigeschaltet.|r\n\n"..
-"|cffff0000Linksklick, um die Hauptspezialisierung festzulegen|r\n"..
-"|cffff0000Rechtsklick, um die Zweitspezialisierung festzulegen|r\n"..
-"|cff999999(Ausführungsreihenfolge: Bot)|r";
+"Talente auswählen|cffffffff\n"..
+"Zeigt ein Menü der verfügbaren Spezialisierungen (PvE/PvP) für den ausgewählten Bot an.\n"..
+"Die sekundäre Spezialisierung wird auf Stufe 40 freigeschaltet.|r\n\n"..
+"|cffff0000Linksklick, um den Talentvorlagen-Selektor des Bots ein-/auszublenden|r\n"..
+"|cff999999(Ausführungsreihenfolge: Bot)|r"
 
 MultiBot.tips.spec.dkbloodpve =
   "Blut – PvE|cffffffff\n"..
