@@ -103,7 +103,231 @@ MultiBot.addWarlock = function(pFrame, pCombat, pNormal)
 			pButton.getButton("Dps").setDisable()
 		end
 	end
+
+	-- CURSES --
 	
+	local btnCurses = pFrame.addButton("CursesSelect", -120, 0,
+					"ability_warlock_avoidance",
+					MultiBot.tips.warlock.curses.master)
+	
+	local fCurses   = pFrame.addFrame("Curses", -122, 30)
+	fCurses:Hide()
+	fCurses.activeCurse = nil          -- memorize active label
+	
+	btnCurses.doLeft = function() MultiBot.ShowHideSwitch(fCurses) end
+	
+	local curseList = {
+		{"Agony",      "curse of agony",        "Spell_Shadow_CurseOfSargeras"},
+		{"Elements",   "curse of the elements", "Spell_Shadow_ChillTouch"},
+		{"Exhaustion", "curse of exhaustion",   "Spell_Shadow_GrimWard"},
+		{"Doom",       "curse of doom",         "Spell_Shadow_AuraOfDarkness"},
+		{"Weakness",   "curse of weakness",     "Spell_Shadow_CurseOfMannoroth"},
+		{"Tongues",    "curse of tongues",      "Spell_Shadow_CurseOfTounges"},
+	}
+	
+	-- Generate 6 sub-buttons
+	for i,v in ipairs(curseList) do
+		local label, cmd, icon = unpack(v)
+		local b = fCurses.addButton("Curse"..label, 0, (i-1)*26, icon,
+				MultiBot.tips.warlock.curses[label:lower()])
+	
+		--   CLICK  --
+		b.doLeft = function(pButton)
+			-- 1) debug + whisper
+			--[[DEFAULT_CHAT_FRAME:AddMessage(
+				("[MB DEBUG] > %s : co +%s"):format(pButton.getName(), cmd), 0.9,0.9,0.2)]]--
+			SendChatMessage("co +"..cmd, "WHISPER", nil, pButton.getName())
+	
+			-- 2) visual aspect
+			for _,child in pairs(fCurses.buttons) do
+				if child.icon then child.icon:SetDesaturated(0) end
+			end
+			pButton.icon:SetDesaturated(1)
+			fCurses.activeCurse = label          -- we store here
+	
+			fCurses:Hide()
+		end
+	end
+	
+	-- mark active button when the menu is open
+	fCurses:SetScript("OnShow", function(self)
+		if self.activeCurse then
+			local btn = self.getButton and self:getButton("Curse"..self.activeCurse) or nil
+			if btn and btn.icon then btn.icon:SetDesaturated(1) end
+		end
+	end)
+	-- END CURSES --
+
+	-- STONES (Spellstone / Firestone) --
+	
+	local btnStones = pFrame.addButton("StonesSelect", -150, 0,
+					"inv_misc_orb_05",
+					MultiBot.tips.warlock.stones.master)
+	
+	local fStones = pFrame.addFrame("Stones", -152, 30)
+	fStones:Hide()
+	fStones.activeStone = nil
+	
+	btnStones.doLeft = function()  MultiBot.ShowHideSwitch(fStones) end
+	
+	-- Handles buttons
+	local stoneButtons = {}
+	
+	local stoneList = {
+		{"Spellstone", "spellstone", "inv_misc_gem_amethyst_02"},
+		{"Firestone",  "firestone",  "inv_ammo_firetar"},
+	}
+	
+	-- Helper : desaturate icons
+	local function UpdateStoneIcons(active)
+		for label, b in pairs(stoneButtons) do
+			if b.icon then
+				b.icon:SetDesaturated(label == active)   -- true if actif, else false
+			end
+		end
+	end
+	
+	for i, v in ipairs(stoneList) do
+		local label, cmd, icon = unpack(v)
+		local b = fStones.addButton("Stone"..label, 0, (i-1)*26, icon,
+									MultiBot.tips.warlock.stones[label:lower()])
+		stoneButtons[label] = b     -- we store here
+	
+		-- LEFT Click => activate
+		b.doLeft = function(pButton)
+			--[[DEFAULT_CHAT_FRAME:AddMessage(
+				("[MB DEBUG] > %s : nc +%s"):format(pButton.getName(), cmd), 0.9,0.9,0.2)]]--
+	
+			SendChatMessage("nc +"..cmd, "WHISPER", nil, pButton.getName())
+	
+			fStones.activeStone = label
+			UpdateStoneIcons(label)
+			fStones:Hide()
+		end
+	
+		-- RIGHT Click => desactivate
+		b.doRight = function(pButton)
+			--[[DEFAULT_CHAT_FRAME:AddMessage(
+				("[MB DEBUG] > %s : nc -%s"):format(pButton.getName(), cmd), 0.9,0.5,0.5)]]--
+	
+			SendChatMessage("nc -" .. cmd, "WHISPER", nil, pButton.getName())
+	
+			if fStones.activeStone == label then
+				fStones.activeStone = nil
+			end
+			UpdateStoneIcons(fStones.activeStone)
+			fStones:Hide()
+		end
+	end
+	
+	-- Gray the stone already active at login
+	for _, v in ipairs(stoneList) do
+		local label, cmd = v[1], v[2]
+		if MultiBot.isInside(pNormal, cmd) then
+			fStones.activeStone = label
+			break
+		end
+	end
+	UpdateStoneIcons(fStones.activeStone)
+	
+	-- Reflects the current status each time it is opened
+	fStones:SetScript("OnShow", function(self)
+		UpdateStoneIcons(self.activeStone)
+	end)
+	
+	-- FIN STONES --
+
+	-- PETS --
+	
+	-- 1) Parent button: one notch to the left of “Stones” 
+	local btnPets = pFrame.addButton(
+		"PetsSelect", -180, 0,
+		"ability_druid_forceofnature",       -- icon
+		MultiBot.tips.warlock.pets.master
+	)
+	
+	-- 2) Drop-down subframe
+	local fPets = pFrame.addFrame("Pets", -182, 30)
+	fPets:Hide()
+	fPets.activePet = nil          -- stores the active daemon
+	btnPets.doLeft = function()  MultiBot.ShowHideSwitch(fPets)  end
+	
+	-- 3) Table of the five pets
+	local petList = {
+		{"Imp",       "imp",       "spell_shadow_summonimp"},
+		{"Voidwalker","voidwalker","spell_shadow_summonvoidwalker"},
+		{"Succubus",  "succubus",  "spell_shadow_summonsuccubus"},
+		{"Felhunter", "felhunter", "spell_shadow_summonfelhunter"},
+		{"Felguard",  "felguard",  "spell_shadow_summonfelguard"},
+	}
+	
+	-- Handles of sub-buttons stored here
+	local petButtons = {}
+	
+	-- Helper: updates icon desaturation
+	local function UpdatePetIcons(active)
+		for label, b in pairs(petButtons) do
+			if b.icon then
+				b.icon:SetDesaturated(label == active and 1 or 0)
+			end
+		end
+	end
+
+	-- 4) Creating sub-buttons
+	for i, v in ipairs(petList) do
+		local label, cmd, icon = unpack(v)
+		local b = fPets.addButton("Pet"..label, 0, (i-1)*26, icon,
+								MultiBot.tips.warlock.pets[label:lower()])
+		petButtons[label] = b   -- stores the handle
+	
+		--  LEFT CLICK => ACTIVATE the daemon (nc +pet)
+		b.doLeft = function(pButton)
+			--[[DEFAULT_CHAT_FRAME:AddMessage(
+				("[MB DEBUG] > %s : nc +%s"):format(pButton.getName(), cmd),
+				0.9, 0.9, 0.2)]]--
+	
+			SendChatMessage("nc +"..cmd, "WHISPER", nil, pButton.getName())
+	
+			fPets.activePet = label
+			UpdatePetIcons(label)
+			fPets:Hide()
+		end
+	
+		--  RIGHT CLICK  →  DISABLE the daemon (nc -pet)
+		--  (Requires a modification to the PlayerBot module to function)
+		
+		b.doRight = function(pButton)
+			--[[DEFAULT_CHAT_FRAME:AddMessage(
+				("[MB DEBUG] > %s : nc -%s"):format(pButton.getName(), cmd),
+				0.9, 0.5, 0.5)]]--
+	
+			SendChatMessage("nc -" .. cmd, "WHISPER", nil, pButton.getName())
+	
+			if fPets.activePet == label then
+				fPets.activePet = nil
+			end
+			UpdatePetIcons(fPets.activePet)
+			fPets:Hide()
+		end
+	end
+
+	-- 5) At login: gray out the already active daemon (present in pNormal)
+	for _, v in ipairs(petList) do
+		local label, cmd = v[1], v[2]
+		if MultiBot.isInside(pNormal, cmd) then
+			fPets.activePet = label
+			break
+		end
+	end
+	UpdatePetIcons(fPets.activePet)
+	
+	-- 6) Each time the menu is opened: reflects the current status
+	fPets:SetScript("OnShow", function(self)
+		UpdatePetIcons(self.activePet)
+	end)
+	
+	-- FIN PETS --
+
 	-- STRATEGIES --
 	
 	if(MultiBot.isInside(pCombat, "dps")) then pFrame.getButton("Dps").setEnable() end
