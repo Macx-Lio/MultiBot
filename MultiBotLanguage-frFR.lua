@@ -2326,7 +2326,6 @@ MultiBot.tips.warlock.pets.master =
 "Sélection de familier|cffffffff\n"..
 "Choisissez quel démon le bot doit invoquer.|r\n\n"..
 "|cffff0000Clic gauche pour appliquer|r\n"..
-"|cffff0000Clic droit pour retirer|r\n"..
 "|cff999999(Ordre d'exécution : Bot)|r";
 
 MultiBot.tips.warlock.pets.imp = 

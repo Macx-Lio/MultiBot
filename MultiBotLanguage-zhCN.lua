@@ -2926,7 +2926,6 @@ MultiBot.tips.warlock.pets.master =
 "宠物选择|cffffffff\n"..
 "选择机器人应召唤的恶魔。|r\n\n"..
 "|cffff0000左键点击应用|r\n"..
-"|cffff0000右键点击移除|r\n"..
 "|cff999999(执行顺序：机器人)|r";
 
 MultiBot.tips.warlock.pets.imp = 

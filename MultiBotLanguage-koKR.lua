@@ -2296,7 +2296,6 @@ MultiBot.tips.warlock.pets.master =
 "소환 선택|cffffffff\n"..
 "봇이 소환할 악마를 선택합니다.|r\n\n"..
 "|cffff0000왼쪽 클릭으로 적용|r\n"..
-"|cffff0000오른쪽 클릭으로 제거|r\n"..
 "|cff999999(실행 순서: 봇)|r";
 
 MultiBot.tips.warlock.pets.imp =

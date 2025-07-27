@@ -2307,7 +2307,6 @@ MultiBot.tips.warlock.pets.master =
 "Selección de mascota|cffffffff\n"..
 "Elige qué demonio debe invocar el bot.|r\n\n"..
 "|cffff0000Clic izquierdo para aplicar|r\n"..
-"|cffff0000Clic derecho para eliminar|r\n"..
 "|cff999999(Orden de ejecución: Bot)|r";
 
 MultiBot.tips.warlock.pets.imp = 

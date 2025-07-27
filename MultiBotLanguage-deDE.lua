@@ -2295,7 +2295,6 @@ MultiBot.tips.warlock.pets.master =
 "Begleiterauswahl|cffffffff\n"..
 "Wähle, welchen Dämon der Bot beschwören soll.|r\n\n"..
 "|cffff0000Linksklick zum Auswählen|r\n"..
-"|cffff0000Rechtsklick zum Entfernen|r\n"..
 "|cff999999(Ausführungsreihenfolge: Bot)|r";
 
 MultiBot.tips.warlock.pets.imp = 

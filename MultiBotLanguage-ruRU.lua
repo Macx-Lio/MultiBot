@@ -2307,7 +2307,6 @@ MultiBot.tips.warlock.pets.master =
 "Выбор питомца|cffffffff\n"..
 "Выберите, какого демона бот должен призвать.|r\n\n"..
 "|cffff0000Левый клик, чтобы применить|r\n"..
-"|cffff0000Правый клик, чтобы убрать|r\n"..
 "|cff999999(Порядок выполнения: Бот)|r";
 
 MultiBot.tips.warlock.pets.imp =
