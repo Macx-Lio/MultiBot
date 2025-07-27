@@ -2479,6 +2479,8 @@ MultiBot.talent.wowButton(MultiBot.info.talent.Apply, -474, 966, 100, 20, 12).do
 	pButton.doHide()
 end
 
+local tApply = MultiBot.talent.buttons[ MultiBot.info.talent.Apply ]
+
 MultiBot.talent.wowButton(MultiBot.info.talent.Copy, -854, 966, 100, 20, 12)
 local copyBtn = MultiBot.talent.buttons[MultiBot.info.talent.Copy]
 
@@ -2665,6 +2667,26 @@ tTab.addFrame("Glow", 0, 0, 28, 456, 430).setAlpha(0.5).doHide()-- .addTexture("
 tTab.addTexture("Interface\\AddOns\\MultiBot\\Textures\\Background-GlyphFrame.blp")
 tTab:Hide()
 
+local parentTab4 = MultiBot.talent.frames["Tab4"]   -- alias
+
+-- Bouton “Apply Glyphs” – créé **une seule fois** :
+gApply = parentTab4.wowButton("Apply Glyphs", 0, 0, 100, 20, 12)
+gApply:ClearAllPoints()
+gApply:SetPoint("TOPRIGHT", parentTab4, "TOPRIGHT", -20, -20)
+gApply:SetFrameLevel(parentTab4:GetFrameLevel() + 10)
+gApply:Hide()          -- invisible till no modif
+gApply:SetScript("OnClick", function()
+    local ids = {}
+    for i = 1, 6 do
+        ids[i] = parentTab4.frames["Socket"..i].item or 0
+    end
+    local payload = "glyph equip " .. table.concat(ids, " ")
+    DEFAULT_CHAT_FRAME:AddMessage("|cff66ccff[DBG]|r " ..
+        (MultiBot.talent.name or "?") .. " : " .. payload)
+    SendChatMessage(payload, "WHISPER", nil, MultiBot.talent.name)
+    gApply:Hide()
+end)
+
 -- GLYPH:SOCKET1 --
 
 -- Level 15
@@ -2737,6 +2759,7 @@ local tTab = MultiBot.talent.addFrame("Tab5", -900, 461, 28, 96, 24)
 tTab.addTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_Tab.blp")
 tTab.wowButton("Talents", -2, 6, 92, 17, 11)
 .doLeft = function(pButton)
+	if gApply then gApply:Hide() end
     -- Update UI
     MultiBot.talent.setText("Title", MultiBot.doReplace(MultiBot.info.talent.Title, "NAME", MultiBot.talent.name))
     MultiBot.talent.texts["Points"]:Show()
@@ -2753,6 +2776,7 @@ tTab.addTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_Tab.blp")
 tTab.wowButton("Glyphs", -2, 6, 92, 17, 11)
 
 .doLeft = function(pButton)
+	if gApply then gApply:Hide() end
     -- UI
     MultiBot.talent.setText("Title", "|cffffff00" .. MultiBot.info.glyphsglyphsfor .. " |r" .. (MultiBot.talent.name or "?"))
     MultiBot.talent.texts["Points"]:Hide()
@@ -3115,6 +3139,7 @@ function MultiBot.talent.setTalentsCustom()
     MultiBot.talent.frames["Tab2"]:Show()
     MultiBot.talent.frames["Tab3"]:Show()
     MultiBot.talent.frames["Tab4"]:Hide()   -- glyphs
+	if gApply then gApply:Hide() end
 	copyBtn:doHide()
     MultiBot.talent.doState()
     MultiBot.talent:Show()
@@ -3199,10 +3224,17 @@ initFrame:SetScript("OnEvent", function(self, event, name)
     end
 end)
 
--- 4) Forward declaration of the Apply button to make it accessible to the handler
-local gApply
+-- Send true if a least a glyph socket are filled
+local function HasPendingGlyph()
+    for i = 1, 6 do
+        if parentTab4.frames["Socket"..i].item ~= 0 then
+            return true
+        end
+    end
+    return false
+end
 
--- 4.1 -- Oups i drag the wrong glyph
+-- 4) Oups i drag the wrong glyph
 local function ClearGlyphSocket(socketFrame)
     socketFrame.item = 0          -- plus d’ID enregistré
 
@@ -3215,10 +3247,14 @@ local function ClearGlyphSocket(socketFrame)
         btn.glyphID = nil
         btn:Show()          -- on laisse le bouton visible pour un futur drop
     end
-    -- on laisse Overlay et Glow visibles (slot “vide”)
 
-    -- bouton Apply ré-apparaît puisqu’il y a une modification
-    if gApply then gApply:Show() end
+    if gApply then
+	   if HasPendingGlyph() then
+	      gApply:Show()
+	   else
+	      gApply:Hide()
+	    end
+	end	
 end
 
 -- 5) Shared drag/click handler
@@ -3299,10 +3335,10 @@ end
     gApply:Show()
 end
 
--- 6) Create the Apply button
-gApply = MultiBot.talent.wowButton("Apply Glyphs", -474, 966, 100, 20, 12)
-gApply:Hide()  -- Always hidden until a modification is made
-gApply:SetScript("OnClick", function()
+--[[-- 6) Create the Apply button
+	gApply = MultiBot.talent.wowButton("Apply Glyphs", -474, 966, 100, 20, 12)
+	gApply:Hide()  -- Always hidden until a modification is made
+	gApply:SetScript("OnClick", function()
     -- 1) Collect the 6 IDs (0 if slot is empty)
     local ids = {}
     for i = 1, 6 do
@@ -3321,13 +3357,13 @@ gApply:SetScript("OnClick", function()
 
     -- 4) Hide the button again until the next modification
     gApply:Hide()
-end)
+end)]]--
 
 -- 7) Prepare Tab4 for custom mode
 function MultiBot.talent.showCustomGlyphs()
     MultiBot.talent.texts["Points"]:Hide()
     for i=1,3 do MultiBot.talent.frames["Tab"..i]:Hide() end
-    local parentTab4 = MultiBot.talent.frames["Tab4"]
+    -- local parentTab4 = MultiBot.talent.frames["Tab4"]
     parentTab4:Show()
 
     for i=1,6 do
@@ -3415,6 +3451,7 @@ function MultiBot.talent.showCustomGlyphs()
 end 
     gApply:Hide()
 	if copyBtn then copyBtn:doHide() end
+	if tApply then tApply:Hide() end
     MultiBot.talent.setText("Title", "|cffffff00" .. MultiBot.info.glyphscustomglyphsfor .. " |r" .. (MultiBot.talent.name or "?"))
 end
 
