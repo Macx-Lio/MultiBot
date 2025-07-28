@@ -369,6 +369,27 @@ MultiBot:SetScript("OnEvent", function()
 		end
 		
 		if(string.sub(arg1, 1, 12) == "Bot roster: ") then
+        -- ------------------------------------------------------------
+        -- SECURITY : wait to MultiBar construction
+        -- ------------------------------------------------------------
+        if not (MultiBot.frames and MultiBot.frames["MultiBar"]
+                and MultiBot.frames["MultiBar"].frames
+                and MultiBot.frames["MultiBar"].frames["Units"]) then
+            -- we retry 0,1 s later
+            local df = CreateFrame("Frame")
+            df.t = 0
+            df:SetScript("OnUpdate", function(self, elapsed)
+                self.t = self.t + elapsed
+                if self.t > 0.1 then
+                    self:SetScript("OnUpdate", nil)
+                    if MultiBot.handler and MultiBot.handler["CHAT_MSG_SYSTEM"] then
+                        MultiBot.handler["CHAT_MSG_SYSTEM"](arg1)
+                    end
+                end
+            end)
+            return
+        end
+		
 			local tLocClass, tClass, tLocRace, tRace, tSex, tName = GetPlayerInfoByGUID(UnitGUID("player"))
 			tClass = MultiBot.toClass(tClass)
 			
@@ -586,6 +607,78 @@ MultiBot:SetScript("OnEvent", function()
 	-- CHAT:WHISPER --
 	
 	if(event == "CHAT_MSG_WHISPER") then
+    
+		-- Glyphs start
+		local rawMsg, author = arg1, arg2
+		--[[-- debug d’entrée
+		DEFAULT_CHAT_FRAME:AddMessage(
+		"|cff00ff00[DBG]|r CHAT_MSG_WHISPER reçu from="..
+		tostring(author).." msg="..tostring(rawMsg)
+		)]]--
+	
+		if MultiBot.awaitGlyphs and author == MultiBot.awaitGlyphs then
+			--[[DEFAULT_CHAT_FRAME:AddMessage("|cff66ccff[DBG]|r Section GLYPHS start")]]--
+	
+			-- On ne traite que les réponses commençant par "Glyphs:" ou "No glyphs"
+			if not rawMsg:match("^[Gg]lyphs:") and not rawMsg:match("^[Nn]o glyphs") then
+				DEFAULT_CHAT_FRAME:AddMessage("|cff66ccff[ERROR]|r Ignored non-glyphs msg")
+				return
+			end
+	
+			-- On extrait tout ce qui suit "Glyphs:"
+			local rest = rawMsg:match("^[Gg]lyphs:%s*(.*)") or ""
+			local ids = {}
+	
+			if rest:lower():match("^no glyphs") then
+				-- pas de glyphe → on met 6 zéros
+				for i = 1, 6 do ids[i] = 0 end
+			else
+				-- on récupère directement chaque ID depuis les liens cliquables
+				for id in rest:gmatch("|Hitem:(%d+):") do
+					table.insert(ids, tonumber(id))
+				end
+				-- on complète si moins de 6
+				for i = #ids + 1, 6 do
+					ids[i] = 0
+				end
+			end
+	
+			--[[DEFAULT_CHAT_FRAME:AddMessage(
+			"|cff66ccff[DBG]|r IDs extraits : "..table.concat(ids, ",")
+			)]]--
+	
+			-- On stocke cette liste pour le rafraîchissement
+			MultiBot.receivedGlyphs = MultiBot.receivedGlyphs or {}
+			MultiBot.receivedGlyphs[author] = {}
+	
+			-- Détermination du type Major/Minor et remplissage
+			local unit = MultiBot.toUnit(author)
+			local _, cf = UnitClass(unit or "player")
+			local classKey = (cf == "DEATHKNIGHT")
+							and "DeathKnight"
+							or cf:sub(1,1)..cf:sub(2):lower()
+			local glyphDB = MultiBot.data.talent.glyphs[classKey] or {}
+	
+			-- Mappage des sockets
+			local map = { 1, 2, 5, 6, 4, 3 }
+			for idx, id in ipairs(ids) do
+				local sock = map[idx]                    -- n° de socket cible
+				local typ  = (glyphDB.Major and glyphDB.Major[id]) and "Major" or "Minor"
+				MultiBot.receivedGlyphs[author][sock] = { id = id, type = typ }
+			end
+	
+			-- Si l'onglet Glyphes est ouvert, on force son rafraîchissement
+			local tab4 = MultiBot.talent.frames["Tab4"]
+			if tab4 and tab4:IsShown() then
+				--[[DEFAULT_CHAT_FRAME:AddMessage("|cff66ccff[DBG]|r Refresh FillDefaultGlyphs")]]--
+				MultiBot.FillDefaultGlyphs()
+			end
+	
+			MultiBot.awaitGlyphs = nil
+			return
+		end
+		-- END GLYPHES --
+	
 		if(MultiBot.auto.release == true) then
 			-- Graveyard not ready to talk Bot in the chinese Version --
 			if(arg1 == "在墓地见我") then
