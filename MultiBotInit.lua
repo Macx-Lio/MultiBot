@@ -1205,129 +1205,1168 @@ end
 
 local tRight = tMultiBar.addFrame("Right", 34, 2, 32)
 
--- QUEST --
+-- QUESTS MENU --
+-- flags par défaut
+MultiBot._lastIncMode  = "WHISPER"
+MultiBot._lastCompMode = "WHISPER"
+MultiBot._lastAllMode       = "WHISPER"
+MultiBot._awaitingQuestsAll = false
+MultiBot._buildingAllQuests = false
+MultiBot._blockOtherQuests = false
+-- MultiBot.BotQuestsAll       = MultiBot.BotQuestsAll or {}
 
-local tButton = tRight.addButton("Quests", 0, 0, "inv_misc_book_07", MultiBot.tips.quests.master)
-tButton.doRight = function(pButton)
-	local tEntries, tQuests = GetNumQuestLogEntries()
-	local tFrame = pButton.parent.frames["Quests"]
-	local tIndex = 0
-	local tShow = 1
-	
-	for key, value in pairs(tFrame.buttons) do value:Hide() end
-	for key, value in pairs(tFrame.texts) do value:Hide() end
-	table.wipe(tFrame.buttons)
-	table.wipe(tFrame.texts)
-	tFrame.buttons = {}
-	tFrame.texts = {}
-	
-	tFrame.limit = 0
-	tFrame.from = 1
-	tFrame.to = 10
-	
-	tFrame.addButton("Browse", 0, 300, "Interface\\AddOns\\MultiBot\\Icons\\filter_browse.blp", "")
-	.doLeft = function(pButton)
-		local tFrom = pButton.parent.from + 10
-		local tTo = pButton.parent.to + 10
-		
-		if(tFrom > pButton.parent.limit) then
-			tFrom = 1
-			tTo = 10
-		end
-		
-		if(tTo > pButton.parent.limit) then
-			tTo = pButton.parent.limit
-		end
-		
-		for i = 1, pButton.parent.limit do
-			if(i < tFrom or i > tTo) then
-				pButton.parent.buttons["Quest" .. i]:Hide()
-				pButton.parent.texts["Title" .. i]:Hide()
-			else
-				pButton.parent.buttons["Quest" .. i]:Show()
-				pButton.parent.texts["Title" .. i]:Show()
-			end
-		end
-		
-		tFrame.from = tFrom
-		tFrame.to = tTo
-		
-		pButton.setPoint(0, ((tTo - 1)%10 + 1) * 30)
-	end
-	
-	for i = 1, tEntries do
-		local tLink = GetQuestLink(i)
-		local tTitle, tLevel, tGroup, tHeader, tCollapsed, tComplete = GetQuestLogTitle(i)
-		
-		if(tCollapsed == nil) then
-			tFrame.limit = tFrame.limit + 1
-			
-			local tAmount = 0
-			local tButton = tFrame.addButton("Quest" .. tFrame.limit, 0, tIndex * 30, "inv_misc_note_01", tLink)
-			tButton.link = tLink
-			tButton.id = i
-			
-			tButton.doRight = function(pButton)
-				if(GetNumRaidMembers() > 0) then
-					SendChatMessage("drop " .. pButton.link, "RAID")
-				elseif(GetNumPartyMembers() > 0) then
-					SendChatMessage("drop " .. pButton.link, "PARTY")
-				end
-				
-				SelectQuestLogEntry(pButton.id)
-				SetAbandonQuest()
-				AbandonQuest()
-			end
-			
-			tButton.doLeft = function(pButton)
-				SelectQuestLogEntry(pButton.id)
-				QuestLogPushQuest()
-			end
-			
-			if(GetNumRaidMembers() > 0) then
-				for n = 1, 40 do
-					if(IsUnitOnQuest(i, "raid" .. n)) then tAmount = tAmount + 1 end
-				end
-			elseif(GetNumPartyMembers() > 0) then
-				for n = 1, 4 do
-					if(IsUnitOnQuest(i, "party" .. n)) then tAmount = tAmount + 1 end
-				end
-			end
-			
-			local tText = tFrame.addText("Title" .. tFrame.limit, "[" .. tAmount .. "] " .. tTitle, "BOTTOMLEFT", 30, tIndex * 30 + 14, 12)
-			
-			if(tShow >= tFrame.from and tShow <= tFrame.to) then
-				tButton:Show()
-				tText:Show()
-			else
-				tButton:Hide()
-				tText:Hide()
-			end
-			
-			tShow = tShow + 1
-			tIndex = (tIndex + 1)%10
-		end
-	end
-	
-	if(tFrame.limit > 10)
-	then tFrame.buttons["Browse"]:Show()
-	else tFrame.buttons["Browse"]:Hide()
-	end
-end
-tButton.doLeft = function(pButton)
-	if(MultiBot.ShowHideSwitch(pButton.parent.frames["Quests"])) then pButton.doRight(pButton) end
-end
+-- HIDDEN TOOLTIP TO CATCH LOC --
+local LocalizeQuestTooltip = CreateFrame("GameTooltip", "MB_LocalizeQuestTooltip", UIParent, "GameTooltipTemplate")
+LocalizeQuestTooltip:SetOwner(UIParent, "ANCHOR_NONE")
 
-local tQuests = tRight.addFrame("Quests", -2, 64)
+local function GetLocalizedQuestName(questID)
+    LocalizeQuestTooltip:ClearLines()
+    -- construit une hyperlink quest:<ID>
+    LocalizeQuestTooltip:SetHyperlink("quest:"..questID)
+    -- lit la première ligne du tooltip
+    local textObj = _G["MB_LocalizeQuestTooltipTextLeft1"]
+    return (textObj and textObj:GetText()) or tostring(questID)
+end
+-- END HIDDEN TOOLTIP --
+
+-- MAIN BUTTON --
+local tButton = tRight.addButton("Quests Menu", 0, 0,
+                                 "achievement_quests_completed_06",
+                                 MultiBot.tips.quests.main)
+local tQuestMenu = tRight.addFrame("QuestMenu", -2, 64)
+tQuestMenu:Hide()
+tButton.doLeft  = function(p) MultiBot.ShowHideSwitch(p.parent.frames["QuestMenu"]) end
+tButton.doRight = tButton.doLeft
+-- END MAIN BUTTON --
+
+-- BUTTON Accept * -- 
+tQuestMenu.addButton("AcceptAll", 0, 30,
+                     "inv_misc_note_02", MultiBot.tips.quests.accept)
+.doLeft = function() MultiBot.ActionToGroup("accept *") end
+-- END BUTTON Accept * -- 
+
+-- POP-UP Frame for Quests --
+local tQuests = CreateFrame("Frame", "MB_QuestPopup", UIParent)
+tQuests:SetSize(370, 460)
+tQuests:SetPoint("CENTER")
+tQuests:SetFrameStrata("DIALOG")
+tQuests:SetBackdrop({
+    bgFile   = "Interface\\DialogFrame\\UI-DialogBox-Background",
+    edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+    tile     = true, tileSize = 32, edgeSize = 16,
+    insets   = { left = 4, right = 4, top = 4, bottom = 4 }
+})
+tQuests:EnableMouse(true)
+tQuests:SetMovable(true)
+tQuests:RegisterForDrag("LeftButton")
+tQuests:SetScript("OnDragStart", tQuests.StartMoving)
+tQuests:SetScript("OnDragStop",  tQuests.StopMovingOrSizing)
 tQuests:Hide()
 
-local tAccpet = tQuests.addFrame("Accept", 0, -30, 28)
-tAccpet:Show()
+-- bouton X
+local close = CreateFrame("Button", nil, tQuests, "UIPanelCloseButton")
+close:SetPoint("TOPRIGHT", -2, -2)
 
-tAccpet.addButton("Accept", 0, 0, "inv_misc_note_02", MultiBot.tips.quests.accept)
-.doLeft = function(pButton)
-	MultiBot.ActionToGroup("accept *")
+-- barre de titre
+local title = tQuests:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+title:SetPoint("TOP", 0, -10)
+title:SetText("Quêtes du personnage")
+
+-- ScrollFrame + ScrollBar
+local scrollFrame = CreateFrame("ScrollFrame", "MB_QuestScroll", tQuests, "UIPanelScrollFrameTemplate")
+scrollFrame:SetPoint("TOPLEFT", 14, -38)
+scrollFrame:SetPoint("BOTTOMRIGHT", -30, 14)
+
+local content = CreateFrame("Frame", nil, scrollFrame)
+content:SetWidth(1)              -- largeur auto
+scrollFrame:SetScrollChild(content)
+-- END POP-UP Frame for “Quests” --
+
+-- BUTTON Quests --
+local tListBtn = tQuestMenu.addButton("Quests", 0, -30,
+                                      "inv_misc_book_07", MultiBot.tips.quests.master)
+-- requis par MultiBotHandler
+tRight.buttons["Quests"] = tListBtn
+
+-- helpers
+local function ClearContent()
+    for _, child in ipairs({content:GetChildren()}) do
+        child:Hide()
+        child:SetParent(nil)
+    end
 end
+
+local function MemberNamesOnQuest(questIndex)
+    local names = {}
+    if GetNumRaidMembers() > 0 then
+        for n = 1, 40 do
+            local unit = "raid"..n
+            if UnitExists(unit) and IsUnitOnQuest(questIndex, unit) then
+                local name = UnitName(unit)          -- ← récupère juste le nom
+                if name then table.insert(names, name) end
+            end
+        end
+    elseif GetNumPartyMembers() > 0 then
+        for n = 1, 4 do
+            local unit = "party"..n
+            if UnitExists(unit) and IsUnitOnQuest(questIndex, unit) then
+                local name = UnitName(unit)
+                if name then table.insert(names, name) end
+            end
+        end
+    end
+    return names
+end
+
+-- CLIC DROIT : génère et rafraichit la liste
+tListBtn.doRight = function()
+    ClearContent()
+
+    local entries = GetNumQuestLogEntries()
+    local lineHeight, y = 24, -4
+
+    for i = 1, entries do
+        local link  = GetQuestLink(i)
+        local questID = tonumber(link and link:match("|Hquest:(%d+):"))
+        local title, level, _, header, collapsed = GetQuestLogTitle(i)
+
+        if collapsed == nil then                               -- entrée réelle
+            local line = CreateFrame("Frame", nil, content)
+            line:SetSize(300, lineHeight)
+            line:SetPoint("TOPLEFT", 0, y)
+
+            -- icône
+            local icon = line:CreateTexture(nil, "ARTWORK")
+            icon:SetTexture("Interface\\Icons\\inv_misc_note_01")
+            icon:SetSize(20, 20)
+            icon:SetPoint("LEFT")
+
+            -- lien de quête en SimpleHTML
+            local html = CreateFrame("SimpleHTML", nil, line)
+            html:SetSize(260, 20)
+            html:SetPoint("LEFT", 24, 0)
+            html:SetFontObject("GameFontNormal")
+            html:SetText(link:gsub("%[", "|cff00ff00["):gsub("%]", "]|r"))
+            html:SetHyperlinksEnabled(true)
+
+            -- Tooltip
+            html:SetScript("OnHyperlinkEnter", function(self, linkData, fullLink)
+                GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+                GameTooltip:SetHyperlink(fullLink)
+
+                -- Ajoute les objectifs de la quête
+                local numObj = GetNumQuestLeaderBoards(i)
+                if numObj and numObj > 0 then
+                    for k = 1, numObj do
+                        local txtObj, objType, finished = GetQuestLogLeaderBoard(k, i)
+                        if txtObj then
+                            local r, g, b = finished and 0.5 or 1, finished and 0.5 or 1, finished and 0.5 or 1
+                            GameTooltip:AddLine("• "..txtObj, r, g, b)
+                        end
+                    end
+                end
+
+                -- Liste des membres/bots sur la quête
+                local members = MemberNamesOnQuest(i)
+                if #members > 0 then
+                    GameTooltip:AddLine(" ", 1, 1, 1)
+                    GameTooltip:AddLine("Groupe :", 0.8, 0.8, 0.8)
+                    for _, n in ipairs(members) do GameTooltip:AddLine("- "..n) end
+                end
+
+                GameTooltip:Show()
+            end)
+            html:SetScript("OnHyperlinkLeave", function() GameTooltip:Hide() end)
+
+            -- CLIC SUR LE LIEN DE LA QUETE
+            html:SetScript("OnHyperlinkClick", function(self, linkData, link, button)
+                if link:match("|Hquest:") then
+                    local questIDClicked = tonumber(link:match("|Hquest:(%d+):"))
+                    -- Retrouver l'index de la quête dans le journal
+                    for idx = 1, GetNumQuestLogEntries() do
+                        local qLink = GetQuestLink(idx)
+                        if qLink and tonumber(qLink:match("|Hquest:(%d+):")) == questIDClicked then
+                            SelectQuestLogEntry(idx)
+                            if button == "RightButton" then
+                                if GetNumRaidMembers() > 0 then
+                                    SendChatMessage("drop "..qLink, "RAID")
+                                elseif GetNumPartyMembers() > 0 then
+                                    SendChatMessage("drop "..qLink, "PARTY")
+                                end
+                                SetAbandonQuest()
+                                AbandonQuest()
+                            else
+                                QuestLogPushQuest()
+                            end
+                            break
+                        end
+                    end
+                end
+            end)
+
+            y = y - lineHeight
+        end
+    end
+    content:SetHeight(-y + 4)   -- hauteur totale des lignes
+    scrollFrame:SetVerticalScroll(0)  -- remonter en haut
+end
+
+-- CLIC GAUCHE : show/hide la fenêtre
+tListBtn.doLeft = function()
+    if tQuests:IsShown() then
+        tQuests:Hide()
+    else
+        tQuests:Show()
+        tListBtn.doRight()
+    end
+end
+
+-- END BUTTON QUESTS --
+
+-- BUTTON QUESTS INCOMPLETED with sub buttons --
+-- Table de stockage
+MultiBot.BotQuestsIncompleted = {}  -- [botName] = { [questID]=questName, ... }
+
+-- Popup Liste des quêtes du bot
+local tBotPopup = CreateFrame("Frame", "MB_BotQuestPopup", UIParent)
+tBotPopup:SetSize(360, 400)
+tBotPopup:SetPoint("CENTER")
+tBotPopup:SetFrameStrata("DIALOG")
+tBotPopup:SetBackdrop({
+    bgFile   = "Interface\\DialogFrame\\UI-DialogBox-Background",
+    edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+    tile     = true, tileSize = 32, edgeSize = 16,
+    insets   = { left = 4, right = 4, top = 4, bottom = 4 }
+})
+tBotPopup:EnableMouse(true)
+tBotPopup:SetMovable(true)
+tBotPopup:RegisterForDrag("LeftButton")
+tBotPopup:SetScript("OnDragStart", tBotPopup.StartMoving)
+tBotPopup:SetScript("OnDragStop",  tBotPopup.StopMovingOrSizing)
+tBotPopup:Hide()
+
+local closeBtn = CreateFrame("Button", nil, tBotPopup, "UIPanelCloseButton")
+closeBtn:SetPoint("TOPRIGHT", -2, -2)
+
+local header = tBotPopup:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+header:SetPoint("TOP", 0, -10)
+header:SetText(MultiBot.tips.quests.incomplist)
+
+local scroll = CreateFrame("ScrollFrame", "MB_BotQuestScroll", tBotPopup, "UIPanelScrollFrameTemplate")
+scroll:SetPoint("TOPLEFT", 14, -38)
+scroll:SetPoint("BOTTOMRIGHT", -30, 14)
+
+local contentBot = CreateFrame("Frame", nil, scroll)
+contentBot:SetWidth(1)
+scroll:SetScrollChild(contentBot)
+
+MultiBot.tBotPopup = tBotPopup
+
+local function ClearBotContent()
+    for _, child in ipairs({ contentBot:GetChildren() }) do
+        child:Hide()
+        child:SetParent(nil)
+    end
+end
+
+local function BuildBotQuestList(botName)
+    ClearBotContent()
+    local quests = MultiBot.BotQuestsIncompleted[botName] or {}
+    local y = -4
+    for id, name in pairs(quests) do
+        local line = CreateFrame("Frame", nil, contentBot)
+        line:SetSize(300, 24)
+        line:SetPoint("TOPLEFT", 0, y)
+
+        local icon = line:CreateTexture(nil, "ARTWORK")
+        icon:SetTexture("Interface\\Icons\\inv_misc_note_02")
+        icon:SetSize(20,20)
+        icon:SetPoint("LEFT")
+
+        local locName = GetLocalizedQuestName(id) or name
+        local link = ("|cff00ff00|Hquest:%s:0|h[%s]|h|r"):format(id, locName)
+        local html = CreateFrame("SimpleHTML", nil, line)
+        html:SetSize(260, 20)
+        html:SetPoint("LEFT", 24, 0)
+        html:SetFontObject("GameFontNormal")
+        html:SetText(link)
+        html:SetHyperlinksEnabled(true)
+        html:SetScript("OnHyperlinkEnter", function(self, linkData, link)
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetHyperlink(link)
+            GameTooltip:Show()
+        end)
+        html:SetScript("OnHyperlinkLeave", function() GameTooltip:Hide() end)
+
+        y = y - 24
+    end
+    contentBot:SetHeight(-y + 4)
+    scroll:SetVerticalScroll(0)
+end
+
+MultiBot.BuildBotQuestList = BuildBotQuestList
+
+-- Reconstruit la popup en mode GROUP on agrège toutes les quêtes
+local function BuildAggregatedQuestList()
+    ClearBotContent()
+
+    -- Construit la table id { name = ..., bots = { … } }
+    local questMap = {}
+    for botName, quests in pairs(MultiBot.BotQuestsIncompleted) do
+        for id, name in pairs(quests) do
+            local locName = GetLocalizedQuestName(id) or name
+            if not questMap[id] then
+                questMap[id] = { name = locName, bots = {} }
+            end
+            table.insert(questMap[id].bots, botName)
+        end
+    end
+
+    -- 2Affiche chaque quête puis la ligne des bots
+    local y = -4
+    for id, data in pairs(questMap) do
+        -- ligne quête
+        local lineQ = CreateFrame("Frame", nil, contentBot)
+        lineQ:SetSize(300, 24)
+        lineQ:SetPoint("TOPLEFT", 0, y)
+
+        -- icône
+        local icon = lineQ:CreateTexture(nil, "ARTWORK")
+        icon:SetTexture("Interface\\Icons\\inv_misc_note_02")
+        icon:SetSize(20,20)
+        icon:SetPoint("LEFT")
+
+        -- lien cliquable
+        local link = ("|cff00ff00|Hquest:%s:0|h[%s]|h|r"):format(id, data.name)
+        local htmlQ = CreateFrame("SimpleHTML", nil, lineQ)
+        htmlQ:SetSize(260, 20)
+        htmlQ:SetPoint("LEFT", 24, 0)
+        htmlQ:SetFontObject("GameFontNormal")
+        htmlQ:SetText(link)
+        htmlQ:SetHyperlinksEnabled(true)
+        htmlQ:SetScript("OnHyperlinkEnter", function(self, linkData, link)
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetHyperlink(link)
+            GameTooltip:Show()
+        end)
+        htmlQ:SetScript("OnHyperlinkLeave", function() GameTooltip:Hide() end)
+
+        y = y - 24
+
+        -- ligne bots
+        local lineB = CreateFrame("Frame", nil, contentBot)
+        lineB:SetSize(300, 16)
+        lineB:SetPoint("TOPLEFT", 0, y)
+
+        local botLine = lineB:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        botLine:SetPoint("LEFT", 24, 0)
+        botLine:SetText(MultiBot.tips.quests.botsword.. table.concat(data.bots, ", "))
+
+        y = y - 16
+    end
+
+    contentBot:SetHeight(-y + 4)
+    scroll:SetVerticalScroll(0)
+end
+
+-- Expose la fonction pour l’appeler depuis le handler
+MultiBot.BuildAggregatedQuestList = BuildAggregatedQuestList
+
+-- Bouton principal + deux sous-boutons pour choisir /p ou /w
+local btnIncomp = tQuestMenu.addButton("BotQuestsIncomp", 0, 90,
+    "Interface\\Icons\\INV_Misc_Bag_22",
+    MultiBot.tips.quests.incompleted)
+
+local btnGroup = tQuestMenu.addButton("BotQuestsIncompGroup", 31, 90,
+                                        "Interface\\Icons\\INV_Crate_08",
+                                        MultiBot.tips.quests.sendpartyraid)
+btnGroup:doHide()
+
+local btnWhisper = tQuestMenu.addButton("BotQuestsIncompWhisper", 61, 90,
+                                          "Interface\\Icons\\INV_Crate_08",
+                                          MultiBot.tips.quests.sendwhisp)
+btnWhisper:doHide()
+
+local function SendIncomp(method)
+
+MultiBot._awaitingQuestsAll = false
+	MultiBot._lastIncMode = method
+    if method == "WHISPER" then
+        local bot = UnitName("target")
+        if not bot or not UnitIsPlayer("target") then
+            UIErrorsFrame:AddMessage(MultiBot.tips.quests.questcomperror, 1, 0.2, 0.2, 1)
+            return
+        end
+        -- reset juste pour ce bot
+        MultiBot.BotQuestsIncompleted[bot] = {}
+        -- envoi en whisper ciblé
+        MultiBot.ActionToTarget("quests incompleted", bot)
+        -- popup + liste pour ce bot
+        tBotPopup:Show()
+        ClearBotContent()
+        MultiBot.TimerAfter(0.5, function() BuildBotQuestList(bot) end)
+    else
+        -- reset global
+        MultiBot.BotQuestsIncompleted = {}
+        MultiBot.ActionToGroup("quests incompleted")
+        -- popup
+        tBotPopup:Show()
+        ClearBotContent()
+    end
+end
+
+btnIncomp.doLeft = function()
+    if btnGroup:IsShown() then
+        btnGroup:doHide()
+        btnWhisper:doHide()
+    else
+        btnGroup:doShow()
+        btnWhisper:doShow()
+    end
+end
+
+btnGroup.doLeft   = function() SendIncomp("GROUP")   end
+btnWhisper.doLeft = function() SendIncomp("WHISPER") end
+
+-- Expose pour le handler
+tRight.buttons["BotQuestsIncomp"]        = btnIncomp
+tRight.buttons["BotQuestsIncompGroup"]   = btnGroup
+tRight.buttons["BotQuestsIncompWhisper"] = btnWhisper
+-- END BUTTON quests incompleted --
+
+
+-- BUTTON  COMPLETEDQUESTS --
+-- Table de stockage pour les quêtes terminées du bot
+MultiBot.BotQuestsCompleted = {}  -- [botName] = { [questID]=questName, ... }
+
+-- 2) Pop-up Liste des quêtes terminées du bot
+local tBotCompPopup = CreateFrame("Frame", "MB_BotQuestCompPopup", UIParent)
+tBotCompPopup:SetSize(360, 400)
+tBotCompPopup:SetPoint("CENTER")
+tBotCompPopup:SetFrameStrata("DIALOG")
+tBotCompPopup:SetBackdrop({
+    bgFile   = "Interface\\DialogFrame\\UI-DialogBox-Background",
+    edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+    tile     = true, tileSize = 32, edgeSize = 16,
+    insets   = { left = 4, right = 4, top = 4, bottom = 4 }
+})
+tBotCompPopup:EnableMouse(true)
+tBotCompPopup:SetMovable(true)
+tBotCompPopup:RegisterForDrag("LeftButton")
+tBotCompPopup:SetScript("OnDragStart", tBotCompPopup.StartMoving)
+tBotCompPopup:SetScript("OnDragStop",  tBotCompPopup.StopMovingOrSizing)
+tBotCompPopup:Hide()
+
+local closeBtn2 = CreateFrame("Button", nil, tBotCompPopup, "UIPanelCloseButton")
+closeBtn2:SetPoint("TOPRIGHT", -2, -2)
+
+local header2 = tBotCompPopup:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+header2:SetPoint("TOP", 0, -10)
+header2:SetText(MultiBot.tips.quests.complist)
+
+local scroll2 = CreateFrame("ScrollFrame", "MB_BotQuestCompScroll", tBotCompPopup, "UIPanelScrollFrameTemplate")
+scroll2:SetPoint("TOPLEFT", 14, -38)
+scroll2:SetPoint("BOTTOMRIGHT", -30, 14)
+
+local contentComp = CreateFrame("Frame", nil, scroll2)
+contentComp:SetWidth(1)
+scroll2:SetScrollChild(contentComp)
+
+MultiBot.tBotCompPopup = tBotCompPopup
+
+local function ClearCompContent()
+    for _, child in ipairs({ contentComp:GetChildren() }) do
+        child:Hide()
+        child:SetParent(nil)
+    end
+end
+
+-- Build pour un seul bot
+local function BuildBotCompletedList(botName)
+    ClearCompContent()
+    local quests = MultiBot.BotQuestsCompleted[botName] or {}
+    local y = -4
+    for id, name in pairs(quests) do
+        local line = CreateFrame("Frame", nil, contentComp)
+        line:SetSize(300, 24)
+        line:SetPoint("TOPLEFT", 0, y)
+
+        local icon = line:CreateTexture(nil, "ARTWORK")
+        icon:SetTexture("Interface\\Icons\\inv_misc_note_02")
+        icon:SetSize(20,20)
+        icon:SetPoint("LEFT")
+
+        local locName = GetLocalizedQuestName(id) or name
+        local link = ("|cff00ff00|Hquest:%s:0|h[%s]|h|r"):format(id, locName)
+        local html = CreateFrame("SimpleHTML", nil, line)
+        html:SetSize(260, 20)
+        html:SetPoint("LEFT", 24, 0)
+        html:SetFontObject("GameFontNormal")
+        html:SetText(link)
+        html:SetHyperlinksEnabled(true)
+        html:SetScript("OnHyperlinkEnter", function(self, linkData, link)
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetHyperlink(link)
+            GameTooltip:Show()
+        end)
+        html:SetScript("OnHyperlinkLeave", function() GameTooltip:Hide() end)
+
+        y = y - 24
+    end
+    contentComp:SetHeight(-y + 4)
+    scroll2:SetVerticalScroll(0)
+end
+MultiBot.BuildBotCompletedList = BuildBotCompletedList
+
+-- Build agrégé pour le groupe
+local function BuildAggregatedCompletedList()
+    ClearCompContent()
+
+    -- On agrège les quêtes terminées de tous les bots
+    local questMap = {}
+    for botName, quests in pairs(MultiBot.BotQuestsCompleted) do
+        for id, name in pairs(quests) do
+            local locName = GetLocalizedQuestName(id) or name
+            if not questMap[id] then
+                questMap[id] = { name = locName, bots = {} }
+            end
+            table.insert(questMap[id].bots, botName)
+        end
+    end
+
+    -- On affiche
+    local y = -4
+    for id, data in pairs(questMap) do
+        -- ligne quête
+        local lineQ = CreateFrame("Frame", nil, contentComp)
+        lineQ:SetSize(300, 24)
+        lineQ:SetPoint("TOPLEFT", 0, y)
+
+        local icon = lineQ:CreateTexture(nil, "ARTWORK")
+        icon:SetTexture("Interface\\Icons\\inv_misc_note_02")
+        icon:SetSize(20, 20)
+        icon:SetPoint("LEFT")
+
+        local link = ("|cff00ff00|Hquest:%s:0|h[%s]|h|r"):format(id, data.name)
+        local htmlQ = CreateFrame("SimpleHTML", nil, lineQ)
+        htmlQ:SetSize(260, 20)
+        htmlQ:SetPoint("LEFT", 24, 0)
+        htmlQ:SetFontObject("GameFontNormal")
+        htmlQ:SetText(link)
+        htmlQ:SetHyperlinksEnabled(true)
+        htmlQ:SetScript("OnHyperlinkEnter", function(self, linkData, link)
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetHyperlink(link)
+            GameTooltip:Show()
+        end)
+        htmlQ:SetScript("OnHyperlinkLeave", function() GameTooltip:Hide() end)
+
+        y = y - 24
+
+        -- ligne bots
+        local lineB = CreateFrame("Frame", nil, contentComp)
+        lineB:SetSize(300, 16)
+        lineB:SetPoint("TOPLEFT", 0, y)
+
+        local botLine = lineB:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        botLine:SetPoint("LEFT", 24, 0)
+        botLine:SetText(MultiBot.tips.quests.botsword .. table.concat(data.bots, ", "))
+
+        y = y - 16
+    end
+
+    contentComp:SetHeight(-y + 4)
+    scroll2:SetVerticalScroll(0)
+end
+
+-- expose la fonction pour le handler
+MultiBot.BuildAggregatedCompletedList = BuildAggregatedCompletedList
+
+-- Les boutons
+local btnComp = tQuestMenu.addButton("BotQuestsComp", 0, 60,
+    "Interface\\Icons\\INV_Misc_Bag_20",
+    MultiBot.tips.quests.completed)
+
+local btnCompGroup = tQuestMenu.addButton("BotQuestsCompGroup", 31, 60,
+    "Interface\\Icons\\INV_Crate_09",
+    MultiBot.tips.quests.sendpartyraid)
+btnCompGroup:doHide()
+
+local btnCompWhisper = tQuestMenu.addButton("BotQuestsCompWhisper", 61, 60,
+    "Interface\\Icons\\INV_Crate_09",
+    MultiBot.tips.quests.sendwhisp)
+btnCompWhisper:doHide()
+
+local function SendComp(method)
+MultiBot._awaitingQuestsAll = false
+    MultiBot._lastCompMode = method
+    if method == "WHISPER" then
+        local bot = UnitName("target")
+        if not bot or not UnitIsPlayer("target") then
+			UIErrorsFrame:AddMessage(MultiBot.tips.quests.questcomperror, 1, 0.2, 0.2, 1)
+            return
+        end
+        MultiBot.BotQuestsCompleted[bot] = {}
+        MultiBot.ActionToTarget("quests completed", bot)
+        tBotCompPopup:Show()
+        ClearCompContent()
+        MultiBot.TimerAfter(0.5, function()
+            MultiBot.BuildBotCompletedList(bot)
+        end)
+    else
+        -- GROUP
+        MultiBot.BotQuestsCompleted = {}
+        MultiBot.ActionToGroup("quests completed")
+        tBotCompPopup:Show()
+        ClearCompContent() 
+    end
+end
+
+btnComp.doLeft = function()
+    if btnCompGroup:IsShown() then
+        btnCompGroup:doHide()
+        btnCompWhisper:doHide()
+    else
+        btnCompGroup:doShow()
+        btnCompWhisper:doShow()
+    end
+end
+btnCompGroup.doLeft   = function() SendComp("GROUP")   end
+btnCompWhisper.doLeft = function() SendComp("WHISPER") end
+
+-- Expose pour le handler
+tRight.buttons["BotQuestsComp"]        = btnComp
+tRight.buttons["BotQuestsCompGroup"]   = btnCompGroup
+tRight.buttons["BotQuestsCompWhisper"] = btnCompWhisper
+-- END BUTTON  COMPLETED QUESTS --
+
+-- BUTTON TALK --
+local btnTalk = tQuestMenu.addButton("BotQuestsTalk", 0, 0,
+    "Interface\\Icons\\ability_hunter_pet_devilsaur",
+    MultiBot.tips.quests.talk)
+
+btnTalk.doLeft = function()
+    if not UnitExists("target") or UnitIsPlayer("target") then -- On vérifie qu'on cible bien un PNJ
+        UIErrorsFrame:AddMessage(MultiBot.tips.quests.talkerror, 1, 0.2, 0.2, 1)
+        return
+    end
+    MultiBot.ActionToGroup("talk") -- Envoie "talk" à tout le groupe ou raid
+end
+
+tRight.buttons["BotQuestsTalk"] = btnTalk
+-- END BUTTON TALK --
+
+-- BUTTON QUESTS ALL --
+
+-- POPUP Quests All
+local tBotAllPopup = CreateFrame("Frame", "MB_BotQuestAllPopup", UIParent)
+tBotAllPopup:SetSize(400, 440)
+tBotAllPopup:SetPoint("CENTER")
+tBotAllPopup:SetFrameStrata("DIALOG")
+tBotAllPopup:SetBackdrop({
+    bgFile   = "Interface\\DialogFrame\\UI-DialogBox-Background",
+    edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+    tile     = true, tileSize = 32, edgeSize = 16,
+    insets   = { left = 4, right = 4, top = 4, bottom = 4 }
+})
+tBotAllPopup:EnableMouse(true)
+tBotAllPopup:SetMovable(true)
+tBotAllPopup:RegisterForDrag("LeftButton")
+tBotAllPopup:SetScript("OnDragStart", tBotAllPopup.StartMoving)
+tBotAllPopup:SetScript("OnDragStop",  tBotAllPopup.StopMovingOrSizing)
+tBotAllPopup:Hide()
+
+-- On expose immédiatement pour qu'il existe dans SendAll
+MultiBot.tBotAllPopup = tBotAllPopup
+
+-- bouton X
+local closeBtnAll = CreateFrame("Button", nil, tBotAllPopup, "UIPanelCloseButton")
+closeBtnAll:SetPoint("TOPRIGHT", -2, -2)
+
+local headerAll = tBotAllPopup:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+headerAll:SetPoint("TOP", 0, -10)
+headerAll:SetText(MultiBot.tips.quests.alllist)
+
+-- ScrollFrame
+local scrollAll = CreateFrame("ScrollFrame", "MB_BotQuestAllScroll", tBotAllPopup, "UIPanelScrollFrameTemplate")
+scrollAll:SetPoint("TOPLEFT", 12, -38)
+scrollAll:SetPoint("BOTTOMRIGHT", -30, 14)
+
+local contentAll = CreateFrame("Frame", nil, scrollAll)
+contentAll:SetWidth(1)
+scrollAll:SetScrollChild(contentAll)
+tBotAllPopup.content = contentAll
+
+-- Helper pour vider le contenu
+function MultiBot.ClearAllContent()
+    for _, child in ipairs({ contentAll:GetChildren() }) do
+        child:Hide()
+        child:SetParent(nil)
+    end
+    if contentAll.text then contentAll.text:SetText("") end
+end
+
+-- Build pour un seul bot
+function MultiBot.BuildBotAllList(botName)
+    MultiBot.ClearAllContent()
+	local contentAll = MultiBot.tBotAllPopup.content
+    local quests = MultiBot.BotQuestsAll[botName] or {}
+    local y = -4
+    for _, link in ipairs(quests) do
+        local questID = tonumber(link:match("|Hquest:(%d+):"))
+        local locName = questID and GetLocalizedQuestName(questID) or link
+        local displayLink = link:gsub("%[[^%]]+%]", "|cff00ff00["..locName.."]|r")
+
+        local line = CreateFrame("Frame", nil, contentAll)
+        line:SetSize(360, 20)
+        line:SetPoint("TOPLEFT", 0, y)
+
+        local icon = line:CreateTexture(nil, "ARTWORK")
+        icon:SetTexture("Interface\\Icons\\inv_misc_note_02")
+        icon:SetSize(20,20)
+        icon:SetPoint("LEFT", 0, 0)
+
+        local html = CreateFrame("SimpleHTML", nil, line)
+        html:SetSize(320, 20); html:SetPoint("LEFT", 24, 0)
+        html:SetFontObject("GameFontNormal"); html:SetText(displayLink)
+        html:SetHyperlinksEnabled(true)
+        html:SetScript("OnHyperlinkEnter", function(self, _, link)
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetHyperlink(link)
+            GameTooltip:Show()
+        end)
+        html:SetScript("OnHyperlinkLeave", function() GameTooltip:Hide() end)
+
+        y = y - 22
+    end
+    contentAll:SetHeight(-y + 4)
+    scrollAll:SetVerticalScroll(0)
+end
+
+-- version agrégée pour le groupe
+local function BuildAggregatedAllList()
+    MultiBot.ClearAllContent()
+    local contentAll = MultiBot.tBotAllPopup.content
+    local y = -4
+
+    -- Regroupement comme avant...
+    local complete = {}
+    for bot, quests in pairs(MultiBot.BotQuestsCompleted or {}) do
+        for id, name in pairs(quests or {}) do
+            id = tonumber(id)
+            if not complete[id] then complete[id] = { name = name, bots = {} } end
+            table.insert(complete[id].bots, bot)
+        end
+    end
+
+    local incomplete = {}
+    for bot, quests in pairs(MultiBot.BotQuestsIncompleted or {}) do
+        for id, name in pairs(quests or {}) do
+            id = tonumber(id)
+            if not incomplete[id] then incomplete[id] = { name = name, bots = {} } end
+            table.insert(incomplete[id].bots, bot)
+        end
+    end
+
+    -- === Header Quêtes complètes ===
+    local header = contentAll:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+    header:SetPoint("TOPLEFT", 0, y)
+    header:SetText(MultiBot.tips.quests.compheader)
+    y = y - 28
+
+    -- Affiche toutes les quêtes complètes
+    for id, data in pairs(complete) do
+        local line = CreateFrame("Frame", nil, contentAll)
+        line:SetSize(360, 20)
+        line:SetPoint("TOPLEFT", 0, y)
+        local icon = line:CreateTexture(nil, "ARTWORK")
+        icon:SetTexture("Interface\\Icons\\inv_misc_note_02")
+        icon:SetSize(20,20); icon:SetPoint("LEFT")
+        -- local link = ("|cff00ff00|Hquest:%s:0|h[%s]|h|r"):format(id, data.name)
+		local locName = GetLocalizedQuestName(id)
+        local link = ("|cff00ff00|Hquest:%s:0|h[%s]|h|r"):format(id, locName)
+        local html = CreateFrame("SimpleHTML", nil, line)
+        html:SetSize(320, 20); html:SetPoint("LEFT", 24, 0)
+        html:SetFontObject("GameFontNormal"); html:SetText(link)
+        html:SetHyperlinksEnabled(true)
+        html:SetScript("OnHyperlinkEnter", function(self, _, l)
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetHyperlink(l); GameTooltip:Show()
+        end)
+        html:SetScript("OnHyperlinkLeave", GameTooltip_Hide)
+        y = y - 20
+
+        local botsLine = contentAll:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        botsLine:SetPoint("TOPLEFT", 24, y)
+        botsLine:SetText(MultiBot.tips.quests.botsword .. table.concat(data.bots, ", "))
+        y = y - 16
+    end
+
+    y = y - 10
+
+    -- === Header Quêtes incomplètes ===
+    local header2 = contentAll:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+    header2:SetPoint("TOPLEFT", 0, y)
+    header2:SetText(MultiBot.tips.quests.incompheader)
+    y = y - 28
+
+    -- Affiche toutes les quêtes incomplètes
+    for id, data in pairs(incomplete) do
+        local line = CreateFrame("Frame", nil, contentAll)
+        line:SetSize(360, 20)
+        line:SetPoint("TOPLEFT", 0, y)
+        local icon = line:CreateTexture(nil, "ARTWORK")
+        icon:SetTexture("Interface\\Icons\\inv_misc_note_02")
+        icon:SetSize(20,20); icon:SetPoint("LEFT")
+        -- local link = ("|cffffff00|Hquest:%s:0|h[%s]|h|r"):format(id, data.name)
+		local locName = GetLocalizedQuestName(id)
+        local link = ("|cff00ff00|Hquest:%s:0|h[%s]|h|r"):format(id, locName)
+        local html = CreateFrame("SimpleHTML", nil, line)
+        html:SetSize(320, 20); html:SetPoint("LEFT", 24, 0)
+        html:SetFontObject("GameFontNormal"); html:SetText(link)
+        html:SetHyperlinksEnabled(true)
+        html:SetScript("OnHyperlinkEnter", function(self, _, l)
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetHyperlink(l); GameTooltip:Show()
+        end)
+        html:SetScript("OnHyperlinkLeave", GameTooltip_Hide)
+        y = y - 20
+
+        local botsLine = contentAll:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        botsLine:SetPoint("TOPLEFT", 24, y)
+        botsLine:SetText(MultiBot.tips.quests.botsword .. table.concat(data.bots, ", "))
+        y = y - 16
+    end
+
+    contentAll:SetHeight(-y + 4)
+    scrollAll:SetVerticalScroll(0)
+end
+
+
+MultiBot.BuildAggregatedAllList = BuildAggregatedAllList
+
+
+-- BOUTONS All
+local btnAll = tQuestMenu.addButton("BotQuestsAll", 0, 120,
+    "Interface\\Icons\\INV_Misc_Book_09",
+    MultiBot.tips.quests.allcompleted)
+
+local btnAllGroup = tQuestMenu.addButton("BotQuestsAllGroup", 31, 120,
+    "Interface\\Icons\\INV_Misc_Book_09",
+    MultiBot.tips.quests.sendpartyraid)
+btnAllGroup:doHide()
+
+local btnAllWhisper = tQuestMenu.addButton("BotQuestsAllWhisper", 61, 120,
+    "Interface\\Icons\\INV_Misc_Book_09",
+    MultiBot.tips.quests.sendwhisp)
+btnAllWhisper:doHide()
+
+function SendAll(method)
+    MultiBot._lastAllMode = method
+    MultiBot._awaitingQuestsAll = true
+    MultiBot._blockOtherQuests = true
+    MultiBot.BotQuestsAll = {}
+    MultiBot._awaitingQuestsAllBots = {}
+
+    if method == "GROUP" then
+        for i = 1, GetNumPartyMembers() do
+            local name = UnitName("party"..i)
+            if name then MultiBot._awaitingQuestsAllBots[name] = false end
+        end
+        MultiBot.ActionToGroup("quests all")
+    elseif method == "WHISPER" then
+        local bot = UnitName("target")
+        if not bot or not UnitIsPlayer("target") then
+            UIErrorsFrame:AddMessage(MultiBot.tips.quests.questcomperror, 1, 0.2, 0.2, 1)
+            MultiBot._awaitingQuestsAll = false
+            MultiBot._blockOtherQuests = false
+            return
+        end
+        MultiBot._awaitingQuestsAllBots[bot] = false
+        MultiBot.ActionToTarget("quests all", bot)
+    end
+
+    MultiBot.tBotAllPopup:Show()
+    MultiBot.ClearAllContent()
+    local f = MultiBot.tBotAllPopup.content
+    f.text = f.text or f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    f.text:SetPoint("TOPLEFT", 8, -8)
+    f.text:SetText("Loading…")
+end
+
+btnAll.doLeft = function()
+    if btnAllGroup:IsShown() then
+        btnAllGroup:doHide()
+        btnAllWhisper:doHide()
+	else
+	    btnAllGroup:doShow()
+		btnAllWhisper:doShow()
+	end
+end
+
+btnAllGroup.doLeft   = function() SendAll("GROUP")   end
+btnAllWhisper.doLeft = function() SendAll("WHISPER") end
+
+tRight.buttons["BotQuestsAll"]        = btnAll
+tRight.buttons["BotQuestsAllGroup"]   = btnAllGroup
+tRight.buttons["BotQuestsAllWhisper"] = btnAllWhisper
+-- END BUTTON QUESTS ALL --
+
+-- BUTTONS USE GOB AND LOS --
+function MultiBot.ShowGameObjectPopup()
+
+    if MultiBot.GameObjPopup and MultiBot.GameObjPopup:IsShown() then
+        MultiBot.GameObjPopup:Hide()
+    end
+
+    -- Crée la popup
+    if not MultiBot.GameObjPopup then
+        local popup = CreateFrame("Frame", "MB_GameObjPopup", UIParent)
+        popup:SetSize(340, 340)
+        popup:SetPoint("CENTER")
+        popup:SetFrameStrata("DIALOG")
+        popup:SetBackdrop({
+            bgFile   = "Interface\\DialogFrame\\UI-DialogBox-Background",
+            edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+            tile     = true, tileSize = 32, edgeSize = 16,
+            insets   = { left = 4, right = 4, top = 4, bottom = 4 }
+        })
+        popup:EnableMouse(true)
+        popup:SetMovable(true)
+        popup:RegisterForDrag("LeftButton")
+        popup:SetScript("OnDragStart", popup.StartMoving)
+        popup:SetScript("OnDragStop",  popup.StopMovingOrSizing)
+        local close = CreateFrame("Button", nil, popup, "UIPanelCloseButton")
+        close:SetPoint("TOPRIGHT", -2, -2)
+        local title = popup:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+        title:SetPoint("TOP", 0, -10)
+        title:SetText(MultiBot.tips.quests.gobsfound)
+        -- ScrollFrame
+        local scrollFrame = CreateFrame("ScrollFrame", "MB_GameObjScroll", popup, "UIPanelScrollFrameTemplate")
+        scrollFrame:SetPoint("TOPLEFT", 14, -38)
+        scrollFrame:SetPoint("BOTTOMRIGHT", -30, 14)
+        local content = CreateFrame("Frame", nil, scrollFrame)
+        content:SetWidth(1)
+        scrollFrame:SetScrollChild(content)
+        popup.content = content
+        MultiBot.GameObjPopup = popup
+        MultiBot.GameObjPopup.scrollFrame = scrollFrame
+		
+		
+		-- Bouton "Tout copier"
+	if not popup.copyBtn then
+		local copyBtn = CreateFrame("Button", nil, popup, "UIPanelButtonTemplate")
+		copyBtn:SetSize(120, 20)
+		copyBtn:SetPoint("BOTTOMRIGHT", -40, 12)
+		copyBtn:SetText(MultiBot.tips.quests.gobselectall)
+		popup.copyBtn = copyBtn
+		copyBtn:SetScript("OnClick", function()
+			MultiBot.ShowGameObjectCopyBox()
+		end)
+	end
+    
+	end
+
+    -- Nettoie le contenu
+    local content = MultiBot.GameObjPopup.content
+    for _, child in ipairs({content:GetChildren()}) do
+        child:Hide()
+        child:SetParent(nil)
+    end
+
+    -- Affiche la liste pour chaque bot auteur
+    local y = -4
+    for bot, lines in pairs(MultiBot.LastGameObjectSearch) do
+        -- Titre bot
+        local botLine = content:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        botLine:SetPoint("TOPLEFT", 8, y)
+        botLine:SetText("Bot: |cff80ff80"..bot.."|r")
+        y = y - 18
+        -- Chaque ligne du résultat
+        for _, txt in ipairs(lines) do
+            local l = content:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
+            l:SetPoint("TOPLEFT", 24, y)
+            l:SetText(txt)
+            y = y - 16
+        end
+        y = y - 8
+    end
+    content:SetHeight(-y + 4)
+    MultiBot.GameObjPopup.scrollFrame:SetVerticalScroll(0)
+    MultiBot.GameObjPopup:Show()
+end
+
+function MultiBot.ShowGameObjectCopyBox()
+		-- Ferme la popup GameObj principale si elle est ouverte
+		if MultiBot.GameObjPopup and MultiBot.GameObjPopup:IsShown() then
+			MultiBot.GameObjPopup:Hide()
+		end
+		
+		if not MultiBot.GameObjCopyBox then
+        local box = CreateFrame("Frame", "MB_GameObjCopyBox", UIParent)
+        box:SetSize(380, 240)
+        box:SetPoint("CENTER")
+        box:SetBackdrop({
+            bgFile   = "Interface\\DialogFrame\\UI-DialogBox-Background",
+            edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+            tile     = true, tileSize = 32, edgeSize = 16,
+            insets   = { left = 4, right = 4, top = 4, bottom = 4 }
+        })
+        box:SetFrameStrata("DIALOG")
+        local close = CreateFrame("Button", nil, box, "UIPanelCloseButton")
+        close:SetPoint("TOPRIGHT", -2, -2)
+        close:SetScript("OnClick", function() box:Hide() end)
+
+        local label = box:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+        label:SetPoint("TOP", 0, -10)
+        label:SetText(MultiBot.tips.quests.gobctrlctocopy)
+
+        -- EditBox multi-ligne
+        local edit = CreateFrame("EditBox", nil, box)
+        edit:SetFontObject("ChatFontNormal")
+        edit:SetWidth(340)
+        edit:SetHeight(180)
+        edit:SetMultiLine(true)
+        edit:SetAutoFocus(true)
+        edit:EnableMouse(true)
+        edit:SetPoint("TOP", 0, -40)
+        edit:SetScript("OnEscapePressed", function(self) box:Hide() end)
+        edit:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
+        box.edit = edit
+        MultiBot.GameObjCopyBox = box
+    end
+
+    -- Génère le texte à copier
+    local text = ""
+    for bot, lines in pairs(MultiBot.LastGameObjectSearch) do
+        text = text .. ("Bot: %s\n"):format(bot)
+        for _, l in ipairs(lines) do
+            text = text .. l .. "\n"
+        end
+        text = text .. "\n"
+    end
+    MultiBot.GameObjCopyBox.edit:SetText(text)
+    MultiBot.GameObjCopyBox.edit:HighlightText()
+    MultiBot.GameObjCopyBox:Show()
+end
+
+local PROMPT
+function ShowPrompt(title, onOk, defaultText)
+    if not PROMPT then
+        PROMPT = CreateFrame("Frame", "MBUniversalPrompt", UIParent)
+        PROMPT:SetSize(260, 90)
+        PROMPT:SetPoint("CENTER")
+        PROMPT:SetBackdrop({
+            bgFile="Interface\\DialogFrame\\UI-DialogBox-Background",
+            edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",
+            tile=true, tileSize=32, edgeSize=16,
+            insets={left=4, right=4, top=4, bottom=4}
+        })
+        PROMPT:SetBackdropColor(0,0,0,0.9)
+        PROMPT:SetFrameStrata("DIALOG")
+        PROMPT:SetMovable(true)
+        PROMPT:EnableMouse(true)
+        PROMPT:RegisterForDrag("LeftButton")
+        PROMPT:SetScript("OnDragStart", PROMPT.StartMoving)
+        PROMPT:SetScript("OnDragStop",  PROMPT.StopMovingOrSizing)
+
+        local btnClose = CreateFrame("Button", nil, PROMPT, "UIPanelCloseButton")
+        btnClose:SetPoint("TOPRIGHT", -5, -5)
+        btnClose:SetScript("OnClick", function() PROMPT:Hide() end)
+
+        local e = CreateFrame("EditBox", nil, PROMPT, "InputBoxTemplate")
+        e:SetAutoFocus(true)
+        e:SetSize(200, 20)
+        e:SetTextColor(1,1,1)
+        e:SetPoint("TOP", 0, -30)
+        PROMPT.EditBox = e
+        e:SetScript("OnEscapePressed", function(self) PROMPT:Hide() end)
+
+        local ok = CreateFrame("Button", nil, PROMPT, "UIPanelButtonTemplate")
+        ok:SetSize(60, 20)
+        ok:SetPoint("BOTTOM", 0, 10)
+        ok:SetText("OK")
+        PROMPT.OkBtn = ok
+    end
+
+    if not PROMPT.Title then
+        PROMPT.Title = PROMPT:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+        PROMPT.Title:SetPoint("TOP", 0, -10)
+    end
+
+    PROMPT.Title:SetText(title or "Enter Value")
+    PROMPT:Show()
+    PROMPT.EditBox:SetText(defaultText or "")
+    PROMPT.EditBox:SetFocus()
+
+    PROMPT.OkBtn:SetScript("OnClick", function()
+        local text = PROMPT.EditBox:GetText()
+        if text and text~="" then
+            onOk(text)
+        else
+            UIErrorsFrame:AddMessage(MultiBot.tips.quests.gobsnameerror, 1, 0.2, 0.2, 1)
+            return
+        end
+        PROMPT:Hide()
+    end)
+    PROMPT.EditBox:SetScript("OnEnterPressed", function(self)
+        PROMPT.OkBtn:Click()
+    end)
+end
+
+-- BOUTON PRINCIPAL "Use Game Object"
+-- Boutons "Use Game Object"
+local btnGob = tQuestMenu.addButton("BotUseGOB", 0, 150, 
+    "Interface\\Icons\\inv_misc_spyglass_01", MultiBot.tips.quests.gobsmaster)
+
+local btnGobName = tQuestMenu.addButton("BotUseGOBName", 31, 150,
+    "Interface\\Icons\\inv_misc_note_05", MultiBot.tips.quests.gobenter)
+btnGobName:doHide()
+
+local btnGobSearch = tQuestMenu.addButton("BotUseGOBSearch", 61, 150,
+    "Interface\\Icons\\inv_misc_spyglass_02", MultiBot.tips.quests.gobsearch)
+btnGobSearch:doHide()
+
+btnGob.doLeft = function()
+    if btnGobName:IsShown() then
+        btnGobName:doHide()
+        btnGobSearch:doHide()
+    else
+        btnGobName:doShow()
+        btnGobSearch:doShow()
+    end
+end
+
+-- Sous-bouton : prompt pour le nom du GOB
+btnGobName.doLeft = function()
+    ShowPrompt(
+        MultiBot.tips.quests.gobpromptname,
+        function(gobName)
+            gobName = gobName:gsub("^%s+", ""):gsub("%s+$", "")
+            if gobName == "" then
+                UIErrorsFrame:AddMessage(MultiBot.tips.quests.goberrorname , 1, 0.2, 0.2, 1)
+                return
+            end
+            local bot = UnitName("target")
+            if not bot or not UnitIsPlayer("target") then
+                UIErrorsFrame:AddMessage(MultiBot.tips.quests.gobselectboterror, 1, 0.2, 0.2, 1)
+                return
+            end
+            SendChatMessage("u " .. gobName, "WHISPER", nil, bot)
+        end
+    )
+end
+
+-- Sous-bouton envoi la commande "los" à tout le groupe
+btnGobSearch.doLeft = function()
+    MultiBot.ActionToGroup("los")
+end
+
+-- Register dans le handler MultiBot si besoin
+tRight.buttons["BotUseGOB"]      = btnGob
+tRight.buttons["BotUseGOBName"]  = btnGobName
+tRight.buttons["BotUseGOBSearch"]= btnGobSearch
+-- END NEW QUESTS --
 
 -- DRINK --
 
@@ -1356,6 +2395,37 @@ tRight.addButton("Summon", 136, 0, "ability_hunter_beastcall", MultiBot.tips.sum
 .doLeft = function(pButton)
 	MultiBot.ActionToGroup("summon")
 end
+
+--[[-- DELETE SAVED VARIABLES --
+StaticPopupDialogs["MULTIBOT_DELETE_SV"] = {
+    text = "|cffff4444ATTENTION|r : vous allez effacer TOUTES les saved variables de MultiBot.\nCette action est irréversible.\n\nSouhaitez-vous continuer ?",
+    button1 = YES,
+    button2 = NO,
+    OnAccept = function()
+        if wipe then
+            wipe(MultiBotGlobalSave)
+        else
+            for k in pairs(MultiBotGlobalSave) do MultiBotGlobalSave[k] = nil end
+        end
+        ReloadUI()
+    end,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+}
+
+-- DELETE SAVED VARIABLES --
+local tDelSV = tRight.addButton(
+    "DelSV",                           -- clef interne
+    170, 0,                            -- position X=170 (à droite), Y=0
+    "ability_golemstormbolt",                  -- icône (le moteur ajoutera "Interface/Icons/")
+    "Delete saved variables",          -- tooltip
+    "ActionButtonTemplate"             -- template explicite (le même que les boutons d’action)
+)
+
+tDelSV.doLeft = function()
+    StaticPopup_Show("MULTIBOT_DELETE_SV")
+end]]--
 
 -- INVENTORY --
 

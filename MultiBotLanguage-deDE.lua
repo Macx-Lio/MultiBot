@@ -1090,21 +1090,121 @@ MultiBot.tips.game.appear =
 -- QUESTS --
 
 MultiBot.tips.quests.master =
-"Quest-Control\n|cffffffff"..
-"Diese Steuereinheit zeigt die aktuelle Aufgabenliste.\n"..
-"Linksklicke eine Seite um eine Aufgabe mit deinen Bots zu teilen.\n"..
-"Rechtsklicke eine Seite um deine Aufgabe und die deiner Bots abzubrechen.\n"..
-"Die Ausführreihenfolge zeigt die Empfänger des Befehls.|r\n\n"..
-"|cffff0000Linksklicken um die Optionen ein- oder auszublenden|r\n"..
-"|cff999999(Ausführreihenfolge: System)|r\n\n"..
-"|cffff0000Rechtsklicken um die Optionen zu aktualisieren|r\n"..
-"|cff999999(Ausführreihenfolge: System)|r";
+"Quest-Steuerung\n|cffffffff"..
+"Diese Steuerung zeigt die aktuelle Liste der Quests an.\n"..
+"Linksklick auf die Seiten, um die Quest mit deinen Bots zu teilen.\n"..
+"Rechtsklick auf die Seiten, um deine und die Quests deiner Bots aufzugeben.\n"..
+"Die Ausführungsreihenfolge zeigt den Empfänger der Befehle.|r\n\n"..
+"|cffff0000Linksklick, um die Optionen ein-/auszublenden|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r\n\n"..
+"|cffff0000Rechtsklick, um die Optionen zu aktualisieren|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
 
 MultiBot.tips.quests.accept =
-"Quest-Accpet\n|cffffffff"..
-"Diese Schalter fordert die Bots auf die Quest des anvisierten NPCs anzunehmen.\n\n"..
-"|cffff0000Linksklicken um Quests anzunehmen|r\n"..
-"|cff999999(Ausführreihenfolge: Raid, Party)|r";
+"Quest-Annehmen\n|cffffffff"..
+"Dieser Button befiehlt den Bots, alle Quests vom anvisierten NPC anzunehmen.\n\n"..
+"|cffff0000Linksklick, um alle Quests anzunehmen|r\n"..
+"|cff999999(Ausführungsreihenfolge: Schlachtzug, Gruppe)|r";
+
+MultiBot.tips.quests.main =
+"Questmenü öffnen\n|cffffffff"..
+"Dieser Button öffnet das Questmenü.\n\n"..
+"|cffff0000Linksklick zum Öffnen|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
+
+MultiBot.tips.quests.talk =
+"Mit NPC sprechen\n|cffffffff"..
+"Dieser Button befiehlt den Bots, mit dem ausgewählten NPC zu sprechen, um eine Quest anzunehmen oder abzugeben.\n\n"..
+"|cffff0000Linksklick zum Ausführen|r\n"..
+"|cff999999(Ausführungsreihenfolge: Schlachtzug, Gruppe)|r";
+
+MultiBot.tips.quests.talkerror =
+"Bitte wähle einen NPC zum Sprechen aus.";
+
+MultiBot.tips.quests.questcomperror = 
+"Bitte wähle einen Bot aus, um seine Quests abzufragen.";
+
+MultiBot.tips.quests.sendwhisp =
+"Bot fragen";
+
+MultiBot.tips.quests.sendpartyraid = 
+"Gruppe oder Schlachtzug fragen.";
+
+MultiBot.tips.quests.completed = 
+"Abgeschlossene Quests\n|cffffffff"..
+"Mit diesem Button kannst du einen Bot oder alle Bots nach der Liste der abgeschlossenen Quests fragen.\n\n"..
+"|cffff0000Linksklick, um das Untermenü zu öffnen|r\n"..
+"|cff999999(Ausführungsreihenfolge: Schlachtzug, Gruppe, Bot)|r";
+
+MultiBot.tips.quests.incompleted = 
+"Unvollständige Quests\n|cffffffff"..
+"Mit diesem Button kannst du einen Bot oder alle Bots nach der Liste der unvollständigen Quests fragen.\n\n"..
+"|cffff0000Linksklick, um das Untermenü zu öffnen|r\n"..
+"|cff999999(Ausführungsreihenfolge: Schlachtzug, Gruppe, Bot)|r";
+
+MultiBot.tips.quests.allcompleted = 
+"Alle Quests\n|cffffffff"..
+"Mit diesem Button kannst du einen Bot oder alle Bots nach der Liste aller Quests fragen.\n\n"..
+"|cffff0000Linksklick, um das Untermenü zu öffnen|r\n"..
+"|cff999999(Ausführungsreihenfolge: Schlachtzug, Gruppe, Bot)|r";
+
+MultiBot.tips.quests.incomplist = 
+"Aktuelle Quests vom Bot(s)";
+
+MultiBot.tips.quests.complist = 
+"Liste der abgeschlossenen Quests des/der Bot(s)";
+
+MultiBot.tips.quests.alllist = 
+"Alle Quests des/der Bot(s)";
+
+MultiBot.tips.quests.compheader = 
+"** Abgeschlossene Quests **";
+
+MultiBot.tips.quests.incompheader = 
+"** Unvollständige Quests **";
+
+MultiBot.tips.quests.botsword = 
+"Bots : ";
+
+-- USE GOBs --
+MultiBot.tips.quests.gobsmaster =
+"GameObjects-Menü öffnen\n|cffffffff"..
+"Dieser Button öffnet das GameObjects-Menü.|r\n\n"..
+"|cffff0000Linksklick zum Öffnen|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
+
+MultiBot.tips.quests.gobenter = 
+"GameObject benutzen\n|cffffffff"..
+"Dieser Button öffnet ein Feld zur Eingabe des GameObject-Namens.\n\n"..
+"|cffff0000Linksklick zum Öffnen des Eingabefeldes|r\n"..
+"|cff999999(Ausführungsreihenfolge: Bot)|r";
+
+MultiBot.tips.quests.gobsearch = 
+"Nach GameObject suchen\n|cffffffff"..
+"Dieser Button öffnet ein Fenster, das die nutzbaren GameObjects der Bots anzeigt.\n\n"..
+"|cffff0000Linksklick zum Öffnen des Fensters|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
+
+MultiBot.tips.quests.goberrorname = 
+"Bitte einen gültigen GameObject-Namen eingeben.";
+
+MultiBot.tips.quests.gobselectboterror = 
+"Bitte wähle einen Bot aus, dem du den Befehl senden möchtest.";
+
+MultiBot.tips.quests.gobsnameerror =
+"Bitte einen Namen eingeben.";
+
+MultiBot.tips.quests.gobctrlctocopy =
+"STRG + C zum Kopieren";
+
+MultiBot.tips.quests.gobselectall = 
+"Alle auswählen";
+
+MultiBot.tips.quests.gobsfound = 
+"Gefundene GameObjects";
+
+MultiBot.tips.quests.gobpromptname = 
+"GameObject Name";
 
 -- DRINK --
 

@@ -1094,20 +1094,121 @@ MultiBot.tips.game.appear =
 -- QUESTS --
 
 MultiBot.tips.quests.master =
-"Quest-Control\n|cffffffff"..  -- Línea que se mantiene en inglés
+"Control de Misiones\n|cffffffff"..
 "Este control muestra la lista actual de misiones.\n"..
-"Clic izquierdo en las páginas para compartir la misión con tus bots.\n"..
-"Clic derecho para abandonarla tanto tú como los bots.\n"..
-"El orden de ejecución muestra quién recibirá los comandos.|r\n\n"..
-"|cffff0000Clic izquierdo para mostrar u ocultar las Opciones|r\n"..
+"Haz clic izquierdo en las páginas para compartir la misión con tus bots.\n"..
+"Haz clic derecho en las páginas para abandonar tu misión y la de tus bots.\n"..
+"El orden de ejecución muestra el receptor de los comandos.|r\n\n"..
+"|cffff0000Clic izquierdo para mostrar u ocultar las opciones|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r\n\n"..
-"|cffff0000Clic derecho para actualizar las Opciones|r\n"..
+"|cffff0000Clic derecho para actualizar las opciones|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r";
+
 MultiBot.tips.quests.accept =
-"Quest-Accpet\n|cffffffff"..
-"Este botón ordena a los bots que acepten todas las misiones del NPC seleccionado.\n\n"..
+"Aceptar misiones\n|cffffffff"..
+"Este botón ordena a los bots aceptar todas las misiones del PNJ seleccionado.\n\n"..
 "|cffff0000Clic izquierdo para aceptar todas las misiones|r\n"..
 "|cff999999(Orden de ejecución: Banda, Grupo)|r";
+
+MultiBot.tips.quests.main =
+"Abrir el menú de misiones\n|cffffffff"..
+"Este botón abre el menú de misiones.\n\n"..
+"|cffff0000Clic izquierdo para abrir|r\n"..
+"|cff999999(Orden de ejecución: Sistema)|r";
+
+MultiBot.tips.quests.talk =
+"Hablar con PNJ\n|cffffffff"..
+"Este botón ordena a los bots hablar con el PNJ seleccionado para tomar o entregar una misión.\n\n"..
+"|cffff0000Clic izquierdo para ordenar|r\n"..
+"|cff999999(Orden de ejecución: Banda, Grupo)|r";
+
+MultiBot.tips.quests.talkerror =
+"Por favor selecciona un PNJ para hablar.";
+
+MultiBot.tips.quests.questcomperror = 
+"Por favor selecciona un bot para consultar sus misiones.";
+
+MultiBot.tips.quests.sendwhisp =
+"Preguntar al bot";
+
+MultiBot.tips.quests.sendpartyraid = 
+"Preguntar al grupo o banda.";
+
+MultiBot.tips.quests.completed = 
+"Misiones completadas\n|cffffffff"..
+"Este botón te permite pedir a un bot o a todos los bots la lista de misiones completadas.\n\n"..
+"|cffff0000Clic izquierdo para abrir el submenú|r\n"..
+"|cff999999(Orden de ejecución: Banda, Grupo, bot)|r";
+
+MultiBot.tips.quests.incompleted = 
+"Misiones incompletas\n|cffffffff"..
+"Este botón te permite pedir a un bot o a todos los bots la lista de misiones incompletas.\n\n"..
+"|cffff0000Clic izquierdo para abrir el submenú|r\n"..
+"|cff999999(Orden de ejecución: Banda, Grupo, bot)|r";
+
+MultiBot.tips.quests.allcompleted = 
+"Todas las misiones\n|cffffffff"..
+"Este botón te permite pedirle a un bot o a todos los bots la lista de todas las misiones.\n\n"..
+"|cffff0000Clic izquierdo para abrir el submenú|r\n"..
+"|cff999999(Orden de ejecución: Banda, Grupo, bot)|r";
+
+MultiBot.tips.quests.incomplist = 
+"Misiones actuales del/de los bot(s)";
+
+MultiBot.tips.quests.complist = 
+"Lista de misiones completadas del/de los bot(s)";
+
+MultiBot.tips.quests.alllist = 
+"Todas las misiones del/de los bot(s)";
+
+MultiBot.tips.quests.compheader = 
+"** Misiones completadas **";
+
+MultiBot.tips.quests.incompheader = 
+"** Misiones incompletas **";
+
+MultiBot.tips.quests.botsword = 
+"Bots : ";
+
+-- USAR GOBs --
+MultiBot.tips.quests.gobsmaster =
+"Menú de Objetos del Juego\n|cffffffff"..
+"Este botón abre el menú para usar objetos del juego.|r\n\n"..
+"|cffff0000Clic izquierdo para abrir|r\n"..
+"|cff999999(Orden de ejecución: Sistema)|r";
+
+MultiBot.tips.quests.gobenter = 
+"Usar objeto del juego\n|cffffffff"..
+"Este botón abre un cuadro para ingresar el nombre del objeto del juego.\n\n"..
+"|cffff0000Clic izquierdo para abrir el cuadro|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.quests.gobsearch = 
+"Buscar objeto del juego\n|cffffffff"..
+"Este botón abre una ventana que muestra los objetos del juego que los bots pueden usar.\n\n"..
+"|cffff0000Clic izquierdo para abrir la ventana|r\n"..
+"|cff999999(Orden de ejecución: Sistema)|r";
+
+MultiBot.tips.quests.goberrorname = 
+"Por favor ingresa un nombre de objeto válido.";
+
+MultiBot.tips.quests.gobselectboterror = 
+"Por favor selecciona el bot al que enviar el comando.";
+
+MultiBot.tips.quests.gobsnameerror =
+"Por favor ingresa un nombre.";
+
+MultiBot.tips.quests.gobctrlctocopy =
+"CTRL + C para copiar";
+
+MultiBot.tips.quests.gobselectall = 
+"Seleccionar todo";
+
+MultiBot.tips.quests.gobsfound = 
+"Objetos del juego encontrados";
+
+MultiBot.tips.quests.gobpromptname = 
+"Nombre del objeto del juego";
 
 -- DRINK --
 

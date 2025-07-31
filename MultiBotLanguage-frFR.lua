@@ -1101,24 +1101,124 @@ MultiBot.tips.game.appear =
 "|cffff0000Clic gauche pour apparaître à votre cible|r\n"..
 "|cff999999(Ordre d'exécution : Cible)|r";
 
--- QUESTS --
+-- QUÊTES --
 
-MultiBot.tips.quests.master = 
+MultiBot.tips.quests.master =
 "Contrôle des Quêtes\n|cffffffff"..
 "Ce contrôle affiche la liste actuelle des quêtes.\n"..
-"Clic gauche sur les pages pour partager la quête avec vos bots.\n"..
-"Clic droit sur les pages pour abandonner votre quête et celle de vos bots.\n"..
-"L'ordre d'exécution montre le destinataire des commandes.|r\n\n"..
-"|cffff0000Clic gauche pour afficher ou masquer les options|r\n"..
+"Clic-Gauche sur les pages pour partager la quête avec vos bots.\n"..
+"Clic-Droit sur les pages pour abandonner votre quête et celle de vos bots.\n"..
+"L'ordre d'exécution indique le destinataire des commandes.|r\n\n"..
+"|cffff0000Clic-Gauche pour afficher ou cacher les options|r\n"..
 "|cff999999(Ordre d'exécution : Système)|r\n\n"..
-"|cffff0000Clic droit pour actualiser les options|r\n"..
+"|cffff0000Clic-Droit pour rafraîchir les options|r\n"..
 "|cff999999(Ordre d'exécution : Système)|r";
 
 MultiBot.tips.quests.accept =
-"Acceptation des Quêtes\n|cffffffff"..
-"Ce bouton ordonne aux bots d'accepter toutes les quêtes du PNJ ciblé.\n\n"..
-"|cffff0000Clic gauche pour accepter toutes les quêtes|r\n"..
+"Accepter Quêtes\n|cffffffff"..
+"Ce bouton ordonne aux bots de prendre toutes les quêtes du PNJ ciblé.\n\n"..
+"|cffff0000Clic-Gauche pour tout accepter|r\n"..
 "|cff999999(Ordre d'exécution : Raid, Groupe)|r";
+
+MultiBot.tips.quests.main =
+"Ouvrir le Menu Quêtes\n|cffffffff"..
+"Ce bouton ouvre le menu des quêtes.\n\n"..
+"|cffff0000Clic-Gauche pour ouvrir|r\n"..
+"|cff999999(Ordre d'exécution : Système)|r";
+
+MultiBot.tips.quests.talk =
+"Parler au PNJ\n|cffffffff"..
+"Ce bouton demande aux bots de parler au PNJ sélectionné pour prendre ou rendre une quête.\n\n"..
+"|cffff0000Clic-Gauche pour ordonner|r\n"..
+"|cff999999(Ordre d'exécution : Raid, Groupe)|r";
+
+MultiBot.tips.quests.talkerror =
+"Veuillez sélectionner un PNJ à qui parler.";
+
+MultiBot.tips.quests.questcomperror = 
+"Veuillez cibler un bot pour interroger ses quêtes.";
+
+MultiBot.tips.quests.sendwhisp =
+"Demander au bot";
+
+MultiBot.tips.quests.sendpartyraid = 
+"Demander au groupe ou raid.";
+
+MultiBot.tips.quests.completed = 
+"Quêtes Terminées\n|cffffffff"..
+"Ce bouton vous permet de demander la liste des quêtes terminées à un bot ou à tous les bots.\n\n"..
+"|cffff0000Clic-Gauche pour ouvrir le sous-menu|r\n"..
+"|cff999999(Ordre d'exécution : Raid, Groupe, bot)|r";
+
+MultiBot.tips.quests.incompleted = 
+"Quêtes Incomplètes\n|cffffffff"..
+"Ce bouton vous permet de demander la liste des quêtes non terminées à un bot ou à tous les bots.\n\n"..
+"|cffff0000Clic-Gauche pour ouvrir le sous-menu|r\n"..
+"|cff999999(Ordre d'exécution : Raid, Groupe, bot)|r";
+
+MultiBot.tips.quests.allcompleted = 
+"Toutes les quêtes\n|cffffffff"..
+"Ce bouton vous permet de demander à un bot ou à tous les bots la liste de toutes les quêtes.\n\n"..
+"|cffff0000Clic-Gauche pour ouvrir le sous-menu|r\n"..
+"|cff999999(Ordre d'exécution : Raid, Groupe, bot)|r";
+
+MultiBot.tips.quests.incomplist = 
+"Quêtes en cours du/des bot(s)";
+
+MultiBot.tips.quests.complist = 
+"Liste des quêtes terminées du/des bot(s)";
+
+MultiBot.tips.quests.alllist = 
+"Toutes les quêtes du/des bot(s)";
+
+MultiBot.tips.quests.compheader = 
+"** Quêtes Terminées **";
+
+MultiBot.tips.quests.incompheader = 
+"** Quêtes Incomplètes **";
+
+MultiBot.tips.quests.botsword = 
+"Bots : ";
+
+-- UTILISER GOBs --
+MultiBot.tips.quests.gobsmaster =
+"Menu Objets du Jeu\n|cffffffff"..
+"Ce bouton ouvre le menu pour utiliser des objets du jeu.|r\n\n"..
+"|cffff0000Clic-Gauche pour ouvrir|r\n"..
+"|cff999999(Ordre d'exécution : Système)|r";
+
+MultiBot.tips.quests.gobenter = 
+"Utiliser un Objet du Jeu\n|cffffffff"..
+"Ce bouton ouvre une fenêtre pour entrer le nom de l'objet du jeu.\n\n"..
+"|cffff0000Clic-Gauche pour ouvrir la fenêtre|r\n"..
+"|cff999999(Ordre d'exécution : Bot)|r";
+
+MultiBot.tips.quests.gobsearch = 
+"Rechercher un Objet du Jeu\n|cffffffff"..
+"Ce bouton ouvre une fenêtre listant les objets du jeu utilisables par les bots.\n\n"..
+"|cffff0000Clic-Gauche pour ouvrir la fenêtre|r\n"..
+"|cff999999(Ordre d'exécution : Système)|r";
+
+MultiBot.tips.quests.goberrorname = 
+"Veuillez entrer un nom d'objet du jeu valide.";
+
+MultiBot.tips.quests.gobselectboterror = 
+"Veuillez sélectionner le bot à qui envoyer la commande.";
+
+MultiBot.tips.quests.gobsnameerror =
+"Veuillez entrer un nom.";
+
+MultiBot.tips.quests.gobctrlctocopy =
+"CTRL + C pour copier";
+
+MultiBot.tips.quests.gobselectall = 
+"Tout sélectionner";
+
+MultiBot.tips.quests.gobsfound = 
+"Objets du Jeu trouvés";
+
+MultiBot.tips.quests.gobpromptname = 
+"Nom de l'objet du jeu";
 
 -- BOIRE --
 

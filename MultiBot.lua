@@ -14,6 +14,10 @@ MultiBot:RegisterEvent("TRADE_CLOSED")
 -- GLYPHES --
 MultiBot:RegisterEvent("INSPECT_READY")
 
+-- QUESTS --
+MultiBot:RegisterEvent("CHAT_MSG_PARTY")
+MultiBot:RegisterEvent("CHAT_MSG_RAID")
+
 MultiBot:SetPoint("BOTTOMRIGHT", 0, 0)
 MultiBot:SetSize(1, 1)
 MultiBot:Show()
@@ -1216,7 +1220,7 @@ MultiBot.tips.quests.master =
 "This Control shows the current List of Quests.\n"..
 "Left-Click the Pages to share the Quest with your bots.\n"..
 "Right-Click the Pages to abandon your and your Bots Quest.\n"..
-"The Execution-Order shows the Receiver for Commandos.|r\n\n"..
+"The Execution-Order shows the Receiver for Commands.|r\n\n"..
 "|cffff0000Left-Click to show or hide the Options|r\n"..
 "|cff999999(Execution-Order: System)|r\n\n"..
 "|cffff0000Right-Click to refresh the Options|r\n"..
@@ -1228,13 +1232,113 @@ MultiBot.tips.quests.accept =
 "|cffff0000Left-Click to take every Quest|r\n"..
 "|cff999999(Execution-Order: Raid, Party)|r";
 
+MultiBot.tips.quests.main =
+"Open Quests Menu\n|cffffffff"..
+"This Button open the quests menu.\n\n"..
+"|cffff0000Left-Click to open|r\n"..
+"|cff999999(Execution-Order: System)|r";
+
+MultiBot.tips.quests.talk =
+"Talk to NPC\n|cffffffff"..
+"This button tells the bots to talk to the selected NPC in order to take or return a quest.\n\n"..
+"|cffff0000Left-Click to order|r\n"..
+"|cff999999(Execution-Order: Raid, Party)|r";
+
+MultiBot.tips.quests.talkerror =
+"Please select an NPC to talk to.";
+
+MultiBot.tips.quests.questcomperror = 
+"Please target a bot to ask its quests.";
+
+MultiBot.tips.quests.sendwhisp =
+"Ask to the bot";
+
+MultiBot.tips.quests.sendpartyraid = 
+"Ask to Group or Raid.";
+
+MultiBot.tips.quests.completed = 
+"Completed Quests\n|cffffffff"..
+"This button allows you to ask a bot or all bots for the list of completed quests.\n\n"..
+"|cffff0000Left-Click to open submenu|r\n"..
+"|cff999999(Execution-Order: Raid, Party, bot)|r";
+
+MultiBot.tips.quests.incompleted = 
+"Incomplete Quests\n|cffffffff"..
+"This button allows you to ask a bot or all bots for the list of incomplete quests.\n\n"..
+"|cffff0000Left-Click to open submenu|r\n"..
+"|cff999999(Execution-Order: Raid, Party, bot)|r";
+
+MultiBot.tips.quests.allcompleted = 
+"All Quests\n|cffffffff"..
+"This button allows you to ask a bot or all bots for the list of All Quests.\n\n"..
+"|cffff0000Left-Click to open submenu|r\n"..
+"|cff999999(Execution-Order: Raid, Party, bot)|r";
+
+MultiBot.tips.quests.incomplist = 
+"Current quests from the bot(s)";
+
+MultiBot.tips.quests.complist = 
+"List of completed quests of the bot(s)";
+
+MultiBot.tips.quests.alllist = 
+"All quests of the bot(s)";
+
+MultiBot.tips.quests.compheader = 
+"** Complete Quests **";
+
+MultiBot.tips.quests.incompheader = 
+"** Incomplete Quests **";
+
+MultiBot.tips.quests.botsword = 
+"Bots : "; 
+
+-- USE GOBs --
+MultiBot.tips.quests.gobsmaster =
+"Use GoBs Menu\n|cffffffff"..
+"This button open the use Game Objects Menu.|r\n\n"..
+"|cffff0000Left-Click to Open|r\n"..
+"|cff999999(Execution-Order: System)|r";
+
+MultiBot.tips.quests.gobenter = 
+"Use Game Object\n|cffffffff"..
+"This button opent a prompt to enter Game Object Name.\n\n"..
+"|cffff0000Left-Click to open prompt|r\n"..
+"|cff999999(Execution-Order: Bot)|r";
+
+MultiBot.tips.quests.gobsearch = 
+"Search for Game Object\n|cffffffff"..
+"This button opent a frame that shows Game Object that bots can use.\n\n"..
+"|cffff0000Left-Click to open frame|r\n"..
+"|cff999999(Execution-Order: System)|r";
+
+MultiBot.tips.quests.goberrorname = 
+"Please enter a valid Game Object Name.";
+
+MultiBot.tips.quests.gobselectboterror = 
+"Please select the bot to send the command to.";
+
+MultiBot.tips.quests.gobsnameerror =
+"Please enter a name.";
+
+MultiBot.tips.quests.gobctrlctocopy =
+"CTRL + C To Copy";
+
+MultiBot.tips.quests.gobselectall = 
+"Select All";
+
+MultiBot.tips.quests.gobsfound = 
+"Game Objects Found";
+
+MultiBot.tips.quests.gobpromptname = 
+"Game Object Name";
+
 -- DRINK --
 
 MultiBot.tips.drink = {}
 MultiBot.tips.drink.group = 
 "Group-Drink\n|cffffffff"..
 "With this Button you order the Group to drink.\n"..
-"The Execution-Order shows the Receiver for Commandos.|r\n\n"..
+"The Execution-Order shows the Receiver for Commands.|r\n\n"..
 "|cffff0000Left-Click to execute Group-Drink|r\n"..
 "|cff999999(Execution-Order: Raid, Party)|r";
 

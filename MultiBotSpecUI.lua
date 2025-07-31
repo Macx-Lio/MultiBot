@@ -326,6 +326,11 @@ whisperFrame:SetScript("OnEvent", function(_, _, msg, sender)
         :gsub("|r", "")
         :gsub("\r?\n", " ")               -- retours à la ligne → espace
 
+    --[[if not clean:match("^%s*My current talent spec is:") 
+       and not (Spec.pending and short(sender) == short(Spec.pending.bot)) then
+        -- Pas un message talent, on ne fait RIEN ici!
+        return
+    end]]--
     ----------------------------------------------------------------
     -- 2) « My current talent spec is: … (x/x/x) »
     ----------------------------------------------------------------

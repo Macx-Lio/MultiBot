@@ -1089,21 +1089,121 @@ MultiBot.tips.game.appear =
 -- QUESTS --
 
 MultiBot.tips.quests.master =
-"미션 컨트롤\n|cffffffff"..
-"이 컨트롤은 현재 작업 목록을 표시합니다.\n"..
-"로봇과 작업을 공유하려면 페이지를 왼쪽 클릭하세요.\n"..
-"작업을 중단하려면 페이지를 마우스 오른쪽 버튼으로 클릭하세요.\n"..
-"팀의 수신자를 표시하려면 명령을 실행하세요.|r\n\n"..
-"|cffff0000옵션을 표시하거나 숨기려면 왼쪽 클릭|r\n"..
-"|cff999999(명령 실행: 시스템)|r\n\n"..
-"|cffff0000마우스 오른쪽 버튼을 클릭하여 옵션을 새로 고침하세요|r\n"..
-"|cff999999(명령 실행: 시스템)|r";
+"퀘스트 제어\n|cffffffff"..
+"이 제어창은 현재 퀘스트 목록을 보여줍니다.\n"..
+"페이지를 왼쪽 클릭하면 퀘스트를 봇들과 공유합니다.\n"..
+"페이지를 오른쪽 클릭하면 본인과 봇의 퀘스트를 포기합니다.\n"..
+"실행 순서는 명령의 수신자를 보여줍니다.|r\n\n"..
+"|cffff0000왼쪽 클릭: 옵션 표시/숨기기|r\n"..
+"|cff999999(실행 순서: 시스템)|r\n\n"..
+"|cffff0000오른쪽 클릭: 옵션 새로고침|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
 
 MultiBot.tips.quests.accept =
-"Quest-Accpet\n|cffffffff"..
-"This Button orders Bots to take every Quest of the targeted NPC.\n\n"..
-"|cffff0000Left-Click to take every Quest|r\n"..
-"|cff999999(Execution-Order: Raid, Party)|r";
+"퀘스트 수락\n|cffffffff"..
+"이 버튼을 누르면 대상 NPC의 모든 퀘스트를 봇들이 수락합니다.\n\n"..
+"|cffff0000왼쪽 클릭: 모두 수락|r\n"..
+"|cff999999(실행 순서: 공격대, 파티)|r";
+
+MultiBot.tips.quests.main =
+"퀘스트 메뉴 열기\n|cffffffff"..
+"이 버튼은 퀘스트 메뉴를 엽니다.\n\n"..
+"|cffff0000왼쪽 클릭: 열기|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
+
+MultiBot.tips.quests.talk =
+"NPC와 대화\n|cffffffff"..
+"이 버튼을 누르면 봇들이 선택한 NPC와 대화하여 퀘스트를 받거나 완료합니다.\n\n"..
+"|cffff0000왼쪽 클릭: 명령|r\n"..
+"|cff999999(실행 순서: 공격대, 파티)|r";
+
+MultiBot.tips.quests.talkerror =
+"대화할 NPC를 선택해주세요.";
+
+MultiBot.tips.quests.questcomperror = 
+"퀘스트를 조회할 봇을 선택해주세요.";
+
+MultiBot.tips.quests.sendwhisp =
+"봇에게 문의";
+
+MultiBot.tips.quests.sendpartyraid = 
+"파티 또는 공격대에게 문의";
+
+MultiBot.tips.quests.completed = 
+"완료한 퀘스트\n|cffffffff"..
+"이 버튼을 누르면 한 명 또는 모든 봇의 완료한 퀘스트 목록을 요청할 수 있습니다.\n\n"..
+"|cffff0000왼쪽 클릭: 하위 메뉴 열기|r\n"..
+"|cff999999(실행 순서: 공격대, 파티, 봇)|r";
+
+MultiBot.tips.quests.incompleted = 
+"미완료 퀘스트\n|cffffffff"..
+"이 버튼을 누르면 한 명 또는 모든 봇의 미완료 퀘스트 목록을 요청할 수 있습니다.\n\n"..
+"|cffff0000왼쪽 클릭: 하위 메뉴 열기|r\n"..
+"|cff999999(실행 순서: 공격대, 파티, 봇)|r";
+
+MultiBot.tips.quests.allcompleted = 
+"모든 퀘스트\n|cffffffff"..
+"이 버튼을 누르면 한 명 또는 모든 봇의 전체 퀘스트 목록을 요청할 수 있습니다.\n\n"..
+"|cffff0000왼쪽 클릭: 하위 메뉴 열기|r\n"..
+"|cff999999(실행 순서: 공격대, 파티, 봇)|r";
+
+MultiBot.tips.quests.incomplist = 
+"현재 봇의 퀘스트 목록";
+
+MultiBot.tips.quests.complist = 
+"완료한 봇 퀘스트 목록";
+
+MultiBot.tips.quests.alllist = 
+"모든 봇의 퀘스트 목록";
+
+MultiBot.tips.quests.compheader = 
+"** 완료한 퀘스트 **";
+
+MultiBot.tips.quests.incompheader = 
+"** 미완료 퀘스트 **";
+
+MultiBot.tips.quests.botsword = 
+"봇 : ";
+
+-- GOB 사용 --
+MultiBot.tips.quests.gobsmaster =
+"게임 오브젝트 메뉴 열기\n|cffffffff"..
+"이 버튼을 누르면 게임 오브젝트 사용 메뉴를 엽니다.|r\n\n"..
+"|cffff0000왼쪽 클릭: 열기|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
+
+MultiBot.tips.quests.gobenter = 
+"게임 오브젝트 사용\n|cffffffff"..
+"이 버튼을 누르면 게임 오브젝트 이름을 입력할 수 있습니다.\n\n"..
+"|cffff0000왼쪽 클릭: 입력창 열기|r\n"..
+"|cff999999(실행 순서: 봇)|r";
+
+MultiBot.tips.quests.gobsearch = 
+"게임 오브젝트 검색\n|cffffffff"..
+"이 버튼을 누르면 봇들이 사용할 수 있는 게임 오브젝트가 표시됩니다.\n\n"..
+"|cffff0000왼쪽 클릭: 창 열기|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
+
+MultiBot.tips.quests.goberrorname = 
+"유효한 게임 오브젝트 이름을 입력하세요.";
+
+MultiBot.tips.quests.gobselectboterror = 
+"명령을 보낼 봇을 선택하세요.";
+
+MultiBot.tips.quests.gobsnameerror =
+"이름을 입력하세요.";
+
+MultiBot.tips.quests.gobctrlctocopy =
+"CTRL + C로 복사";
+
+MultiBot.tips.quests.gobselectall = 
+"전체 선택";
+
+MultiBot.tips.quests.gobsfound = 
+"찾은 게임 오브젝트";
+
+MultiBot.tips.quests.gobpromptname = 
+"게임 오브젝트 이름";
 
 -- DRINK --
 

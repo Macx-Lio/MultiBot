@@ -1087,24 +1087,124 @@ MultiBot.tips.game.appear =
 "|cffff0000左键单击传送到你的目标|r\n"..
 "|cff999999(执行命令: 目标)|r";
 
--- 任务 --
+-- QUESTS --
 
 MultiBot.tips.quests.master =
 "任务控制\n|cffffffff"..
-"此控制功能会显示当前任务清单。\n"..
-"左键点击页面可将任务分享给你的机器人。\n"..
-"右键点击页面可放弃你以及你的机器人的任务。\n"..
-"执行命令显示队伍的接收者。|r\n\n"..
-"|cffff0000左键点击可显示或隐藏选项 |r\n"..
-"|cff999999(执行命令: 系统)|r\n\n"..
-"|cffff0000右键点击可刷新选项 |r\n"..
-"|cff999999(执行命令: 系统)|r";
+"此控件显示当前任务列表。\n"..
+"左键点击页面可以将任务共享给你的机器人。\n"..
+"右键点击页面可以让你和你的机器人放弃任务。\n"..
+"执行顺序显示命令接收者。|r\n\n"..
+"|cffff0000左键点击显示或隐藏选项|r\n"..
+"|cff999999（执行顺序：系统）|r\n\n"..
+"|cffff0000右键点击刷新选项|r\n"..
+"|cff999999（执行顺序：系统）|r";
 
 MultiBot.tips.quests.accept =
-"Quest-Accpet\n|cffffffff"..
-"This Button orders Bots to take every Quest of the targeted NPC.\n\n"..
-"|cffff0000Left-Click to take every Quest|r\n"..
-"|cff999999(Execution-Order: Raid, Party)|r";
+"接受任务\n|cffffffff"..
+"该按钮让机器人接受目标NPC的所有任务。\n\n"..
+"|cffff0000左键点击全部接受|r\n"..
+"|cff999999（执行顺序：团队、副本）|r";
+
+MultiBot.tips.quests.main =
+"打开任务菜单\n|cffffffff"..
+"该按钮打开任务菜单。\n\n"..
+"|cffff0000左键点击打开|r\n"..
+"|cff999999（执行顺序：系统）|r";
+
+MultiBot.tips.quests.talk =
+"与NPC对话\n|cffffffff"..
+"该按钮让机器人与选中的NPC对话以领取或交付任务。\n\n"..
+"|cffff0000左键点击执行|r\n"..
+"|cff999999（执行顺序：团队、副本）|r";
+
+MultiBot.tips.quests.talkerror =
+"请选择一个要对话的NPC。";
+
+MultiBot.tips.quests.questcomperror = 
+"请选择一个机器人以查询其任务。";
+
+MultiBot.tips.quests.sendwhisp =
+"向机器人询问";
+
+MultiBot.tips.quests.sendpartyraid = 
+"向队伍或团队询问。";
+
+MultiBot.tips.quests.completed = 
+"已完成任务\n|cffffffff"..
+"此按钮可让你向单个或所有机器人请求已完成任务列表。\n\n"..
+"|cffff0000左键点击打开子菜单|r\n"..
+"|cff999999（执行顺序：团队、副本、机器人）|r";
+
+MultiBot.tips.quests.incompleted = 
+"未完成任务\n|cffffffff"..
+"此按钮可让你向单个或所有机器人请求未完成任务列表。\n\n"..
+"|cffff0000左键点击打开子菜单|r\n"..
+"|cff999999（执行顺序：团队、副本、机器人）|r";
+
+MultiBot.tips.quests.allcompleted = 
+"所有任务\n|cffffffff"..
+"此按钮可让你向单个或所有机器人请求所有任务的列表。\n\n"..
+"|cffff0000左键点击打开子菜单|r\n"..
+"|cff999999（执行顺序：团队、副本、机器人）|r";
+
+MultiBot.tips.quests.incomplist = 
+"当前机器人任务列表";
+
+MultiBot.tips.quests.complist = 
+"机器人已完成任务列表";
+
+MultiBot.tips.quests.alllist = 
+"机器人所有任务";
+
+MultiBot.tips.quests.compheader = 
+"** 已完成任务 **";
+
+MultiBot.tips.quests.incompheader = 
+"** 未完成任务 **";
+
+MultiBot.tips.quests.botsword = 
+"机器人：";
+
+-- 使用GOBs --
+MultiBot.tips.quests.gobsmaster =
+"使用游戏对象菜单\n|cffffffff"..
+"此按钮打开使用游戏对象的菜单。|r\n\n"..
+"|cffff0000左键点击打开|r\n"..
+"|cff999999（执行顺序：系统）|r";
+
+MultiBot.tips.quests.gobenter = 
+"使用游戏对象\n|cffffffff"..
+"此按钮弹出窗口输入游戏对象名称。\n\n"..
+"|cffff0000左键点击打开输入窗口|r\n"..
+"|cff999999（执行顺序：机器人）|r";
+
+MultiBot.tips.quests.gobsearch = 
+"搜索游戏对象\n|cffffffff"..
+"此按钮打开窗口，显示机器人可用的游戏对象。\n\n"..
+"|cffff0000左键点击打开窗口|r\n"..
+"|cff999999（执行顺序：系统）|r";
+
+MultiBot.tips.quests.goberrorname = 
+"请输入有效的游戏对象名称。";
+
+MultiBot.tips.quests.gobselectboterror = 
+"请选择一个机器人来发送指令。";
+
+MultiBot.tips.quests.gobsnameerror =
+"请输入名称。";
+
+MultiBot.tips.quests.gobctrlctocopy =
+"CTRL + C 复制";
+
+MultiBot.tips.quests.gobselectall = 
+"全选";
+
+MultiBot.tips.quests.gobsfound = 
+"找到的游戏对象";
+
+MultiBot.tips.quests.gobpromptname = 
+"游戏对象名称";
 
 -- 饮用 --
 
