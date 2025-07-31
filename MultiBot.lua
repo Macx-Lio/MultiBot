@@ -126,7 +126,7 @@ MultiBot.info.glyphsglyphsfor =
 MultiBot.info.talentscustomtalentsfor =
 "Custom Talents for";
 
--- Hunters
+-- Hunter
 
 MultiBot.info.hunterpeteditentervalue =
 "Enter value";
@@ -146,7 +146,7 @@ MultiBot.info.hunterpetentersomething =
 MultiBot.info.hunterpetrandomfamily =
 "Random by Family";
 
--- end Hunters
+-- end Hunter
 
 MultiBot.info.command =
 "Command not found.";
