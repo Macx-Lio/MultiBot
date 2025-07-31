@@ -1,42 +1,74 @@
 MultiBot.addEvery = function(pFrame, pCombat, pNormal)
-	pFrame.addButton("Summon", 64, 0, "ability_hunter_beastcall", MultiBot.tips.every.summon)
+	
+    -- MENU MISC --------------------------------------------
+    -- Crée un sous-frame « Misc » au-dessus du bouton
+    local tMisc = pFrame.addFrame("Misc",  64,  32)   -- 64 = même X que l'ancien Autogear, 32 = hauteur du menu
+    tMisc:Hide()
+ 
+    -- Bouton parent « Misc »
+    local btnMisc = pFrame.addButton("Misc",  64,  0, "inv_misc_enggizmos_swissarmy", MultiBot.tips.every.misc)
+    btnMisc.doLeft = function(self)
+       if tMisc:IsShown() then
+          tMisc:Hide()
+       else
+          tMisc:Show()
+       end
+    end
+ 
+    -- Sous-boutons dans le menu « Misc » (déroulant vers le haut)
+	
+	tMisc.addButton("Wipe",       0,  0, "Spell_Holy_GuardianSpirit", MultiBot.tips.every.wipe)
+    .doLeft = function(pButton)
+       MultiBot.ActionToTarget("wipe", pButton.getName())
+       tMisc:Hide()
+    end
+	
+    tMisc.addButton("Autogear",   0,   32, "inv_misc_enggizmos_30", MultiBot.tips.every.autogear)
+    .doLeft = function(pButton)
+       SendChatMessage("autogear", "WHISPER", nil, pButton.getName())
+       tMisc:Hide()
+    end
+ 
+    -- MENU MISC END-----------------------------------------
+	   
+	pFrame.addButton("Summon", 94, 0, "ability_hunter_beastcall", MultiBot.tips.every.summon)
 	.doLeft = function(pButton)
 		MultiBot.ActionToTarget("summon", pButton.getName())
 	end
 	
-	pFrame.addButton("Uninvite", 94, 0, "inv_misc_grouplooking", MultiBot.tips.every.uninvite).doShow()
+	pFrame.addButton("Uninvite", 124, 0, "inv_misc_grouplooking", MultiBot.tips.every.uninvite).doShow()
 	.doLeft = function(pButton)
 		MultiBot.doSlash("/uninvite", pButton.getName())
 		pButton.getButton("Invite").doShow()
 		pButton.doHide()
 	end
 	
-	pFrame.addButton("Invite", 94, 0, "inv_misc_groupneedmore", MultiBot.tips.every.invite).doHide()
+	pFrame.addButton("Invite", 124, 0, "inv_misc_groupneedmore", MultiBot.tips.every.invite).doHide()
 	.doLeft = function(pButton)
 		MultiBot.doSlash("/invite", pButton.getName())
 		pButton.getButton("Uninvite").doShow()
 		pButton.doHide()
 	end
 	
-	pFrame.addButton("Food", 124, 0, "inv_drink_24_sealwhey", MultiBot.tips.every.food).setDisable()
+	pFrame.addButton("Food", 154, 0, "inv_drink_24_sealwhey", MultiBot.tips.every.food).setDisable()
 	.doLeft = function(pButton)
 		MultiBot.OnOffActionToTarget(pButton, "nc +food,?", "nc -food,?", pButton.getName())
 	end
 	
-	pFrame.addButton("Loot", 154, 0, "inv_misc_coin_16", MultiBot.tips.every.loot).setDisable()
+	pFrame.addButton("Loot", 184, 0, "inv_misc_coin_16", MultiBot.tips.every.loot).setDisable()
 	.doLeft = function(pButton)
 		MultiBot.OnOffActionToTarget(pButton, "nc +loot,?", "nc -loot,?", pButton.getName())
 	end
 	
-	pFrame.addButton("Gather", 184, 0, "trade_mining", MultiBot.tips.every.gather).setDisable()
+	pFrame.addButton("Gather", 214, 0, "trade_mining", MultiBot.tips.every.gather).setDisable()
 	.doLeft = function(pButton)
 		MultiBot.OnOffActionToTarget(pButton, "nc +gather,?", "nc -gather,?", pButton.getName())
 	end
-	
+
 	-- Selfbot is not allowed to use these Tools --
 	if(pFrame.getName() == UnitName("player")) then return end
 	
-	pFrame.addButton("Inventory", 214, 0, "inv_misc_bag_08", MultiBot.tips.every.inventory).setDisable()
+	pFrame.addButton("Inventory", 244, 0, "inv_misc_bag_08", MultiBot.tips.every.inventory).setDisable()
 	.doLeft = function(pButton)
 		if(pButton.state) then
 			MultiBot.inventory:Hide()
@@ -56,7 +88,7 @@ MultiBot.addEvery = function(pFrame, pCombat, pNormal)
 		end
 	end
 	
-	pFrame.addButton("Spellbook", 244, 0, "inv_misc_book_09", MultiBot.tips.every.spellbook).setDisable()
+	pFrame.addButton("Spellbook", 274, 0, "inv_misc_book_09", MultiBot.tips.every.spellbook).setDisable()
 	.doLeft = function(pButton)
 		if(pButton.state) then
 			MultiBot.spellbook:Hide()
@@ -76,7 +108,7 @@ MultiBot.addEvery = function(pFrame, pCombat, pNormal)
 		end
 	end
 	
-	pFrame.addButton("Talent", 274, 0, "ability_marksmanship", MultiBot.tips.every.talent).setDisable()
+	pFrame.addButton("Talent", 304, 0, "ability_marksmanship", MultiBot.tips.every.talent).setDisable()
 	.doLeft = function(pButton)
 		if(pButton.state) then
 			pButton.setDisable()
@@ -105,7 +137,25 @@ MultiBot.addEvery = function(pFrame, pCombat, pNormal)
 		end
 	end
 	
-	-- STRATEGIES --
+	-- BOUTON SETTALENTS : toggle affichage de la barre des specs
+    local btn = pFrame
+        .addButton("SetTalents", 334, 0, "inv_sword_22", MultiBot.tips.every.settalent)
+    -- état initial : toujours désactivé (zen, pas de barre affichée au load)
+    btn:setDisable()
+	
+    btn.doLeft = function(self)
+      -- si le dropdown existe et est visible → on le ferme
+      if MultiBot.spec.dropdown and MultiBot.spec.dropdown:IsShown() then
+        MultiBot.spec:HideDropdown()
+        self:setDisable()
+      else
+        -- sinon on envoie la requête au bot, et on active le bouton
+        MultiBot.spec:RequestList(self:getName(), self)
+        self:setEnable()
+      end
+    end
+	
+-- STRATEGIES --
 	
 	if(MultiBot.isInside(pNormal, "food")) then pFrame.getButton("Food").setEnable() end
 	if(MultiBot.isInside(pNormal, "loot")) then pFrame.getButton("Loot").setEnable() end
