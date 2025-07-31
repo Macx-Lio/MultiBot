@@ -1201,6 +1201,30 @@ tMasters.addButton("Appear", 0, 170, "spell_holy_divinespirit", MultiBot.tips.ga
 	MultiBot.doDotWithTarget(".appear")
 end
 
+-- DELETE SAVED VARIABLES --
+StaticPopupDialogs["MULTIBOT_DELETE_SV"] = {
+    text = MultiBot.tips.game.delsvwarning,
+    button1 = YES,
+    button2 = NO,
+    OnAccept = function()
+        if wipe then
+            wipe(MultiBotGlobalSave)
+        else
+            for k in pairs(MultiBotGlobalSave) do MultiBotGlobalSave[k] = nil end
+        end
+        ReloadUI()
+    end,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+}
+
+tMasters.addButton("DelSV", 0, 204, "ability_golemstormbolt", MultiBot.tips.game.delsv, "ActionButtonTemplate")
+
+.doLeft = function()
+    StaticPopup_Show("MULTIBOT_DELETE_SV")
+end
+
 -- RIGHT --
 
 local tRight = tMultiBar.addFrame("Right", 34, 2, 32)

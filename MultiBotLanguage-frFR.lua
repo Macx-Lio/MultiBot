@@ -1101,6 +1101,16 @@ MultiBot.tips.game.appear =
 "|cffff0000Clic gauche pour apparaître à votre cible|r\n"..
 "|cff999999(Ordre d'exécution : Cible)|r";
 
+MultiBot.tips.game.delsvwarning = 
+"|cffff4444ATTENTION|r : vous allez effacer TOUTES les saved variables de MultiBot.\nCette action est irréversible.\n\nSouhaitez-vous continuer ?";
+
+MultiBot.tips.game.delsv =
+"Supprimer les variables sauvegardées\n|cffffffff"..
+"Ce bouton effacera définitivement toutes les données du fichier MultiBot SavedVariables (MultiBot.lua).\n"..
+"Cette action est irréversible. Utilisez avec précaution !|r\n\n"..
+"|cffff0000Clic gauche pour supprimer|r\n"..
+"|cff999999(Exécuté au niveau système)|r";
+
 -- QUÊTES --
 
 MultiBot.tips.quests.master =

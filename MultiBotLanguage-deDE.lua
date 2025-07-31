@@ -1087,6 +1087,16 @@ MultiBot.tips.game.appear =
 "|cffff0000Linksklicken um beim Ziel zu erscheinen|r\n"..
 "|cff999999(Ausführreihenfolge: Ziel)|r";
 
+MultiBot.tips.game.delsvwarning =
+"|cffff4444WARNUNG|r: Sie sind dabei, ALLE gespeicherten Variablen von MultiBot zu löschen.\nDiese Aktion ist unwiderruflich.\n\nMöchten Sie fortfahren?";
+
+MultiBot.tips.game.delsv =
+"Gespeicherte Variablen löschen\n|cffffffff"..
+"Mit diesem Button werden alle Daten in der Datei MultiBot SavedVariables (MultiBot.lua) dauerhaft gelöscht.\n"..
+"Diese Aktion kann nicht rückgängig gemacht werden. Bitte vorsichtig verwenden!|r\n\n"..
+"|cffff0000Linksklick zum Löschen|r\n"..
+"|cff999999(Auf Systemebene ausgeführt)|r";
+
 -- QUESTS --
 
 MultiBot.tips.quests.master =

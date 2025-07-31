@@ -1087,6 +1087,16 @@ MultiBot.tips.game.appear =
 "|cffff0000左键单击传送到你的目标|r\n"..
 "|cff999999(执行命令: 目标)|r";
 
+MultiBot.tips.game.delsvwarning =
+"|cffff4444警告|r：您即将删除所有 MultiBot 的保存变量。\n此操作不可逆。\n\n您确定要继续吗？";
+
+MultiBot.tips.game.delsv =
+"删除保存变量\n|cffffffff"..
+"此按钮将永久删除 MultiBot 的保存变量文件（MultiBot.lua）中的所有数据。\n"..
+"此操作无法撤销，请谨慎操作！|r\n\n"..
+"|cffff0000左键点击以删除|r\n"..
+"|cff999999（系统级执行）|r";
+
 -- QUESTS --
 
 MultiBot.tips.quests.master =

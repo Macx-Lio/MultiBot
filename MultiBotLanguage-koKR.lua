@@ -1086,6 +1086,16 @@ MultiBot.tips.game.appear =
 "|cffff0000대상에게 순간이동하려면 왼쪽 클릭|r\n"..
 "|cff999999(명령 실행: 대상)|r";
 
+MultiBot.tips.game.delsvwarning =
+"|cffff4444경고|r: 모든 MultiBot 저장 변수를 삭제하려고 합니다.\n이 작업은 되돌릴 수 없습니다.\n\n계속하시겠습니까?";
+
+MultiBot.tips.game.delsv =
+"저장 변수 삭제\n|cffffffff"..
+"이 버튼을 누르면 MultiBot 저장 변수 파일(MultiBot.lua)의 모든 데이터가 영구적으로 삭제됩니다.\n"..
+"이 작업은 취소할 수 없습니다. 신중하게 사용하세요!|r\n\n"..
+"|cffff0000왼쪽 클릭으로 삭제|r\n"..
+"|cff999999(시스템 레벨에서 실행됨)|r";
+
 -- QUESTS --
 
 MultiBot.tips.quests.master =

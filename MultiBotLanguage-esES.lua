@@ -1091,6 +1091,16 @@ MultiBot.tips.game.appear =
 "|cffff0000Clic izquierdo para aparecer junto a tu objetivo|r\n"..
 "|cff999999(Orden de ejecución: Objetivo)|r";
 
+MultiBot.tips.game.delsvwarning =
+"|cffff4444ADVERTENCIA|r: Estás a punto de borrar TODAS las variables guardadas de MultiBot.\nEsta acción es irreversible.\n\n¿Deseas continuar?";
+
+MultiBot.tips.game.delsv =
+"Eliminar variables guardadas\n|cffffffff"..
+"Este botón borrará permanentemente todos los datos del archivo de variables guardadas de MultiBot (MultiBot.lua).\n"..
+"Esta acción no se puede deshacer. ¡Úsalo con precaución!|r\n\n"..
+"|cffff0000Clic izquierdo para eliminar|r\n"..
+"|cff999999(Ejecutado a nivel de sistema)|r";
+
 -- QUESTS --
 
 MultiBot.tips.quests.master =
