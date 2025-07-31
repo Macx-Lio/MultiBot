@@ -2396,37 +2396,6 @@ tRight.addButton("Summon", 136, 0, "ability_hunter_beastcall", MultiBot.tips.sum
 	MultiBot.ActionToGroup("summon")
 end
 
---[[-- DELETE SAVED VARIABLES --
-StaticPopupDialogs["MULTIBOT_DELETE_SV"] = {
-    text = "|cffff4444ATTENTION|r : vous allez effacer TOUTES les saved variables de MultiBot.\nCette action est irréversible.\n\nSouhaitez-vous continuer ?",
-    button1 = YES,
-    button2 = NO,
-    OnAccept = function()
-        if wipe then
-            wipe(MultiBotGlobalSave)
-        else
-            for k in pairs(MultiBotGlobalSave) do MultiBotGlobalSave[k] = nil end
-        end
-        ReloadUI()
-    end,
-    timeout = 0,
-    whileDead = true,
-    hideOnEscape = true,
-}
-
--- DELETE SAVED VARIABLES --
-local tDelSV = tRight.addButton(
-    "DelSV",                           -- clef interne
-    170, 0,                            -- position X=170 (à droite), Y=0
-    "ability_golemstormbolt",                  -- icône (le moteur ajoutera "Interface/Icons/")
-    "Delete saved variables",          -- tooltip
-    "ActionButtonTemplate"             -- template explicite (le même que les boutons d’action)
-)
-
-tDelSV.doLeft = function()
-    StaticPopup_Show("MULTIBOT_DELETE_SV")
-end]]--
-
 -- INVENTORY --
 
 MultiBot.inventory = MultiBot.newFrame(MultiBot, -700, -144, 32, 442, 884)
