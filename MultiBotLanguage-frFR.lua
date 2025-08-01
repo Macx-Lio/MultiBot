@@ -2512,6 +2512,40 @@ MultiBot.tips.warlock.stones.firestone =
 "|cffff0000Clic gauche à nouveau pour retirer|r\n"..
 "|cff999999(Ordre d'exécution : Bot)|r";
 
+MultiBot.tips.warlock.soulstones.masterbutton = 
+"Menu Pierre d’âme NC|cffffffff\n"..
+"Désigner le bot sur lequel poser la Pierre d’âme.|r\n\n"..
+"|cffff0000Clic gauche pour ouvrir le menu|r\n"..
+"|cff999999(Ordre d'exécution : Bot)|r";
+
+MultiBot.tips.warlock.soulstones.self = 
+"Soi-même|cffffffff\n"..
+"Le bot appliquera la Pierre d’âme sur lui-même (stratégie hors-combat)|r\n\n"..
+"|cffff0000Clic gauche pour activer|r\n"..
+"|cffff0000Clic gauche à nouveau pour désactiver|r\n"..
+"|cff999999(Ordre d'exécution : Bot)|r";
+
+MultiBot.tips.warlock.soulstones.master = 
+"Maître|cffffffff\n"..
+"Le bot appliquera la Pierre d’âme sur vous (stratégie hors-combat)|r\n\n"..
+"|cffff0000Clic gauche pour activer|r\n"..
+"|cffff0000Clic gauche à nouveau pour désactiver|r\n"..
+"|cff999999(Ordre d'exécution : Bot)|r";
+
+MultiBot.tips.warlock.soulstones.tank = 
+"Tank|cffffffff\n"..
+"Le bot appliquera la Pierre d’âme sur le tank (stratégie hors-combat)|r\n\n"..
+"|cffff0000Clic gauche pour activer|r\n"..
+"|cffff0000Clic gauche à nouveau pour désactiver|r\n"..
+"|cff999999(Ordre d'exécution : Bot)|r";
+
+MultiBot.tips.warlock.soulstones.healer = 
+"Healer|cffffffff\n"..
+"Le bot appliquera la Pierre d’âme sur le soigneur (stratégie hors-combat)|r\n\n"..
+"|cffff0000Clic gauche pour activer|r\n"..
+"|cffff0000Clic gauche à nouveau pour désactiver|r\n"..
+"|cff999999(Ordre d'exécution : Bot)|r";
+
 MultiBot.tips.warlock.pets.master = 
 "Sélection de familier|cffffffff\n"..
 "Choisissez quel démon le bot doit invoquer.|r\n\n"..

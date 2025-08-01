@@ -3108,6 +3108,40 @@ MultiBot.tips.warlock.stones.firestone =
 "|cffff0000再次左键点击以移除|r\n"..
 "|cff999999（执行顺序：机器人）|r";
 
+MultiBot.tips.warlock.soulstones.masterbutton = 
+"灵魂石菜单（NC）|cffffffff\n"..
+"选择哪个机器人施放灵魂石。|r\n\n"..
+"|cffff0000左键点击打开菜单|r\n"..
+"|cff999999（执行顺序：机器人）|r";
+
+MultiBot.tips.warlock.soulstones.self = 
+"自身|cffffffff\n"..
+"机器人将在自己身上施放灵魂石（非战斗策略）|r\n\n"..
+"|cffff0000左键点击启用|r\n"..
+"|cffff0000再次点击关闭|r\n"..
+"|cff999999（执行顺序：机器人）|r";
+
+MultiBot.tips.warlock.soulstones.master = 
+"主人|cffffffff\n"..
+"机器人将在你身上施放灵魂石（非战斗策略）|r\n\n"..
+"|cffff0000左键点击启用|r\n"..
+"|cffff0000再次点击关闭|r\n"..
+"|cff999999（执行顺序：机器人）|r";
+
+MultiBot.tips.warlock.soulstones.tank = 
+"坦克|cffffffff\n"..
+"机器人将在坦克身上施放灵魂石（非战斗策略）|r\n\n"..
+"|cffff0000左键点击启用|r\n"..
+"|cffff0000再次点击关闭|r\n"..
+"|cff999999（执行顺序：机器人）|r";
+
+MultiBot.tips.warlock.soulstones.healer = 
+"治疗|cffffffff\n"..
+"机器人将在治疗者身上施放灵魂石（非战斗策略）|r\n\n"..
+"|cffff0000左键点击启用|r\n"..
+"|cffff0000再次点击关闭|r\n"..
+"|cff999999（执行顺序：机器人）|r";
+
 MultiBot.tips.warlock.pets.master = 
 "宠物选择|cffffffff\n"..
 "选择机器人应召唤的恶魔。|r\n\n"..

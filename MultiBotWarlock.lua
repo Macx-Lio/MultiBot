@@ -248,18 +248,79 @@ MultiBot.addWarlock = function(pFrame, pCombat, pNormal)
 	end)
 	
 	-- FIN STONES --
+ 
+	-- SOULSTONES (Stratégies de pose) --
+	
+	local btnSoulstones = pFrame.addButton("SoulstonesSelect", -180, 0,
+							"inv_misc_orb_04",
+							MultiBot.tips.warlock.soulstones.masterbutton)
+	
+	local fSoul = pFrame.addFrame("Soulstones", -182, 30)
+	fSoul:Hide()
+	
+	local ssButtons, ssActive = {}, {}
+	local ssList = {
+		{"Self",   "ss self",   "Spell_shadow_Shadowform"},
+		{"Master", "ss master", "Achievement_WorldEvent_LittleHelper"},
+		{"Tank",   "ss tank",   "ability_warrior_defensivestance"},
+		{"Healer", "ss healer", "INV_Elemental_Primal_life"},
+	}
+	
+	local function UpdateSSIcons()
+		local any = false
+		for label, b in pairs(ssButtons) do
+			local ok = ssActive[label] == true
+			if ok then any = true end
+			if b.icon then b.icon:SetDesaturated(not ok) end
+		end
+		if btnSoulstones.icon then
+			btnSoulstones.icon:SetDesaturated(not any)
+		end
+	end
+	
+	btnSoulstones.doLeft = function()  MultiBot.ShowHideSwitch(fSoul)  end
+	
+	local function ToggleSS(pButton, label, cmd)
+		if ssActive[label] then
+			SendChatMessage("nc -"..cmd, "WHISPER", nil, pButton.getName())
+			ssActive[label] = false
+		else
+			SendChatMessage("nc +"..cmd, "WHISPER", nil, pButton.getName())
+			ssActive[label] = true
+		end
+		UpdateSSIcons() ; fSoul:Hide()
+	end
+	
+	for i,v in ipairs(ssList) do
+		local label, cmd, icon = unpack(v)
+		local b = fSoul.addButton("SS" .. label, 0, (i - 1) * 26, icon,
+								MultiBot.tips.warlock.soulstones[label:lower()] or label)
+	
+		ssButtons[label] = b
+		b.doLeft = function(pButton)  ToggleSS(pButton, label, cmd)  end
+	end
+	
+	-- état initial (reconnexion)
+	for _,v in ipairs(ssList) do
+		if MultiBot.isInside(pNormal, v[2]) then ssActive[v[1]] = true end
+	end
+	UpdateSSIcons()
+	
+	fSoul:SetScript("OnShow", function()  UpdateSSIcons()  end)
+	
+	-- FIN SOULSTONES --
 
 	-- PETS --
 	
 	-- 1) Parent button: one notch to the left of “Stones” 
 	local btnPets = pFrame.addButton(
-		"PetsSelect", -180, 0,
+		"PetsSelect", -210, 0,
 		"ability_druid_forceofnature",       -- icon
 		MultiBot.tips.warlock.pets.master
 	)
 	
 	-- 2) Drop-down subframe
-	local fPets = pFrame.addFrame("Pets", -182, 30)
+	local fPets = pFrame.addFrame("Pets", -212, 30)
 	fPets:Hide()
 	fPets.activePet = nil          -- stores the active daemon
 	btnPets.doLeft = function()  MultiBot.ShowHideSwitch(fPets)  end

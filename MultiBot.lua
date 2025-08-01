@@ -2644,6 +2644,7 @@ MultiBot.tips.warlock.buff = {}
 -- NEW
 MultiBot.tips.warlock.curses = {}
 MultiBot.tips.warlock.stones = {}
+MultiBot.tips.warlock.soulstones = {}
 MultiBot.tips.warlock.pets = {}
 
 MultiBot.tips.warlock.stones.master = 
@@ -2664,6 +2665,40 @@ MultiBot.tips.warlock.stones.firestone =
 "Apply Firestone (non-combat strategy)|r\n\n"..
 "|cffff0000Left-click to Apply|r\n"..
 "|cffff0000Left-click again to Remove|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.soulstones.masterbutton = 
+"NC SoulStone Menu|cffffffff\n"..
+"Specify which bot should receive the SoulStone.|r\n\n"..
+"|cffff0000Left-click to open menu|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.soulstones.self = 
+"Self|cffffffff\n"..
+"The bot will apply the SoulStone to itself (non-combat strategy)|r\n\n"..
+"|cffff0000Left-click to Activate|r\n"..
+"|cffff0000Left-click again to Deactivate|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.soulstones.master = 
+"Master|cffffffff\n"..
+"The bot will apply the SoulStone to you (non-combat strategy)|r\n\n"..
+"|cffff0000Left-click to Activate|r\n"..
+"|cffff0000Left-click again to Deactivate|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.soulstones.tank = 
+"Tank|cffffffff\n"..
+"The bot will apply the SoulStone to the Tank (non-combat strategy)|r\n\n"..
+"|cffff0000Left-click to Activate|r\n"..
+"|cffff0000Left-click again to Deactivate|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.soulstones.healer = 
+"Healer|cffffffff\n"..
+"The bot will apply the SoulStone to the Healer (non-combat strategy)|r\n\n"..
+"|cffff0000Left-click to Activate|r\n"..
+"|cffff0000Left-click again to Deactivate|r\n"..
 "|cff999999(Execution Order: Bot)|r";
 
 MultiBot.tips.warlock.pets.master = 

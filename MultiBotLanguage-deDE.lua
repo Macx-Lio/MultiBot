@@ -2477,6 +2477,40 @@ MultiBot.tips.warlock.stones.firestone =
 "|cffff0000Erneut Linksklick zum Entfernen|r\n"..
 "|cff999999(Ausführungsreihenfolge: Bot)|r";
 
+MultiBot.tips.warlock.soulstones.masterbutton = 
+"NC Seelenstein-Menü|cffffffff\n"..
+"Wähle den Bot, auf den der Seelenstein angewendet werden soll.|r\n\n"..
+"|cffff0000Linksklick, um das Menü zu öffnen|r\n"..
+"|cff999999(Ausführungsreihenfolge: Bot)|r";
+
+MultiBot.tips.warlock.soulstones.self = 
+"Selbst|cffffffff\n"..
+"Der Bot wird den Seelenstein auf sich selbst anwenden (Nicht-Kampf-Strategie)|r\n\n"..
+"|cffff0000Linksklick zum Aktivieren|r\n"..
+"|cffff0000Erneut klicken zum Deaktivieren|r\n"..
+"|cff999999(Ausführungsreihenfolge: Bot)|r";
+
+MultiBot.tips.warlock.soulstones.master = 
+"Meister|cffffffff\n"..
+"Der Bot wird den Seelenstein auf dich anwenden (Nicht-Kampf-Strategie)|r\n\n"..
+"|cffff0000Linksklick zum Aktivieren|r\n"..
+"|cffff0000Erneut klicken zum Deaktivieren|r\n"..
+"|cff999999(Ausführungsreihenfolge: Bot)|r";
+
+MultiBot.tips.warlock.soulstones.tank = 
+"Tank|cffffffff\n"..
+"Der Bot wird den Seelenstein auf den Tank anwenden (Nicht-Kampf-Strategie)|r\n\n"..
+"|cffff0000Linksklick zum Aktivieren|r\n"..
+"|cffff0000Erneut klicken zum Deaktivieren|r\n"..
+"|cff999999(Ausführungsreihenfolge: Bot)|r";
+
+MultiBot.tips.warlock.soulstones.healer = 
+"Heiler|cffffffff\n"..
+"Der Bot wird den Seelenstein auf den Heiler anwenden (Nicht-Kampf-Strategie)|r\n\n"..
+"|cffff0000Linksklick zum Aktivieren|r\n"..
+"|cffff0000Erneut klicken zum Deaktivieren|r\n"..
+"|cff999999(Ausführungsreihenfolge: Bot)|r";
+
 MultiBot.tips.warlock.pets.master = 
 "Begleiterauswahl|cffffffff\n"..
 "Wähle, welchen Dämon der Bot beschwören soll.|r\n\n"..

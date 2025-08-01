@@ -2490,6 +2490,40 @@ MultiBot.tips.warlock.stones.firestone =
 "|cffff0000Повторный ЛКМ — убрать|r\n"..
 "|cff999999(Порядок выполнения: Бот)|r";
 
+MultiBot.tips.warlock.soulstones.masterbutton = 
+"Меню Камня души (NC)|cffffffff\n"..
+"Укажите, на какого бота наложить Камень души.|r\n\n"..
+"|cffff0000ЛКМ — открыть меню|r\n"..
+"|cff999999(Порядок выполнения: Бот)|r";
+
+MultiBot.tips.warlock.soulstones.self = 
+"На себя|cffffffff\n"..
+"Бот применит Камень души на себя (стратегия вне боя)|r\n\n"..
+"|cffff0000ЛКМ — включить|r\n"..
+"|cffff0000Повторный ЛКМ — выключить|r\n"..
+"|cff999999(Порядок выполнения: Бот)|r";
+
+MultiBot.tips.warlock.soulstones.master = 
+"На игрока|cffffffff\n"..
+"Бот применит Камень души на вас (стратегия вне боя)|r\n\n"..
+"|cffff0000ЛКМ — включить|r\n"..
+"|cffff0000Повторный ЛКМ — выключить|r\n"..
+"|cff999999(Порядок выполнения: Бот)|r";
+
+MultiBot.tips.warlock.soulstones.tank = 
+"Танк|cffffffff\n"..
+"Бот применит Камень души на танка (стратегия вне боя)|r\n\n"..
+"|cffff0000ЛКМ — включить|r\n"..
+"|cffff0000Повторный ЛКМ — выключить|r\n"..
+"|cff999999(Порядок выполнения: Бот)|r";
+
+MultiBot.tips.warlock.soulstones.healer = 
+"Лекарь|cffffffff\n"..
+"Бот применит Камень души на лекаря (стратегия вне боя)|r\n\n"..
+"|cffff0000ЛКМ — включить|r\n"..
+"|cffff0000Повторный ЛКМ — выключить|r\n"..
+"|cff999999(Порядок выполнения: Бот)|r";
+
 MultiBot.tips.warlock.pets.master =
 "Выбор питомца|cffffffff\n"..
 "Выберите, какого демона бот должен призвать.|r\n\n"..

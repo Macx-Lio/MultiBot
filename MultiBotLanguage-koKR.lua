@@ -2477,6 +2477,40 @@ MultiBot.tips.warlock.stones.firestone =
 "|cffff0000다시 좌클릭으로 제거|r\n"..
 "|cff999999(실행 순서: 봇)|r";
 
+MultiBot.tips.warlock.soulstones.masterbutton = 
+"영혼석 메뉴 (NC)|cffffffff\n"..
+"영혼석을 사용할 봇을 선택합니다.|r\n\n"..
+"|cffff0000왼쪽 클릭: 메뉴 열기|r\n"..
+"|cff999999(실행 순서: 봇)|r";
+
+MultiBot.tips.warlock.soulstones.self = 
+"자기 자신|cffffffff\n"..
+"봇이 자신에게 영혼석을 사용합니다 (비전투 전략)|r\n\n"..
+"|cffff0000왼쪽 클릭: 활성화|r\n"..
+"|cffff0000다시 클릭: 비활성화|r\n"..
+"|cff999999(실행 순서: 봇)|r";
+
+MultiBot.tips.warlock.soulstones.master = 
+"플레이어|cffffffff\n"..
+"봇이 당신에게 영혼석을 사용합니다 (비전투 전략)|r\n\n"..
+"|cffff0000왼쪽 클릭: 활성화|r\n"..
+"|cffff0000다시 클릭: 비활성화|r\n"..
+"|cff999999(실행 순서: 봇)|r";
+
+MultiBot.tips.warlock.soulstones.tank = 
+"탱커|cffffffff\n"..
+"봇이 탱커에게 영혼석을 사용합니다 (비전투 전략)|r\n\n"..
+"|cffff0000왼쪽 클릭: 활성화|r\n"..
+"|cffff0000다시 클릭: 비활성화|r\n"..
+"|cff999999(실행 순서: 봇)|r";
+
+MultiBot.tips.warlock.soulstones.healer = 
+"힐러|cffffffff\n"..
+"봇이 힐러에게 영혼석을 사용합니다 (비전투 전략)|r\n\n"..
+"|cffff0000왼쪽 클릭: 활성화|r\n"..
+"|cffff0000다시 클릭: 비활성화|r\n"..
+"|cff999999(실행 순서: 봇)|r";
+
 -- Familiers
 MultiBot.tips.warlock.pets.master =
 "소환 선택|cffffffff\n"..

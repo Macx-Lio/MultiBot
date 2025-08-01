@@ -2493,6 +2493,40 @@ MultiBot.tips.warlock.stones.firestone =
 "|cffff0000Clic izquierdo de nuevo para quitar|r\n"..
 "|cff999999(Orden de ejecución: Bot)|r";
 
+MultiBot.tips.warlock.soulstones.masterbutton = 
+"Menú de Piedra de Alma NC|cffffffff\n"..
+"Indica qué bot recibirá la Piedra de Alma.|r\n\n"..
+"|cffff0000Clic izquierdo para abrir el menú|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.soulstones.self = 
+"Uno mismo|cffffffff\n"..
+"El bot aplicará la Piedra de Alma a sí mismo (estrategia fuera de combate)|r\n\n"..
+"|cffff0000Clic izquierdo para activar|r\n"..
+"|cffff0000Clic izquierdo nuevamente para desactivar|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.soulstones.master = 
+"Maestro|cffffffff\n"..
+"El bot aplicará la Piedra de Alma sobre ti (estrategia fuera de combate)|r\n\n"..
+"|cffff0000Clic izquierdo para activar|r\n"..
+"|cffff0000Clic izquierdo nuevamente para desactivar|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.soulstones.tank = 
+"Tanque|cffffffff\n"..
+"El bot aplicará la Piedra de Alma al tanque (estrategia fuera de combate)|r\n\n"..
+"|cffff0000Clic izquierdo para activar|r\n"..
+"|cffff0000Clic izquierdo nuevamente para desactivar|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.soulstones.healer = 
+"Sanador|cffffffff\n"..
+"El bot aplicará la Piedra de Alma al sanador (estrategia fuera de combate)|r\n\n"..
+"|cffff0000Clic izquierdo para activar|r\n"..
+"|cffff0000Clic izquierdo nuevamente para desactivar|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
 MultiBot.tips.warlock.pets.master = 
 "Selección de mascota|cffffffff\n"..
 "Elige qué demonio debe invocar el bot.|r\n\n"..
