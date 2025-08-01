@@ -2597,6 +2597,13 @@ MultiBot.tips.every.autogear =
 "|cffff0000左键点击启动自动装备|r\n"..
 "|cff999999（执行顺序：机器人）|r";
 
+MultiBot.tips.every.maintenance =
+"维护|cffffffff\n"..
+"启用机器人以学习所有可用的法术和技能，\n"..
+"补充消耗品，附魔装备并进行修理。|r\n\n"..
+"|cffff0000左键点击开始维护|r\n"..
+"|cff999999（执行顺序：Bot）|r";
+
 MultiBot.tips.every.summon =
 "召唤 |cffffffff\n"..
 "将此机器人召唤到你的位置。|r\n\n"..

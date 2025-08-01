@@ -2711,6 +2711,14 @@ MultiBot.tips.every.autogear =
 "기준에 따라 자동으로 장착합니다.|r\n\n"..
 "|cffff0000왼쪽 클릭으로 자동 장비 시작|r\n"..
 "|cff999999(실행 순서: 봇)|r";
+
+MultiBot.tips.every.maintenance =
+"정비|cffffffff\n"..
+"봇을 활성화하여 사용 가능한 모든 주문과 기술을 배우고,\n"..
+"소모품을 보충하며, 장비에 마법 부여 및 수리를 수행합니다.|r\n\n"..
+"|cffff0000좌클릭으로 정비 시작|r\n"..
+"|cff999999(실행 순서: 봇)|r";
+
 MultiBot.tips.every.summon =
 "소환|cffffffff\n"..
 "이 로봇을 당신의 위치로 소환합니다.|r\n\n"..

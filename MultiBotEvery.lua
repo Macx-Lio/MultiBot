@@ -2,7 +2,7 @@ MultiBot.addEvery = function(pFrame, pCombat, pNormal)
 	
     -- MENU MISC --------------------------------------------
     -- Crée un sous-frame « Misc » au-dessus du bouton
-    local tMisc = pFrame.addFrame("Misc",  64,  32)   -- 64 = même X que l'ancien Autogear, 32 = hauteur du menu
+    local tMisc = pFrame.addFrame("Misc",  64,  29)
     tMisc:Hide()
  
     -- Bouton parent « Misc »
@@ -14,21 +14,19 @@ MultiBot.addEvery = function(pFrame, pCombat, pNormal)
           tMisc:Show()
        end
     end
- 
-    -- Sous-boutons dans le menu « Misc » (déroulant vers le haut)
+
+	local dy = 26
+	local y  = 0
 	
-	tMisc.addButton("Wipe",       0,  0, "Spell_Holy_GuardianSpirit", MultiBot.tips.every.wipe)
-    .doLeft = function(pButton)
-       MultiBot.ActionToTarget("wipe", pButton.getName())
-       tMisc:Hide()
-    end
-	
-    tMisc.addButton("Autogear",   0,   32, "inv_misc_enggizmos_30", MultiBot.tips.every.autogear)
-    .doLeft = function(pButton)
-       SendChatMessage("autogear", "WHISPER", nil, pButton.getName())
-       tMisc:Hide()
-    end
- 
+	for _, data in ipairs{
+		{ "Wipe",        "Achievement_Halloween_Ghost_01", MultiBot.tips.every.wipe,        function(b) MultiBot.ActionToTarget("wipe", b.getName()) end },
+		{ "Autogear",    "inv_misc_enggizmos_30",     MultiBot.tips.every.autogear,    function(b) SendChatMessage("autogear", "WHISPER", nil, b.getName()) end },
+		{ "Maintenance", "Achievement_Halloween_Smiley_01",     MultiBot.tips.every.maintenance, function(b) SendChatMessage("maintenance", "WHISPER", nil, b.getName()) end },
+	} do
+		local btn = tMisc.addButton(data[1], 0, y, data[2], data[3])
+		btn.doLeft = data[4]
+		y = y + dy
+	end
     -- MENU MISC END-----------------------------------------
 	   
 	pFrame.addButton("Summon", 94, 0, "ability_hunter_beastcall", MultiBot.tips.every.summon)

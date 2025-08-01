@@ -2717,6 +2717,13 @@ MultiBot.tips.every.autogear =
 "|cffff0000Linksklick zum Starten der Auto-Ausrüstung|r\n"..
 "|cff999999(Ausführungsreihenfolge: Bot)|r"
 
+MultiBot.tips.every.maintenance =
+"Wartung|cffffffff\n"..
+"Aktiviere den Bot, um alle verfügbaren Zauber und Fertigkeiten zu erlernen,\n"..
+"Verbrauchsgüter aufzufüllen, Ausrüstung zu verzaubern und zu reparieren.|r\n\n"..
+"|cffff0000Linksklick, um die Wartung zu starten|r\n"..
+"|cff999999(Ausführungsreihenfolge: Bot)|r";
+
 MultiBot.tips.every.summon =
 "Summon|cffffffff\n"..
 "Diese Schaltfläche beschwört den Bot an deine Position.|r\n\n"..

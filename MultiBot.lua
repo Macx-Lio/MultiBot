@@ -2912,6 +2912,13 @@ MultiBot.tips.every.autogear =
 "|cffff0000Left-click to start AutoGear|r\n"..
 "|cff999999(Execution order: Bot)|r";
 
+MultiBot.tips.every.maintenance =
+"Maintenance|cffffffff\n"..
+"Enable bot to learn all available spells and skills, \n"..
+"supplement consumables, enchant gear, and repair.|r\n\n"..
+"|cffff0000Left-click to start Maintenance|r\n"..
+"|cff999999(Execution order: Bot)|r";
+
 MultiBot.tips.every.summon =
 "Summon|cffffffff\n"..
 "Summons this Bot to your Position.|r\n\n"..

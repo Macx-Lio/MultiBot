@@ -2754,6 +2754,13 @@ MultiBot.tips.every.autogear =
 "|cffff0000Clic gauche pour lancer AutoGear|r\n"..
 "|cff999999(Ordre d'exécution : Bot)|r";
 
+MultiBot.tips.every.maintenance =
+"Maintenance|cffffffff\n"..
+"Active le bot pour apprendre tous les sorts et compétences disponibles,\n"..
+"recharger les consommables, enchanter l'équipement et réparer.|r\n\n"..
+"|cffff0000Clic gauche pour lancer la maintenance|r\n"..
+"|cff999999(Ordre d'exécution : Bot)|r";
+
 MultiBot.tips.every.summon =
 "Invocation|cffffffff\n"..
 "Fait apparaître ce Bot à votre position.|r\n\n"..
