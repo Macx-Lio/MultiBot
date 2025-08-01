@@ -1469,13 +1469,6 @@ tBotPopup:SetScript("OnDragStart", tBotPopup.StartMoving)
 tBotPopup:SetScript("OnDragStop",  tBotPopup.StopMovingOrSizing)
 tBotPopup:Hide()
 
--- AJOUT ON VIDE TOUT
-tBotPopup:SetScript("OnHide", function()
-    MultiBot.BotQuestsIncompleted = {}
-    ClearBotContent()
-end)
--- Fin de l’ajout
-
 local closeBtn = CreateFrame("Button", nil, tBotPopup, "UIPanelCloseButton")
 closeBtn:SetPoint("TOPRIGHT", -2, -2)
 
@@ -1499,6 +1492,13 @@ local function ClearBotContent()
         child:SetParent(nil)
     end
 end
+
+-- AJOUT ON VIDE TOUT
+tBotPopup:SetScript("OnHide", function()
+    MultiBot.BotQuestsIncompleted = {}
+    ClearBotContent()
+end)
+-- Fin de l’ajout
 
 local function BuildBotQuestList(botName)
     ClearBotContent()
@@ -1688,13 +1688,6 @@ tBotCompPopup:SetScript("OnDragStart", tBotCompPopup.StartMoving)
 tBotCompPopup:SetScript("OnDragStop",  tBotCompPopup.StopMovingOrSizing)
 tBotCompPopup:Hide()
 
--- AJOUT ON VIDE TOUT
-tBotCompPopup:SetScript("OnHide", function()
-    MultiBot.BotQuestsCompleted = {}
-    ClearCompContent()
-end)
--- Fin de l’ajout
-
 local closeBtn2 = CreateFrame("Button", nil, tBotCompPopup, "UIPanelCloseButton")
 closeBtn2:SetPoint("TOPRIGHT", -2, -2)
 
@@ -1718,6 +1711,13 @@ local function ClearCompContent()
         child:SetParent(nil)
     end
 end
+
+-- AJOUT ON VIDE TOUT
+tBotCompPopup:SetScript("OnHide", function()
+    MultiBot.BotQuestsCompleted = {}
+    ClearCompContent()
+end)
+-- Fin de l’ajout
 
 -- Build pour un seul bot
 local function BuildBotCompletedList(botName)
@@ -1914,15 +1914,6 @@ tBotAllPopup:SetScript("OnDragStart", tBotAllPopup.StartMoving)
 tBotAllPopup:SetScript("OnDragStop",  tBotAllPopup.StopMovingOrSizing)
 tBotAllPopup:Hide()
 
--- AJOUT ON VIDE TOUT
-tBotAllPopup:SetScript("OnHide", function()
-    MultiBot.BotQuestsAll         = {}
-    MultiBot.BotQuestsCompleted   = {}
-    MultiBot.BotQuestsIncompleted = {}
-    MultiBot.ClearAllContent()
-end)
--- Fin de l’ajout
-
 -- On expose immédiatement pour qu'il existe dans SendAll
 MultiBot.tBotAllPopup = tBotAllPopup
 
@@ -1975,6 +1966,15 @@ function MultiBot.ClearAllContent()
         contentAll.text:SetText("")
     end
 end
+
+-- AJOUT ON VIDE TOUT
+tBotAllPopup:SetScript("OnHide", function()
+    MultiBot.BotQuestsAll         = {}
+    MultiBot.BotQuestsCompleted   = {}
+    MultiBot.BotQuestsIncompleted = {}
+    MultiBot.ClearAllContent()
+end)
+-- Fin de l’ajout
 
 -- Build pour un seul bot
 function MultiBot.BuildBotAllList(botName)
