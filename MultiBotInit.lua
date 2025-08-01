@@ -1,6 +1,29 @@
+-- ------------------------------------------------------------------
+--  Helper universel : TimerAfter 
+-- ------------------------------------------------------------------
+if not TimerAfter then
+    function TimerAfter(delay, callback)
+        if C_Timer and C_Timer.After then
+            return C_Timer.After(delay, callback)
+        end
+        local f = CreateFrame("Frame")
+        f.elapsed = 0
+        f:SetScript("OnUpdate", function(self, dt)
+            self.elapsed = self.elapsed + dt
+            if self.elapsed >= delay then
+                self:SetScript("OnUpdate", nil)
+                if callback then pcall(callback) end
+            end
+        end)
+    end
+    -- rendez-la accessible ailleurs
+    MultiBot    = _G.MultiBot or {}
+    MultiBot.TimerAfter = TimerAfter
+end
+
 -- MULTIBAR --
 
-local tMultiBar = MultiBot.addFrame("MultiBar", -262, 144, 36)
+local tMultiBar = MultiBot.addFrame("MultiBar", -322, 144, 36)
 tMultiBar:SetMovable(true)
 
 -- LEFT --
@@ -1178,133 +1201,1242 @@ tMasters.addButton("Appear", 0, 170, "spell_holy_divinespirit", MultiBot.tips.ga
 	MultiBot.doDotWithTarget(".appear")
 end
 
+-- DELETE SAVED VARIABLES --
+StaticPopupDialogs["MULTIBOT_DELETE_SV"] = {
+    text = MultiBot.tips.game.delsvwarning,
+    button1 = YES,
+    button2 = NO,
+    OnAccept = function()
+        if wipe then
+            wipe(MultiBotGlobalSave)
+        else
+            for k in pairs(MultiBotGlobalSave) do MultiBotGlobalSave[k] = nil end
+        end
+        ReloadUI()
+    end,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+}
+
+tMasters.addButton("DelSV", 0, 204, "ability_golemstormbolt", MultiBot.tips.game.delsv, "ActionButtonTemplate")
+
+.doLeft = function()
+    StaticPopup_Show("MULTIBOT_DELETE_SV")
+end
+
 -- RIGHT --
 
 local tRight = tMultiBar.addFrame("Right", 34, 2, 32)
 
--- QUEST --
+-- QUESTS MENU --
+-- flags par défaut
+MultiBot._lastIncMode  = "WHISPER"
+MultiBot._lastCompMode = "WHISPER"
+MultiBot._lastAllMode       = "WHISPER"
+MultiBot._awaitingQuestsAll = false
+MultiBot._buildingAllQuests = false
+MultiBot._blockOtherQuests = false
+-- MultiBot.BotQuestsAll       = MultiBot.BotQuestsAll or {}
 
-local tButton = tRight.addButton("Quests", 0, 0, "inv_misc_book_07", MultiBot.tips.quests.master)
-tButton.doRight = function(pButton)
-	local tEntries, tQuests = GetNumQuestLogEntries()
-	local tFrame = pButton.parent.frames["Quests"]
-	local tIndex = 0
-	local tShow = 1
-	
-	for key, value in pairs(tFrame.buttons) do value:Hide() end
-	for key, value in pairs(tFrame.texts) do value:Hide() end
-	table.wipe(tFrame.buttons)
-	table.wipe(tFrame.texts)
-	tFrame.buttons = {}
-	tFrame.texts = {}
-	
-	tFrame.limit = 0
-	tFrame.from = 1
-	tFrame.to = 10
-	
-	tFrame.addButton("Browse", 0, 300, "Interface\\AddOns\\MultiBot\\Icons\\filter_browse.blp", "")
-	.doLeft = function(pButton)
-		local tFrom = pButton.parent.from + 10
-		local tTo = pButton.parent.to + 10
-		
-		if(tFrom > pButton.parent.limit) then
-			tFrom = 1
-			tTo = 10
-		end
-		
-		if(tTo > pButton.parent.limit) then
-			tTo = pButton.parent.limit
-		end
-		
-		for i = 1, pButton.parent.limit do
-			if(i < tFrom or i > tTo) then
-				pButton.parent.buttons["Quest" .. i]:Hide()
-				pButton.parent.texts["Title" .. i]:Hide()
-			else
-				pButton.parent.buttons["Quest" .. i]:Show()
-				pButton.parent.texts["Title" .. i]:Show()
-			end
-		end
-		
-		tFrame.from = tFrom
-		tFrame.to = tTo
-		
-		pButton.setPoint(0, ((tTo - 1)%10 + 1) * 30)
-	end
-	
-	for i = 1, tEntries do
-		local tLink = GetQuestLink(i)
-		local tTitle, tLevel, tGroup, tHeader, tCollapsed, tComplete = GetQuestLogTitle(i)
-		
-		if(tCollapsed == nil) then
-			tFrame.limit = tFrame.limit + 1
-			
-			local tAmount = 0
-			local tButton = tFrame.addButton("Quest" .. tFrame.limit, 0, tIndex * 30, "inv_misc_note_01", tLink)
-			tButton.link = tLink
-			tButton.id = i
-			
-			tButton.doRight = function(pButton)
-				if(GetNumRaidMembers() > 0) then
-					SendChatMessage("drop " .. pButton.link, "RAID")
-				elseif(GetNumPartyMembers() > 0) then
-					SendChatMessage("drop " .. pButton.link, "PARTY")
-				end
-				
-				SelectQuestLogEntry(pButton.id)
-				SetAbandonQuest()
-				AbandonQuest()
-			end
-			
-			tButton.doLeft = function(pButton)
-				SelectQuestLogEntry(pButton.id)
-				QuestLogPushQuest()
-			end
-			
-			if(GetNumRaidMembers() > 0) then
-				for n = 1, 40 do
-					if(IsUnitOnQuest(i, "raid" .. n)) then tAmount = tAmount + 1 end
-				end
-			elseif(GetNumPartyMembers() > 0) then
-				for n = 1, 4 do
-					if(IsUnitOnQuest(i, "party" .. n)) then tAmount = tAmount + 1 end
-				end
-			end
-			
-			local tText = tFrame.addText("Title" .. tFrame.limit, "[" .. tAmount .. "] " .. tTitle, "BOTTOMLEFT", 30, tIndex * 30 + 14, 12)
-			
-			if(tShow >= tFrame.from and tShow <= tFrame.to) then
-				tButton:Show()
-				tText:Show()
-			else
-				tButton:Hide()
-				tText:Hide()
-			end
-			
-			tShow = tShow + 1
-			tIndex = (tIndex + 1)%10
-		end
-	end
-	
-	if(tFrame.limit > 10)
-	then tFrame.buttons["Browse"]:Show()
-	else tFrame.buttons["Browse"]:Hide()
-	end
-end
-tButton.doLeft = function(pButton)
-	if(MultiBot.ShowHideSwitch(pButton.parent.frames["Quests"])) then pButton.doRight(pButton) end
-end
+-- HIDDEN TOOLTIP TO CATCH LOC --
+local LocalizeQuestTooltip = CreateFrame("GameTooltip", "MB_LocalizeQuestTooltip", UIParent, "GameTooltipTemplate")
+LocalizeQuestTooltip:SetOwner(UIParent, "ANCHOR_NONE")
 
-local tQuests = tRight.addFrame("Quests", -2, 64)
+local function GetLocalizedQuestName(questID)
+    LocalizeQuestTooltip:ClearLines()
+    -- construit une hyperlink quest:<ID>
+    LocalizeQuestTooltip:SetHyperlink("quest:"..questID)
+    -- lit la première ligne du tooltip
+    local textObj = _G["MB_LocalizeQuestTooltipTextLeft1"]
+    return (textObj and textObj:GetText()) or tostring(questID)
+end
+-- END HIDDEN TOOLTIP --
+
+-- MAIN BUTTON --
+local tButton = tRight.addButton("Quests Menu", 0, 0,
+                                 "achievement_quests_completed_06",
+                                 MultiBot.tips.quests.main)
+local tQuestMenu = tRight.addFrame("QuestMenu", -2, 64)
+tQuestMenu:Hide()
+tButton.doLeft  = function(p) MultiBot.ShowHideSwitch(p.parent.frames["QuestMenu"]) end
+tButton.doRight = tButton.doLeft
+-- END MAIN BUTTON --
+
+-- BUTTON Accept * -- 
+tQuestMenu.addButton("AcceptAll", 0, 30,
+                     "inv_misc_note_02", MultiBot.tips.quests.accept)
+.doLeft = function() MultiBot.ActionToGroup("accept *") end
+-- END BUTTON Accept * -- 
+
+-- POP-UP Frame for Quests --
+local tQuests = CreateFrame("Frame", "MB_QuestPopup", UIParent)
+tQuests:SetSize(370, 460)
+tQuests:SetPoint("CENTER")
+tQuests:SetFrameStrata("DIALOG")
+tQuests:SetBackdrop({
+    bgFile   = "Interface\\DialogFrame\\UI-DialogBox-Background",
+    edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+    tile     = true, tileSize = 32, edgeSize = 16,
+    insets   = { left = 4, right = 4, top = 4, bottom = 4 }
+})
+tQuests:EnableMouse(true)
+tQuests:SetMovable(true)
+tQuests:RegisterForDrag("LeftButton")
+tQuests:SetScript("OnDragStart", tQuests.StartMoving)
+tQuests:SetScript("OnDragStop",  tQuests.StopMovingOrSizing)
 tQuests:Hide()
 
-local tAccpet = tQuests.addFrame("Accept", 0, -30, 28)
-tAccpet:Show()
+-- bouton X
+local close = CreateFrame("Button", nil, tQuests, "UIPanelCloseButton")
+close:SetPoint("TOPRIGHT", -2, -2)
 
-tAccpet.addButton("Accept", 0, 0, "inv_misc_note_02", MultiBot.tips.quests.accept)
-.doLeft = function(pButton)
-	MultiBot.ActionToGroup("accept *")
+-- barre de titre
+local title = tQuests:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+title:SetPoint("TOP", 0, -10)
+title:SetText("Quêtes du personnage")
+
+-- ScrollFrame + ScrollBar
+local scrollFrame = CreateFrame("ScrollFrame", "MB_QuestScroll", tQuests, "UIPanelScrollFrameTemplate")
+scrollFrame:SetPoint("TOPLEFT", 14, -38)
+scrollFrame:SetPoint("BOTTOMRIGHT", -30, 14)
+
+local content = CreateFrame("Frame", nil, scrollFrame)
+content:SetWidth(1)              -- largeur auto
+scrollFrame:SetScrollChild(content)
+-- END POP-UP Frame for “Quests” --
+
+-- BUTTON Quests --
+local tListBtn = tQuestMenu.addButton("Quests", 0, -30,
+                                      "inv_misc_book_07", MultiBot.tips.quests.master)
+-- requis par MultiBotHandler
+tRight.buttons["Quests"] = tListBtn
+
+-- helpers
+local function ClearContent()
+    for _, child in ipairs({content:GetChildren()}) do
+        child:Hide()
+        child:SetParent(nil)
+    end
 end
+
+local function MemberNamesOnQuest(questIndex)
+    local names = {}
+    if GetNumRaidMembers() > 0 then
+        for n = 1, 40 do
+            local unit = "raid"..n
+            if UnitExists(unit) and IsUnitOnQuest(questIndex, unit) then
+                local name = UnitName(unit)          -- ← récupère juste le nom
+                if name then table.insert(names, name) end
+            end
+        end
+    elseif GetNumPartyMembers() > 0 then
+        for n = 1, 4 do
+            local unit = "party"..n
+            if UnitExists(unit) and IsUnitOnQuest(questIndex, unit) then
+                local name = UnitName(unit)
+                if name then table.insert(names, name) end
+            end
+        end
+    end
+    return names
+end
+
+-- CLIC DROIT : génère et rafraichit la liste
+tListBtn.doRight = function()
+    ClearContent()
+
+    local entries = GetNumQuestLogEntries()
+    local lineHeight, y = 24, -4
+
+    for i = 1, entries do
+        local link  = GetQuestLink(i)
+        local questID = tonumber(link and link:match("|Hquest:(%d+):"))
+        local title, level, _, header, collapsed = GetQuestLogTitle(i)
+
+        if collapsed == nil then                               -- entrée réelle
+            local line = CreateFrame("Frame", nil, content)
+            line:SetSize(300, lineHeight)
+            line:SetPoint("TOPLEFT", 0, y)
+
+            -- icône
+            local icon = line:CreateTexture(nil, "ARTWORK")
+            icon:SetTexture("Interface\\Icons\\inv_misc_note_01")
+            icon:SetSize(20, 20)
+            icon:SetPoint("LEFT")
+
+            -- lien de quête en SimpleHTML
+            local html = CreateFrame("SimpleHTML", nil, line)
+            html:SetSize(260, 20)
+            html:SetPoint("LEFT", 24, 0)
+            html:SetFontObject("GameFontNormal")
+            html:SetText(link:gsub("%[", "|cff00ff00["):gsub("%]", "]|r"))
+            html:SetHyperlinksEnabled(true)
+
+            -- Tooltip
+            html:SetScript("OnHyperlinkEnter", function(self, linkData, fullLink)
+                GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+                GameTooltip:SetHyperlink(fullLink)
+
+                -- Ajoute les objectifs de la quête
+                local numObj = GetNumQuestLeaderBoards(i)
+                if numObj and numObj > 0 then
+                    for k = 1, numObj do
+                        local txtObj, objType, finished = GetQuestLogLeaderBoard(k, i)
+                        if txtObj then
+                            local r, g, b = finished and 0.5 or 1, finished and 0.5 or 1, finished and 0.5 or 1
+                            GameTooltip:AddLine("• "..txtObj, r, g, b)
+                        end
+                    end
+                end
+
+                -- Liste des membres/bots sur la quête
+                local members = MemberNamesOnQuest(i)
+                if #members > 0 then
+                    GameTooltip:AddLine(" ", 1, 1, 1)
+                    GameTooltip:AddLine("Groupe :", 0.8, 0.8, 0.8)
+                    for _, n in ipairs(members) do GameTooltip:AddLine("- "..n) end
+                end
+
+                GameTooltip:Show()
+            end)
+            html:SetScript("OnHyperlinkLeave", function() GameTooltip:Hide() end)
+
+            -- CLIC SUR LE LIEN DE LA QUETE
+            html:SetScript("OnHyperlinkClick", function(self, linkData, link, button)
+                if link:match("|Hquest:") then
+                    local questIDClicked = tonumber(link:match("|Hquest:(%d+):"))
+                    -- Retrouver l'index de la quête dans le journal
+                    for idx = 1, GetNumQuestLogEntries() do
+                        local qLink = GetQuestLink(idx)
+                        if qLink and tonumber(qLink:match("|Hquest:(%d+):")) == questIDClicked then
+                            SelectQuestLogEntry(idx)
+                            if button == "RightButton" then
+                                if GetNumRaidMembers() > 0 then
+                                    SendChatMessage("drop "..qLink, "RAID")
+                                elseif GetNumPartyMembers() > 0 then
+                                    SendChatMessage("drop "..qLink, "PARTY")
+                                end
+                                SetAbandonQuest()
+                                AbandonQuest()
+                            else
+                                QuestLogPushQuest()
+                            end
+                            break
+                        end
+                    end
+                end
+            end)
+
+            y = y - lineHeight
+        end
+    end
+    content:SetHeight(-y + 4)   -- hauteur totale des lignes
+    scrollFrame:SetVerticalScroll(0)  -- remonter en haut
+end
+
+-- CLIC GAUCHE : show/hide la fenêtre
+tListBtn.doLeft = function()
+    if tQuests:IsShown() then
+        tQuests:Hide()
+    else
+        tQuests:Show()
+        tListBtn.doRight()
+    end
+end
+
+-- END BUTTON QUESTS --
+
+-- BUTTON QUESTS INCOMPLETED with sub buttons --
+-- Table de stockage
+MultiBot.BotQuestsIncompleted = {}  -- [botName] = { [questID]=questName, ... }
+
+-- Popup Liste des quêtes du bot
+local tBotPopup = CreateFrame("Frame", "MB_BotQuestPopup", UIParent)
+tBotPopup:SetSize(360, 400)
+tBotPopup:SetPoint("CENTER")
+tBotPopup:SetFrameStrata("DIALOG")
+tBotPopup:SetBackdrop({
+    bgFile   = "Interface\\DialogFrame\\UI-DialogBox-Background",
+    edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+    tile     = true, tileSize = 32, edgeSize = 16,
+    insets   = { left = 4, right = 4, top = 4, bottom = 4 }
+})
+tBotPopup:EnableMouse(true)
+tBotPopup:SetMovable(true)
+tBotPopup:RegisterForDrag("LeftButton")
+tBotPopup:SetScript("OnDragStart", tBotPopup.StartMoving)
+tBotPopup:SetScript("OnDragStop",  tBotPopup.StopMovingOrSizing)
+tBotPopup:Hide()
+
+-- AJOUT ON VIDE TOUT
+tBotPopup:SetScript("OnHide", function()
+    MultiBot.BotQuestsIncompleted = {}
+    ClearBotContent()
+end)
+-- Fin de l’ajout
+
+local closeBtn = CreateFrame("Button", nil, tBotPopup, "UIPanelCloseButton")
+closeBtn:SetPoint("TOPRIGHT", -2, -2)
+
+local header = tBotPopup:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+header:SetPoint("TOP", 0, -10)
+header:SetText(MultiBot.tips.quests.incomplist)
+
+local scroll = CreateFrame("ScrollFrame", "MB_BotQuestScroll", tBotPopup, "UIPanelScrollFrameTemplate")
+scroll:SetPoint("TOPLEFT", 14, -38)
+scroll:SetPoint("BOTTOMRIGHT", -30, 14)
+
+local contentBot = CreateFrame("Frame", nil, scroll)
+contentBot:SetWidth(1)
+scroll:SetScrollChild(contentBot)
+
+MultiBot.tBotPopup = tBotPopup
+
+local function ClearBotContent()
+    for _, child in ipairs({ contentBot:GetChildren() }) do
+        child:Hide()
+        child:SetParent(nil)
+    end
+end
+
+local function BuildBotQuestList(botName)
+    ClearBotContent()
+    local quests = MultiBot.BotQuestsIncompleted[botName] or {}
+    local y = -4
+    for id, name in pairs(quests) do
+        local line = CreateFrame("Frame", nil, contentBot)
+        line:SetSize(300, 24)
+        line:SetPoint("TOPLEFT", 0, y)
+
+        local icon = line:CreateTexture(nil, "ARTWORK")
+        icon:SetTexture("Interface\\Icons\\inv_misc_note_02")
+        icon:SetSize(20,20)
+        icon:SetPoint("LEFT")
+
+        local locName = GetLocalizedQuestName(id) or name
+        local link = ("|cff00ff00|Hquest:%s:0|h[%s]|h|r"):format(id, locName)
+        local html = CreateFrame("SimpleHTML", nil, line)
+        html:SetSize(260, 20)
+        html:SetPoint("LEFT", 24, 0)
+        html:SetFontObject("GameFontNormal")
+        html:SetText(link)
+        html:SetHyperlinksEnabled(true)
+        html:SetScript("OnHyperlinkEnter", function(self, linkData, link)
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetHyperlink(link)
+            GameTooltip:Show()
+        end)
+        html:SetScript("OnHyperlinkLeave", function() GameTooltip:Hide() end)
+
+        y = y - 24
+    end
+    contentBot:SetHeight(-y + 4)
+    scroll:SetVerticalScroll(0)
+end
+
+MultiBot.BuildBotQuestList = BuildBotQuestList
+
+-- Reconstruit la popup en mode GROUP on agrège toutes les quêtes
+local function BuildAggregatedQuestList()
+    ClearBotContent()
+
+    -- Construit la table id { name = ..., bots = { … } }
+    local questMap = {}
+    for botName, quests in pairs(MultiBot.BotQuestsIncompleted) do
+        for id, name in pairs(quests) do
+            local locName = GetLocalizedQuestName(id) or name
+            if not questMap[id] then
+                questMap[id] = { name = locName, bots = {} }
+            end
+            table.insert(questMap[id].bots, botName)
+        end
+    end
+
+    -- 2Affiche chaque quête puis la ligne des bots
+    local y = -4
+    for id, data in pairs(questMap) do
+        -- ligne quête
+        local lineQ = CreateFrame("Frame", nil, contentBot)
+        lineQ:SetSize(300, 24)
+        lineQ:SetPoint("TOPLEFT", 0, y)
+
+        -- icône
+        local icon = lineQ:CreateTexture(nil, "ARTWORK")
+        icon:SetTexture("Interface\\Icons\\inv_misc_note_02")
+        icon:SetSize(20,20)
+        icon:SetPoint("LEFT")
+
+        -- lien cliquable
+        local link = ("|cff00ff00|Hquest:%s:0|h[%s]|h|r"):format(id, data.name)
+        local htmlQ = CreateFrame("SimpleHTML", nil, lineQ)
+        htmlQ:SetSize(260, 20)
+        htmlQ:SetPoint("LEFT", 24, 0)
+        htmlQ:SetFontObject("GameFontNormal")
+        htmlQ:SetText(link)
+        htmlQ:SetHyperlinksEnabled(true)
+        htmlQ:SetScript("OnHyperlinkEnter", function(self, linkData, link)
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetHyperlink(link)
+            GameTooltip:Show()
+        end)
+        htmlQ:SetScript("OnHyperlinkLeave", function() GameTooltip:Hide() end)
+
+        y = y - 24
+
+        -- ligne bots
+        local lineB = CreateFrame("Frame", nil, contentBot)
+        lineB:SetSize(300, 16)
+        lineB:SetPoint("TOPLEFT", 0, y)
+
+        local botLine = lineB:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        botLine:SetPoint("LEFT", 24, 0)
+        botLine:SetText(MultiBot.tips.quests.botsword.. table.concat(data.bots, ", "))
+
+        y = y - 16
+    end
+
+    contentBot:SetHeight(-y + 4)
+    scroll:SetVerticalScroll(0)
+end
+
+-- Expose la fonction pour l’appeler depuis le handler
+MultiBot.BuildAggregatedQuestList = BuildAggregatedQuestList
+
+-- Bouton principal + deux sous-boutons pour choisir /p ou /w
+local btnIncomp = tQuestMenu.addButton("BotQuestsIncomp", 0, 90,
+    "Interface\\Icons\\INV_Misc_Bag_22",
+    MultiBot.tips.quests.incompleted)
+
+local btnGroup = tQuestMenu.addButton("BotQuestsIncompGroup", 31, 90,
+                                        "Interface\\Icons\\INV_Crate_08",
+                                        MultiBot.tips.quests.sendpartyraid)
+btnGroup:doHide()
+
+local btnWhisper = tQuestMenu.addButton("BotQuestsIncompWhisper", 61, 90,
+                                          "Interface\\Icons\\INV_Crate_08",
+                                          MultiBot.tips.quests.sendwhisp)
+btnWhisper:doHide()
+
+local function SendIncomp(method)
+
+MultiBot._awaitingQuestsAll = false
+	MultiBot._lastIncMode = method
+    if method == "WHISPER" then
+        local bot = UnitName("target")
+        if not bot or not UnitIsPlayer("target") then
+            UIErrorsFrame:AddMessage(MultiBot.tips.quests.questcomperror, 1, 0.2, 0.2, 1)
+            return
+        end
+        -- reset juste pour ce bot
+        MultiBot.BotQuestsIncompleted[bot] = {}
+        -- envoi en whisper ciblé
+        MultiBot.ActionToTarget("quests incompleted", bot)
+        -- popup + liste pour ce bot
+        tBotPopup:Show()
+        ClearBotContent()
+        MultiBot.TimerAfter(0.5, function() BuildBotQuestList(bot) end)
+    else
+        -- reset global
+        MultiBot.BotQuestsIncompleted = {}
+        MultiBot.ActionToGroup("quests incompleted")
+        -- popup
+        tBotPopup:Show()
+        ClearBotContent()
+    end
+end
+
+btnIncomp.doLeft = function()
+    if btnGroup:IsShown() then
+        btnGroup:doHide()
+        btnWhisper:doHide()
+    else
+        btnGroup:doShow()
+        btnWhisper:doShow()
+    end
+end
+
+btnGroup.doLeft   = function() SendIncomp("GROUP")   end
+btnWhisper.doLeft = function() SendIncomp("WHISPER") end
+
+-- Expose pour le handler
+tRight.buttons["BotQuestsIncomp"]        = btnIncomp
+tRight.buttons["BotQuestsIncompGroup"]   = btnGroup
+tRight.buttons["BotQuestsIncompWhisper"] = btnWhisper
+-- END BUTTON quests incompleted --
+
+
+-- BUTTON  COMPLETEDQUESTS --
+-- Table de stockage pour les quêtes terminées du bot
+MultiBot.BotQuestsCompleted = {}  -- [botName] = { [questID]=questName, ... }
+
+-- 2) Pop-up Liste des quêtes terminées du bot
+local tBotCompPopup = CreateFrame("Frame", "MB_BotQuestCompPopup", UIParent)
+tBotCompPopup:SetSize(360, 400)
+tBotCompPopup:SetPoint("CENTER")
+tBotCompPopup:SetFrameStrata("DIALOG")
+tBotCompPopup:SetBackdrop({
+    bgFile   = "Interface\\DialogFrame\\UI-DialogBox-Background",
+    edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+    tile     = true, tileSize = 32, edgeSize = 16,
+    insets   = { left = 4, right = 4, top = 4, bottom = 4 }
+})
+tBotCompPopup:EnableMouse(true)
+tBotCompPopup:SetMovable(true)
+tBotCompPopup:RegisterForDrag("LeftButton")
+tBotCompPopup:SetScript("OnDragStart", tBotCompPopup.StartMoving)
+tBotCompPopup:SetScript("OnDragStop",  tBotCompPopup.StopMovingOrSizing)
+tBotCompPopup:Hide()
+
+-- AJOUT ON VIDE TOUT
+tBotCompPopup:SetScript("OnHide", function()
+    MultiBot.BotQuestsCompleted = {}
+    ClearCompContent()
+end)
+-- Fin de l’ajout
+
+local closeBtn2 = CreateFrame("Button", nil, tBotCompPopup, "UIPanelCloseButton")
+closeBtn2:SetPoint("TOPRIGHT", -2, -2)
+
+local header2 = tBotCompPopup:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+header2:SetPoint("TOP", 0, -10)
+header2:SetText(MultiBot.tips.quests.complist)
+
+local scroll2 = CreateFrame("ScrollFrame", "MB_BotQuestCompScroll", tBotCompPopup, "UIPanelScrollFrameTemplate")
+scroll2:SetPoint("TOPLEFT", 14, -38)
+scroll2:SetPoint("BOTTOMRIGHT", -30, 14)
+
+local contentComp = CreateFrame("Frame", nil, scroll2)
+contentComp:SetWidth(1)
+scroll2:SetScrollChild(contentComp)
+
+MultiBot.tBotCompPopup = tBotCompPopup
+
+local function ClearCompContent()
+    for _, child in ipairs({ contentComp:GetChildren() }) do
+        child:Hide()
+        child:SetParent(nil)
+    end
+end
+
+-- Build pour un seul bot
+local function BuildBotCompletedList(botName)
+    ClearCompContent()
+    local quests = MultiBot.BotQuestsCompleted[botName] or {}
+    local y = -4
+    for id, name in pairs(quests) do
+        local line = CreateFrame("Frame", nil, contentComp)
+        line:SetSize(300, 24)
+        line:SetPoint("TOPLEFT", 0, y)
+
+        local icon = line:CreateTexture(nil, "ARTWORK")
+        icon:SetTexture("Interface\\Icons\\inv_misc_note_02")
+        icon:SetSize(20,20)
+        icon:SetPoint("LEFT")
+
+        local locName = GetLocalizedQuestName(id) or name
+        local link = ("|cff00ff00|Hquest:%s:0|h[%s]|h|r"):format(id, locName)
+        local html = CreateFrame("SimpleHTML", nil, line)
+        html:SetSize(260, 20)
+        html:SetPoint("LEFT", 24, 0)
+        html:SetFontObject("GameFontNormal")
+        html:SetText(link)
+        html:SetHyperlinksEnabled(true)
+        html:SetScript("OnHyperlinkEnter", function(self, linkData, link)
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetHyperlink(link)
+            GameTooltip:Show()
+        end)
+        html:SetScript("OnHyperlinkLeave", function() GameTooltip:Hide() end)
+
+        y = y - 24
+    end
+    contentComp:SetHeight(-y + 4)
+    scroll2:SetVerticalScroll(0)
+end
+MultiBot.BuildBotCompletedList = BuildBotCompletedList
+
+-- Build agrégé pour le groupe
+local function BuildAggregatedCompletedList()
+    ClearCompContent()
+
+    -- On agrège les quêtes terminées de tous les bots
+    local questMap = {}
+    for botName, quests in pairs(MultiBot.BotQuestsCompleted) do
+        for id, name in pairs(quests) do
+            local locName = GetLocalizedQuestName(id) or name
+            if not questMap[id] then
+                questMap[id] = { name = locName, bots = {} }
+            end
+            table.insert(questMap[id].bots, botName)
+        end
+    end
+
+    -- On affiche
+    local y = -4
+    for id, data in pairs(questMap) do
+        -- ligne quête
+        local lineQ = CreateFrame("Frame", nil, contentComp)
+        lineQ:SetSize(300, 24)
+        lineQ:SetPoint("TOPLEFT", 0, y)
+
+        local icon = lineQ:CreateTexture(nil, "ARTWORK")
+        icon:SetTexture("Interface\\Icons\\inv_misc_note_02")
+        icon:SetSize(20, 20)
+        icon:SetPoint("LEFT")
+
+        local link = ("|cff00ff00|Hquest:%s:0|h[%s]|h|r"):format(id, data.name)
+        local htmlQ = CreateFrame("SimpleHTML", nil, lineQ)
+        htmlQ:SetSize(260, 20)
+        htmlQ:SetPoint("LEFT", 24, 0)
+        htmlQ:SetFontObject("GameFontNormal")
+        htmlQ:SetText(link)
+        htmlQ:SetHyperlinksEnabled(true)
+        htmlQ:SetScript("OnHyperlinkEnter", function(self, linkData, link)
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetHyperlink(link)
+            GameTooltip:Show()
+        end)
+        htmlQ:SetScript("OnHyperlinkLeave", function() GameTooltip:Hide() end)
+
+        y = y - 24
+
+        -- ligne bots
+        local lineB = CreateFrame("Frame", nil, contentComp)
+        lineB:SetSize(300, 16)
+        lineB:SetPoint("TOPLEFT", 0, y)
+
+        local botLine = lineB:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        botLine:SetPoint("LEFT", 24, 0)
+        botLine:SetText(MultiBot.tips.quests.botsword .. table.concat(data.bots, ", "))
+
+        y = y - 16
+    end
+
+    contentComp:SetHeight(-y + 4)
+    scroll2:SetVerticalScroll(0)
+end
+
+-- expose la fonction pour le handler
+MultiBot.BuildAggregatedCompletedList = BuildAggregatedCompletedList
+
+-- Les boutons
+local btnComp = tQuestMenu.addButton("BotQuestsComp", 0, 60,
+    "Interface\\Icons\\INV_Misc_Bag_20",
+    MultiBot.tips.quests.completed)
+
+local btnCompGroup = tQuestMenu.addButton("BotQuestsCompGroup", 31, 60,
+    "Interface\\Icons\\INV_Crate_09",
+    MultiBot.tips.quests.sendpartyraid)
+btnCompGroup:doHide()
+
+local btnCompWhisper = tQuestMenu.addButton("BotQuestsCompWhisper", 61, 60,
+    "Interface\\Icons\\INV_Crate_09",
+    MultiBot.tips.quests.sendwhisp)
+btnCompWhisper:doHide()
+
+local function SendComp(method)
+MultiBot._awaitingQuestsAll = false
+    MultiBot._lastCompMode = method
+    if method == "WHISPER" then
+        local bot = UnitName("target")
+        if not bot or not UnitIsPlayer("target") then
+			UIErrorsFrame:AddMessage(MultiBot.tips.quests.questcomperror, 1, 0.2, 0.2, 1)
+            return
+        end
+        MultiBot.BotQuestsCompleted[bot] = {}
+        MultiBot.ActionToTarget("quests completed", bot)
+        tBotCompPopup:Show()
+        ClearCompContent()
+        MultiBot.TimerAfter(0.5, function()
+            MultiBot.BuildBotCompletedList(bot)
+        end)
+    else
+        -- GROUP
+        MultiBot.BotQuestsCompleted = {}
+        MultiBot.ActionToGroup("quests completed")
+        tBotCompPopup:Show()
+        ClearCompContent() 
+    end
+end
+
+btnComp.doLeft = function()
+    if btnCompGroup:IsShown() then
+        btnCompGroup:doHide()
+        btnCompWhisper:doHide()
+    else
+        btnCompGroup:doShow()
+        btnCompWhisper:doShow()
+    end
+end
+btnCompGroup.doLeft   = function() SendComp("GROUP")   end
+btnCompWhisper.doLeft = function() SendComp("WHISPER") end
+
+-- Expose pour le handler
+tRight.buttons["BotQuestsComp"]        = btnComp
+tRight.buttons["BotQuestsCompGroup"]   = btnCompGroup
+tRight.buttons["BotQuestsCompWhisper"] = btnCompWhisper
+-- END BUTTON  COMPLETED QUESTS --
+
+-- BUTTON TALK --
+local btnTalk = tQuestMenu.addButton("BotQuestsTalk", 0, 0,
+    "Interface\\Icons\\ability_hunter_pet_devilsaur",
+    MultiBot.tips.quests.talk)
+
+btnTalk.doLeft = function()
+    if not UnitExists("target") or UnitIsPlayer("target") then -- On vérifie qu'on cible bien un PNJ
+        UIErrorsFrame:AddMessage(MultiBot.tips.quests.talkerror, 1, 0.2, 0.2, 1)
+        return
+    end
+    MultiBot.ActionToGroup("talk") -- Envoie "talk" à tout le groupe ou raid
+end
+
+tRight.buttons["BotQuestsTalk"] = btnTalk
+-- END BUTTON TALK --
+
+-- BUTTON QUESTS ALL --
+
+-- POPUP Quests All
+local tBotAllPopup = CreateFrame("Frame", "MB_BotQuestAllPopup", UIParent)
+tBotAllPopup:SetSize(400, 440)
+tBotAllPopup:SetPoint("CENTER")
+tBotAllPopup:SetFrameStrata("DIALOG")
+tBotAllPopup:SetBackdrop({
+    bgFile   = "Interface\\DialogFrame\\UI-DialogBox-Background",
+    edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+    tile     = true, tileSize = 32, edgeSize = 16,
+    insets   = { left = 4, right = 4, top = 4, bottom = 4 }
+})
+tBotAllPopup:EnableMouse(true)
+tBotAllPopup:SetMovable(true)
+tBotAllPopup:RegisterForDrag("LeftButton")
+tBotAllPopup:SetScript("OnDragStart", tBotAllPopup.StartMoving)
+tBotAllPopup:SetScript("OnDragStop",  tBotAllPopup.StopMovingOrSizing)
+tBotAllPopup:Hide()
+
+-- AJOUT ON VIDE TOUT
+tBotAllPopup:SetScript("OnHide", function()
+    MultiBot.BotQuestsAll         = {}
+    MultiBot.BotQuestsCompleted   = {}
+    MultiBot.BotQuestsIncompleted = {}
+    MultiBot.ClearAllContent()
+end)
+-- Fin de l’ajout
+
+-- On expose immédiatement pour qu'il existe dans SendAll
+MultiBot.tBotAllPopup = tBotAllPopup
+
+-- bouton X
+local closeBtnAll = CreateFrame("Button", nil, tBotAllPopup, "UIPanelCloseButton")
+closeBtnAll:SetPoint("TOPRIGHT", -2, -2)
+
+local headerAll = tBotAllPopup:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+headerAll:SetPoint("TOP", 0, -10)
+headerAll:SetText(MultiBot.tips.quests.alllist)
+
+-- ScrollFrame
+local scrollAll = CreateFrame("ScrollFrame", "MB_BotQuestAllScroll", tBotAllPopup, "UIPanelScrollFrameTemplate")
+scrollAll:SetPoint("TOPLEFT", 12, -38)
+scrollAll:SetPoint("BOTTOMRIGHT", -30, 14)
+
+local contentAll = CreateFrame("Frame", nil, scrollAll)
+contentAll:SetWidth(1)
+scrollAll:SetScrollChild(contentAll)
+tBotAllPopup.content = contentAll
+
+-- Helper pour vider le contenu
+-- function MultiBot.ClearAllContent()
+--     for _, child in ipairs({ contentAll:GetChildren() }) do
+--         child:Hide()
+--         child:SetParent(nil)
+--     end
+--     if contentAll.text then contentAll.text:SetText("") end
+-- end
+
+
+function MultiBot.ClearAllContent()
+    -- 1) Frames (boutons, lignes, etc.)
+    for _, child in ipairs({ contentAll:GetChildren() }) do
+        child:Hide()
+        child:SetParent(nil)
+    end
+
+    -- 2) Regions (FontStrings, Textures) – les headers sont ici
+    for _, region in ipairs({ contentAll:GetRegions() }) do
+        region:Hide()                        -- on la masque
+        if region:GetObjectType() == "FontString" then
+            region:SetText("")               -- on vide le texte pour éviter les résidus
+        elseif region:GetObjectType() == "Texture" then
+            region:SetTexture(nil)           -- on efface la texture éventuelle
+        end
+    end
+
+    if contentAll.text then
+        contentAll.text:SetText("")
+    end
+end
+
+-- Build pour un seul bot
+function MultiBot.BuildBotAllList(botName)
+    MultiBot.ClearAllContent()
+	local contentAll = MultiBot.tBotAllPopup.content
+    local quests = MultiBot.BotQuestsAll[botName] or {}
+    local y = -4
+    for _, link in ipairs(quests) do
+        local questID = tonumber(link:match("|Hquest:(%d+):"))
+        local locName = questID and GetLocalizedQuestName(questID) or link
+        local displayLink = link:gsub("%[[^%]]+%]", "|cff00ff00["..locName.."]|r")
+
+        local line = CreateFrame("Frame", nil, contentAll)
+        line:SetSize(360, 20)
+        line:SetPoint("TOPLEFT", 0, y)
+
+        local icon = line:CreateTexture(nil, "ARTWORK")
+        icon:SetTexture("Interface\\Icons\\inv_misc_note_02")
+        icon:SetSize(20,20)
+        icon:SetPoint("LEFT", 0, 0)
+
+        local html = CreateFrame("SimpleHTML", nil, line)
+        html:SetSize(320, 20); html:SetPoint("LEFT", 24, 0)
+        html:SetFontObject("GameFontNormal"); html:SetText(displayLink)
+        html:SetHyperlinksEnabled(true)
+        html:SetScript("OnHyperlinkEnter", function(self, _, link)
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetHyperlink(link)
+            GameTooltip:Show()
+        end)
+        html:SetScript("OnHyperlinkLeave", function() GameTooltip:Hide() end)
+
+        y = y - 22
+    end
+    contentAll:SetHeight(-y + 4)
+    scrollAll:SetVerticalScroll(0)
+end
+
+-- version agrégée pour le groupe
+local function BuildAggregatedAllList()
+    MultiBot.ClearAllContent()
+    local contentAll = MultiBot.tBotAllPopup.content
+    local y = -4
+
+    -- Regroupement comme avant...
+    local complete = {}
+    for bot, quests in pairs(MultiBot.BotQuestsCompleted or {}) do
+        for id, name in pairs(quests or {}) do
+            id = tonumber(id)
+            if not complete[id] then complete[id] = { name = name, bots = {} } end
+            table.insert(complete[id].bots, bot)
+        end
+    end
+
+    local incomplete = {}
+    for bot, quests in pairs(MultiBot.BotQuestsIncompleted or {}) do
+        for id, name in pairs(quests or {}) do
+            id = tonumber(id)
+            if not incomplete[id] then incomplete[id] = { name = name, bots = {} } end
+            table.insert(incomplete[id].bots, bot)
+        end
+    end
+
+    -- === Header Quêtes complètes ===
+    local header = contentAll:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+    header:SetPoint("TOPLEFT", 0, y)
+    header:SetText(MultiBot.tips.quests.compheader)
+    y = y - 28
+
+    -- Affiche toutes les quêtes complètes
+    for id, data in pairs(complete) do
+        local line = CreateFrame("Frame", nil, contentAll)
+        line:SetSize(360, 20)
+        line:SetPoint("TOPLEFT", 0, y)
+        local icon = line:CreateTexture(nil, "ARTWORK")
+        icon:SetTexture("Interface\\Icons\\inv_misc_note_02")
+        icon:SetSize(20,20); icon:SetPoint("LEFT")
+        -- local link = ("|cff00ff00|Hquest:%s:0|h[%s]|h|r"):format(id, data.name)
+		local locName = GetLocalizedQuestName(id)
+        local link = ("|cff00ff00|Hquest:%s:0|h[%s]|h|r"):format(id, locName)
+        local html = CreateFrame("SimpleHTML", nil, line)
+        html:SetSize(320, 20); html:SetPoint("LEFT", 24, 0)
+        html:SetFontObject("GameFontNormal"); html:SetText(link)
+        html:SetHyperlinksEnabled(true)
+        html:SetScript("OnHyperlinkEnter", function(self, _, l)
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetHyperlink(l); GameTooltip:Show()
+        end)
+        html:SetScript("OnHyperlinkLeave", GameTooltip_Hide)
+        y = y - 20
+
+        local botsLine = contentAll:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        botsLine:SetPoint("TOPLEFT", 24, y)
+        botsLine:SetText(MultiBot.tips.quests.botsword .. table.concat(data.bots, ", "))
+        y = y - 16
+    end
+
+    y = y - 10
+
+    -- === Header Quêtes incomplètes ===
+    local header2 = contentAll:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+    header2:SetPoint("TOPLEFT", 0, y)
+    header2:SetText(MultiBot.tips.quests.incompheader)
+    y = y - 28
+
+    -- Affiche toutes les quêtes incomplètes
+    for id, data in pairs(incomplete) do
+        local line = CreateFrame("Frame", nil, contentAll)
+        line:SetSize(360, 20)
+        line:SetPoint("TOPLEFT", 0, y)
+        local icon = line:CreateTexture(nil, "ARTWORK")
+        icon:SetTexture("Interface\\Icons\\inv_misc_note_02")
+        icon:SetSize(20,20); icon:SetPoint("LEFT")
+        -- local link = ("|cffffff00|Hquest:%s:0|h[%s]|h|r"):format(id, data.name)
+		local locName = GetLocalizedQuestName(id)
+        local link = ("|cff00ff00|Hquest:%s:0|h[%s]|h|r"):format(id, locName)
+        local html = CreateFrame("SimpleHTML", nil, line)
+        html:SetSize(320, 20); html:SetPoint("LEFT", 24, 0)
+        html:SetFontObject("GameFontNormal"); html:SetText(link)
+        html:SetHyperlinksEnabled(true)
+        html:SetScript("OnHyperlinkEnter", function(self, _, l)
+            GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+            GameTooltip:SetHyperlink(l); GameTooltip:Show()
+        end)
+        html:SetScript("OnHyperlinkLeave", GameTooltip_Hide)
+        y = y - 20
+
+        local botsLine = contentAll:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        botsLine:SetPoint("TOPLEFT", 24, y)
+        botsLine:SetText(MultiBot.tips.quests.botsword .. table.concat(data.bots, ", "))
+        y = y - 16
+    end
+
+    contentAll:SetHeight(-y + 4)
+    scrollAll:SetVerticalScroll(0)
+end
+
+
+MultiBot.BuildAggregatedAllList = BuildAggregatedAllList
+
+
+-- BOUTONS All
+local btnAll = tQuestMenu.addButton("BotQuestsAll", 0, 120,
+    "Interface\\Icons\\INV_Misc_Book_09",
+    MultiBot.tips.quests.allcompleted)
+
+local btnAllGroup = tQuestMenu.addButton("BotQuestsAllGroup", 31, 120,
+    "Interface\\Icons\\INV_Misc_Book_09",
+    MultiBot.tips.quests.sendpartyraid)
+btnAllGroup:doHide()
+
+local btnAllWhisper = tQuestMenu.addButton("BotQuestsAllWhisper", 61, 120,
+    "Interface\\Icons\\INV_Misc_Book_09",
+    MultiBot.tips.quests.sendwhisp)
+btnAllWhisper:doHide()
+
+function SendAll(method)
+    MultiBot._lastAllMode = method
+    MultiBot._awaitingQuestsAll = true
+    MultiBot._blockOtherQuests = true
+    MultiBot.BotQuestsAll = {}
+    MultiBot._awaitingQuestsAllBots = {}
+
+    if method == "GROUP" then
+        for i = 1, GetNumPartyMembers() do
+            local name = UnitName("party"..i)
+            if name then MultiBot._awaitingQuestsAllBots[name] = false end
+        end
+        MultiBot.ActionToGroup("quests all")
+    elseif method == "WHISPER" then
+        local bot = UnitName("target")
+        if not bot or not UnitIsPlayer("target") then
+            UIErrorsFrame:AddMessage(MultiBot.tips.quests.questcomperror, 1, 0.2, 0.2, 1)
+            MultiBot._awaitingQuestsAll = false
+            MultiBot._blockOtherQuests = false
+            return
+        end
+        MultiBot._awaitingQuestsAllBots[bot] = false
+        MultiBot.ActionToTarget("quests all", bot)
+    end
+
+    MultiBot.tBotAllPopup:Show()
+    MultiBot.ClearAllContent()
+    local f = MultiBot.tBotAllPopup.content
+    f.text = f.text or f:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    f.text:SetPoint("TOPLEFT", 8, -8)
+    f.text:SetText("Loading…")
+end
+
+btnAll.doLeft = function()
+    if btnAllGroup:IsShown() then
+        btnAllGroup:doHide()
+        btnAllWhisper:doHide()
+	else
+	    btnAllGroup:doShow()
+		btnAllWhisper:doShow()
+	end
+end
+
+btnAllGroup.doLeft   = function() SendAll("GROUP")   end
+btnAllWhisper.doLeft = function() SendAll("WHISPER") end
+
+tRight.buttons["BotQuestsAll"]        = btnAll
+tRight.buttons["BotQuestsAllGroup"]   = btnAllGroup
+tRight.buttons["BotQuestsAllWhisper"] = btnAllWhisper
+-- END BUTTON QUESTS ALL --
+
+-- BUTTONS USE GOB AND LOS --
+function MultiBot.ShowGameObjectPopup()
+
+    if MultiBot.GameObjPopup and MultiBot.GameObjPopup:IsShown() then
+        MultiBot.GameObjPopup:Hide()
+    end
+
+    -- Crée la popup
+    if not MultiBot.GameObjPopup then
+        local popup = CreateFrame("Frame", "MB_GameObjPopup", UIParent)
+        popup:SetSize(340, 340)
+        popup:SetPoint("CENTER")
+        popup:SetFrameStrata("DIALOG")
+        popup:SetBackdrop({
+            bgFile   = "Interface\\DialogFrame\\UI-DialogBox-Background",
+            edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+            tile     = true, tileSize = 32, edgeSize = 16,
+            insets   = { left = 4, right = 4, top = 4, bottom = 4 }
+        })
+        popup:EnableMouse(true)
+        popup:SetMovable(true)
+        popup:RegisterForDrag("LeftButton")
+        popup:SetScript("OnDragStart", popup.StartMoving)
+        popup:SetScript("OnDragStop",  popup.StopMovingOrSizing)
+        local close = CreateFrame("Button", nil, popup, "UIPanelCloseButton")
+        close:SetPoint("TOPRIGHT", -2, -2)
+        local title = popup:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+        title:SetPoint("TOP", 0, -10)
+        title:SetText(MultiBot.tips.quests.gobsfound)
+        -- ScrollFrame
+        local scrollFrame = CreateFrame("ScrollFrame", "MB_GameObjScroll", popup, "UIPanelScrollFrameTemplate")
+        scrollFrame:SetPoint("TOPLEFT", 14, -38)
+        scrollFrame:SetPoint("BOTTOMRIGHT", -30, 14)
+        local content = CreateFrame("Frame", nil, scrollFrame)
+        content:SetWidth(1)
+        scrollFrame:SetScrollChild(content)
+        popup.content = content
+        MultiBot.GameObjPopup = popup
+        MultiBot.GameObjPopup.scrollFrame = scrollFrame
+		
+		
+		-- Bouton "Tout copier"
+	if not popup.copyBtn then
+		local copyBtn = CreateFrame("Button", nil, popup, "UIPanelButtonTemplate")
+		copyBtn:SetSize(120, 20)
+		copyBtn:SetPoint("BOTTOMRIGHT", -40, 12)
+		copyBtn:SetText(MultiBot.tips.quests.gobselectall)
+		popup.copyBtn = copyBtn
+		copyBtn:SetScript("OnClick", function()
+			MultiBot.ShowGameObjectCopyBox()
+		end)
+	end
+    
+	end
+
+    -- Nettoie le contenu
+    local content = MultiBot.GameObjPopup.content
+    for _, child in ipairs({content:GetChildren()}) do
+        child:Hide()
+        child:SetParent(nil)
+    end
+
+    -- Affiche la liste pour chaque bot auteur
+    local y = -4
+    for bot, lines in pairs(MultiBot.LastGameObjectSearch) do
+        -- Titre bot
+        local botLine = content:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        botLine:SetPoint("TOPLEFT", 8, y)
+        botLine:SetText("Bot: |cff80ff80"..bot.."|r")
+        y = y - 18
+        -- Chaque ligne du résultat
+        for _, txt in ipairs(lines) do
+            local l = content:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
+            l:SetPoint("TOPLEFT", 24, y)
+            l:SetText(txt)
+            y = y - 16
+        end
+        y = y - 8
+    end
+    content:SetHeight(-y + 4)
+    MultiBot.GameObjPopup.scrollFrame:SetVerticalScroll(0)
+    MultiBot.GameObjPopup:Show()
+end
+
+function MultiBot.ShowGameObjectCopyBox()
+		-- Ferme la popup GameObj principale si elle est ouverte
+		if MultiBot.GameObjPopup and MultiBot.GameObjPopup:IsShown() then
+			MultiBot.GameObjPopup:Hide()
+		end
+		
+		if not MultiBot.GameObjCopyBox then
+        local box = CreateFrame("Frame", "MB_GameObjCopyBox", UIParent)
+        box:SetSize(380, 240)
+        box:SetPoint("CENTER")
+        box:SetBackdrop({
+            bgFile   = "Interface\\DialogFrame\\UI-DialogBox-Background",
+            edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+            tile     = true, tileSize = 32, edgeSize = 16,
+            insets   = { left = 4, right = 4, top = 4, bottom = 4 }
+        })
+        box:SetFrameStrata("DIALOG")
+        local close = CreateFrame("Button", nil, box, "UIPanelCloseButton")
+        close:SetPoint("TOPRIGHT", -2, -2)
+        close:SetScript("OnClick", function() box:Hide() end)
+
+        local label = box:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+        label:SetPoint("TOP", 0, -10)
+        label:SetText(MultiBot.tips.quests.gobctrlctocopy)
+
+        -- EditBox multi-ligne
+        local edit = CreateFrame("EditBox", nil, box)
+        edit:SetFontObject("ChatFontNormal")
+        edit:SetWidth(340)
+        edit:SetHeight(180)
+        edit:SetMultiLine(true)
+        edit:SetAutoFocus(true)
+        edit:EnableMouse(true)
+        edit:SetPoint("TOP", 0, -40)
+        edit:SetScript("OnEscapePressed", function(self) box:Hide() end)
+        edit:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
+        box.edit = edit
+        MultiBot.GameObjCopyBox = box
+    end
+
+    -- Génère le texte à copier
+    local text = ""
+    for bot, lines in pairs(MultiBot.LastGameObjectSearch) do
+        text = text .. ("Bot: %s\n"):format(bot)
+        for _, l in ipairs(lines) do
+            text = text .. l .. "\n"
+        end
+        text = text .. "\n"
+    end
+    MultiBot.GameObjCopyBox.edit:SetText(text)
+    MultiBot.GameObjCopyBox.edit:HighlightText()
+    MultiBot.GameObjCopyBox:Show()
+end
+
+local PROMPT
+function ShowPrompt(title, onOk, defaultText)
+    if not PROMPT then
+        PROMPT = CreateFrame("Frame", "MBUniversalPrompt", UIParent)
+        PROMPT:SetSize(260, 90)
+        PROMPT:SetPoint("CENTER")
+        PROMPT:SetBackdrop({
+            bgFile="Interface\\DialogFrame\\UI-DialogBox-Background",
+            edgeFile="Interface\\Tooltips\\UI-Tooltip-Border",
+            tile=true, tileSize=32, edgeSize=16,
+            insets={left=4, right=4, top=4, bottom=4}
+        })
+        PROMPT:SetBackdropColor(0,0,0,0.9)
+        PROMPT:SetFrameStrata("DIALOG")
+        PROMPT:SetMovable(true)
+        PROMPT:EnableMouse(true)
+        PROMPT:RegisterForDrag("LeftButton")
+        PROMPT:SetScript("OnDragStart", PROMPT.StartMoving)
+        PROMPT:SetScript("OnDragStop",  PROMPT.StopMovingOrSizing)
+
+        local btnClose = CreateFrame("Button", nil, PROMPT, "UIPanelCloseButton")
+        btnClose:SetPoint("TOPRIGHT", -5, -5)
+        btnClose:SetScript("OnClick", function() PROMPT:Hide() end)
+
+        local e = CreateFrame("EditBox", nil, PROMPT, "InputBoxTemplate")
+        e:SetAutoFocus(true)
+        e:SetSize(200, 20)
+        e:SetTextColor(1,1,1)
+        e:SetPoint("TOP", 0, -30)
+        PROMPT.EditBox = e
+        e:SetScript("OnEscapePressed", function(self) PROMPT:Hide() end)
+
+        local ok = CreateFrame("Button", nil, PROMPT, "UIPanelButtonTemplate")
+        ok:SetSize(60, 20)
+        ok:SetPoint("BOTTOM", 0, 10)
+        ok:SetText("OK")
+        PROMPT.OkBtn = ok
+    end
+
+    if not PROMPT.Title then
+        PROMPT.Title = PROMPT:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+        PROMPT.Title:SetPoint("TOP", 0, -10)
+    end
+
+    PROMPT.Title:SetText(title or "Enter Value")
+    PROMPT:Show()
+    PROMPT.EditBox:SetText(defaultText or "")
+    PROMPT.EditBox:SetFocus()
+
+    PROMPT.OkBtn:SetScript("OnClick", function()
+        local text = PROMPT.EditBox:GetText()
+        if text and text~="" then
+            onOk(text)
+        else
+            UIErrorsFrame:AddMessage(MultiBot.tips.quests.gobsnameerror, 1, 0.2, 0.2, 1)
+            return
+        end
+        PROMPT:Hide()
+    end)
+    PROMPT.EditBox:SetScript("OnEnterPressed", function(self)
+        PROMPT.OkBtn:Click()
+    end)
+end
+
+-- BOUTON PRINCIPAL "Use Game Object"
+-- Boutons "Use Game Object"
+local btnGob = tQuestMenu.addButton("BotUseGOB", 0, 150, 
+    "Interface\\Icons\\inv_misc_spyglass_01", MultiBot.tips.quests.gobsmaster)
+
+local btnGobName = tQuestMenu.addButton("BotUseGOBName", 31, 150,
+    "Interface\\Icons\\inv_misc_note_05", MultiBot.tips.quests.gobenter)
+btnGobName:doHide()
+
+local btnGobSearch = tQuestMenu.addButton("BotUseGOBSearch", 61, 150,
+    "Interface\\Icons\\inv_misc_spyglass_02", MultiBot.tips.quests.gobsearch)
+btnGobSearch:doHide()
+
+btnGob.doLeft = function()
+    if btnGobName:IsShown() then
+        btnGobName:doHide()
+        btnGobSearch:doHide()
+    else
+        btnGobName:doShow()
+        btnGobSearch:doShow()
+    end
+end
+
+-- Sous-bouton : prompt pour le nom du GOB
+btnGobName.doLeft = function()
+    ShowPrompt(
+        MultiBot.tips.quests.gobpromptname,
+        function(gobName)
+            gobName = gobName:gsub("^%s+", ""):gsub("%s+$", "")
+            if gobName == "" then
+                UIErrorsFrame:AddMessage(MultiBot.tips.quests.goberrorname , 1, 0.2, 0.2, 1)
+                return
+            end
+            local bot = UnitName("target")
+            if not bot or not UnitIsPlayer("target") then
+                UIErrorsFrame:AddMessage(MultiBot.tips.quests.gobselectboterror, 1, 0.2, 0.2, 1)
+                return
+            end
+            SendChatMessage("u " .. gobName, "WHISPER", nil, bot)
+        end
+    )
+end
+
+-- Sous-bouton envoi la commande "los" à tout le groupe
+btnGobSearch.doLeft = function()
+    MultiBot.ActionToGroup("los")
+end
+
+-- Register dans le handler MultiBot si besoin
+tRight.buttons["BotUseGOB"]      = btnGob
+tRight.buttons["BotUseGOBName"]  = btnGobName
+tRight.buttons["BotUseGOBSearch"]= btnGobSearch
+-- END NEW QUESTS --
 
 -- DRINK --
 
@@ -2456,8 +3588,12 @@ MultiBot.talent.wowButton(MultiBot.info.talent.Apply, -474, 966, 100, 20, 12).do
 	pButton.doHide()
 end
 
+local tApply = MultiBot.talent.buttons[ MultiBot.info.talent.Apply ]
+
 MultiBot.talent.wowButton(MultiBot.info.talent.Copy, -854, 966, 100, 20, 12)
-.doLeft = function(pButton)
+local copyBtn = MultiBot.talent.buttons[MultiBot.info.talent.Copy]
+
+copyBtn.doLeft = function(pButton)
 	local tName = UnitName("target")
 	if(tName == nil or tName == "Unknown Entity") then return SendChatMessage(MultiBot.info.target, "SAY") end
 	
@@ -2510,135 +3646,260 @@ tTab.arrows = {}
 tTab.value = 0
 tTab.id = 3
 
---[[
-local tTab = MultiBot.talent.addFrame("Tab4", -513, 518, 28, 456, 430)
-tTab.addFrame("Glow", 0, 0, 28, 456, 430).setAlpha(0.5).doHide().addTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Glow.blp")
-tTab.addTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs.blp")
+-- ACTUAL GLYPHES START --
+
+-- Minimum level for each Socket (in order 1→6)
+local socketReq = { 15, 15, 30, 50, 70, 80 }
+
+local function ShowGlyphTooltip(self)
+    local id = self.glyphID
+    if not id then return end
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+
+    -- 1) try like a spell
+    if GameTooltip:SetSpellByID(id) then
+        return
+    end
+
+    -- 2) try like a item
+    GameTooltip:SetHyperlink("item:"..id..":0:0:0:0:0:0:0")
+end
+
+local function HideGlyphTooltip()
+    GameTooltip:Hide()
+end
+
+function MultiBot.FillDefaultGlyphs()
+    local botName = MultiBot.talent.name
+    local unit    = MultiBot.toUnit(botName)
+    if not unit then return end
+
+    -- rec is the table received from the handler, in the following format
+    -- { [1]={id=…,type=…}, …, [6]={…} }
+    local rec = MultiBot.receivedGlyphs and MultiBot.receivedGlyphs[botName]
+    if not rec then
+        DEFAULT_CHAT_FRAME:AddMessage("|cff00ff00[MultiBot]|r Waiting for glyphs…")
+        return
+    end
+
+    -- Derive the class key to access glyphDB
+    local _, classFile = UnitClass(unit)
+    local classKey = (classFile == "DEATHKNIGHT" and "DeathKnight")
+                   or (classFile:sub(1,1) .. classFile:sub(2):lower())
+    local glyphDB = MultiBot.data.talent.glyphs[classKey] or {}
+
+    -- Loop through each slot i = 1..6
+    for i, entry in ipairs(rec) do
+        local id, typ = entry.id, entry.type
+        local f = MultiBot.talent.frames["Tab4"].frames["Socket"..i]
+        if f and f.frames then
+            -- 1) Glow
+            f.type, f.item = typ, id
+            f.frames.Glow:Show()
+
+            -- 2) Rune
+            local raw = glyphDB[typ] and glyphDB[typ][id] or ""
+            local _, runeIdx = strsplit(",%s*", raw)
+            runeIdx = runeIdx or "1"
+            local rFrame = f.frames.Rune
+            if rFrame then
+                rFrame:Hide()
+                local runeTex = rFrame.texture or rFrame
+                runeTex:SetTexture("Interface\\Spellbook\\UI-Glyph-Rune"..runeIdx)
+            end
+
+            -- 3) Icon + Tooltip
+            local tex = GetSpellTexture(id)
+                     or select(10, GetItemInfo(id))
+                     -- or "Interface\\Icons\\INV_Misc_QuestionMark"
+					 or "Interface\\AddOns\\MultiBot\\Textures\\UI-GlyphFrame-Glow.blp"
+            local btn = f.frames.IconBtn
+            if not btn then
+                btn = CreateFrame("Button", nil, f)
+                btn:SetAllPoints(f)
+                btn:SetScript("OnEnter", ShowGlyphTooltip)
+                btn:SetScript("OnLeave", HideGlyphTooltip)
+
+                -- Creating the texture
+                local icon = btn:CreateTexture(nil, "ARTWORK")
+                icon:ClearAllPoints()
+                icon:SetPoint("CENTER", btn, "CENTER", -9, 8)
+
+                -- resizing
+                local factor = (typ == "Major") and 0.64 or 0.66
+                icon:SetSize(f:GetWidth() * factor, f:GetHeight() * factor)
+
+                -- croping
+                local crop = (typ == "Major") and 0.14 or 0.20
+                icon:SetTexCoord(crop, 1 - crop, crop, 1 - crop)
+
+                btn.icon = icon
+                f.frames.IconBtn = btn
+            end
+
+            -- Update icon
+            btn.glyphID = id
+            btn.icon:SetTexture(tex)
+            btn:Show()
+
+            -- Overlay circle
+            local ov = f.frames.Overlay
+            if ov and not ov.texture then
+                ov.texture = ov:CreateTexture(nil, "BORDER")
+                ov.texture:SetAllPoints(ov)
+                local base = "Interface\\AddOns\\MultiBot\\Textures\\"
+                ov.texture:SetTexture(
+                    base .. (typ == "Major"
+                            and "gliph_majeur_layout.blp"
+                            or "gliph_mineur_layout.blp"))
+            end
+            if ov then ov:Show() end
+        end
+    end
+
+    -- Chat display (optional)
+    local names = {}
+    for _, entry in ipairs(rec) do
+        local n = select(1, GetItemInfo(entry.id))   -- name of object (glyphe)
+              or GetSpellInfo(entry.id)              -- fallback if no objecy
+              or ("ID "..entry.id)
+        table.insert(names,
+            (entry.type=="Major" and "|cffffff00" or "|cff00ff00") .. n .. "|r")
+    end
+    --[[DEFAULT_CHAT_FRAME:AddMessage(
+        "|cff66ccff[MultiBot]|r Glyphs for "..botName.." : "..table.concat(names, ", "))]]--
+end
+
+-- Add a custom background to the Glyphs Frame (tTab)
+local tTab = MultiBot.talent.addFrame("Tab4", -513, 518, 28, 456, 430) -- offset x, offset y, strata level, widht, height
+tTab.addFrame("Glow", 0, 0, 28, 456, 430).setAlpha(0.5).doHide()-- .addTexture("Interface/Spellbook/Talent_Glyphs_Glow.blp")
+tTab.addTexture("Interface\\AddOns\\MultiBot\\Textures\\Background-GlyphFrame.blp")
 tTab:Hide()
+
+local parentTab4 = MultiBot.talent.frames["Tab4"]   -- alias
+
+-- Bouton “Apply Glyphs” – créé **une seule fois** :
+gApply = parentTab4.wowButton("Apply Glyphs", 0, 0, 100, 20, 12)
+gApply:ClearAllPoints()
+gApply:SetPoint("TOPRIGHT", parentTab4, "TOPRIGHT", -20, -20)
+gApply:SetFrameLevel(parentTab4:GetFrameLevel() + 10)
+gApply:Hide()          -- invisible till no modif
+gApply:SetScript("OnClick", function()
+    local ids = {}
+    for i = 1, 6 do
+        ids[i] = parentTab4.frames["Socket"..i].item or 0
+    end
+    local payload = "glyph equip " .. table.concat(ids, " ")
+    DEFAULT_CHAT_FRAME:AddMessage("|cff66ccff[DBG]|r " ..
+        (MultiBot.talent.name or "?") .. " : " .. payload)
+    SendChatMessage(payload, "WHISPER", nil, MultiBot.talent.name)
+    gApply:Hide()
+end)
 
 -- GLYPH:SOCKET1 --
 
 -- Level 15
-local tGlyph = tTab.addFrame("Socket1", -176.5, 324, 102)
-tGlyph.addFrame("Glow",   0,  0, 102).setLevel(7).doHide().addTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Major.blp")
+local tGlyph = tTab.addFrame("Socket1", -176.5, 310, 102) -- 1st socket at the top: Major (offset x, offset y, frame size)
+tGlyph.addFrame("Glow",   0,  0, 102).setLevel(7).doHide().addTexture("Interface/Spellbook/UI-Glyph-Slot-Major.blp")
 tGlyph.addFrame("Rune", -29, 29,  44).setLevel(8).setAlpha(0.7).doHide().addTexture("Interface/Spellbook/UI-Glyph-Rune-1")
+tGlyph.frames = tGlyph.frames or {}
 tGlyph.type = "Major"
 tGlyph.item = 0
 
-tGlyph.addFrame("Overlay", -10, 10, 82).setLevel(9).doHide()
-.addButton("Rune", 0, 0, "Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Major_Socket.blp", "")
-.setHighlight("Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Highlight.blp")
-.doLeft = function(pButton)
-	local tType, tItem, tLink = GetCursorInfo()
-	if(tType ~= "item") then return end
-	
-	local tGlyph = MultiBot.doSplit(MultiBot.data.talent.glylphs[pButton.getClass()][pButton.parent.parent.type][cItem], ", ")
-	if(tGlyph == nil) then return SendChatMessage("This Glyph is not allowed in this Socket.", "SAY") end
-	
-	local tLevel = UnitLevel(MultiBot.toUnit(pButton.getName()))
-	if(tGlyph[1] > tLevel) then return SendChatMessage("The Level of the Bot is to low.", "SAY") end
-	
-	local tSocket = pButton.parent.parent
-	tSocket.frames["Glow"].doShow()
-	tSocket.frames["Rune"].doShow().setTexture("Interface/Spellbook/UI-Glyph-Rune" .. tGlyph[2])
-	tSocket.item = tItem
-	DeleteCursorItem()
-end
+tGlyph.addFrame("Overlay", -12, 12, 96).setLevel(9).doHide()
 
 -- GLYPH:SOCKET2 --
 
 -- Level 15
-local tGlyph = tTab.addFrame("Socket2", -187, 18.5, 82)
-tGlyph.addFrame("Glow",   0,  0, 82).setLevel(7).doHide().addTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Minor.blp")
+local tGlyph = tTab.addFrame("Socket2", -187, 18.5, 82) -- Minor socket at the very bottom: Minor
+tGlyph.addFrame("Glow",   0,  0, 82).setLevel(7).doHide().addTexture("Interface\\Spellbook\\UI-Glyph-Slot-Minor.blp")
 tGlyph.addFrame("Rune", -25, 25, 32).setLevel(8).setAlpha(0.7).doHide().addTexture("Interface/Spellbook/UI-Glyph-Rune-1")
+tGlyph.frames = tGlyph.frames or {}
 tGlyph.type = "Minor"
 
-tGlyph.addFrame("Overlay", -7, 7, 68).setLevel(9).doHide()
-.addButton("Rune", 0, 0, "Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Minor_Socket.blp", "")
-.setHighlight("Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Highlight.blp")
-.doLeft = function(pButton)
-end
+tGlyph.addFrame("Overlay", -9, 9, 80).setLevel(9).doHide()
 
 -- GLYPH:SOCKET3 --
 
 -- Level 30
-local tGlyph = tTab.addFrame("Socket3", -18.5, 50.5, 102)
-tGlyph.addFrame("Glow",   0,  0, 102).setLevel(7).doHide().addTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Major.blp")
+local tGlyph = tTab.addFrame("Socket3", -18.5, 50.5, 102) -- Bottom-right socket: Major
+tGlyph.addFrame("Glow",   0,  0, 102).setLevel(7).doHide().addTexture("Interface\\Spellbook\\UI-Glyph-Slot-Major.blp")
 tGlyph.addFrame("Rune", -29, 29,  44).setLevel(8).setAlpha(0.7).doHide().addTexture("Interface/Spellbook/UI-Glyph-Rune-1")
+tGlyph.frames = tGlyph.frames or {}
 tGlyph.type = "Major"
 
-tGlyph.addFrame("Overlay", -10, 10, 82).setLevel(9).doHide()
-.addButton("Rune", 0, 0, "Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Major_Socket.blp", "")
-.setHighlight("Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Highlight.blp")
-.doLeft = function(pButton)
-end
+tGlyph.addFrame("Overlay", -12, 12, 96) .setLevel(9).doHide()
 
 -- GLYPH:SOCKET4 --
 
 -- Level 50
-local tGlyph = tTab.addFrame("Socket4", -302.5, 218, 82)
-tGlyph.addFrame("Glow",   0,  0, 82).setLevel(7).doHide().addTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Minor.blp")
+local tGlyph = tTab.addFrame("Socket4", -302.5, 218, 82) -- Top-left socket: Minor
+tGlyph.addFrame("Glow",   0,  0, 82).setLevel(7).doHide().addTexture("Interface\\Spellbook\\UI-Glyph-Slot-Minor.blp")
 tGlyph.addFrame("Rune", -25, 25, 32).setLevel(8).setAlpha(0.7).doHide().addTexture("Interface/Spellbook/UI-Glyph-Rune-1")
+tGlyph.frames = tGlyph.frames or {}
 tGlyph.type = "Minor"
 
-tGlyph.addFrame("Overlay", -7, 7, 68).setLevel(9).doHide()
-.addButton("Rune", 0, 0, "Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Minor_Socket.blp", "")
-.setHighlight("Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Highlight.blp")
-.doLeft = function(pButton)
-end
+tGlyph.addFrame("Overlay", -9, 9, 80).setLevel(9).doHide()
 
 -- GLYPH:SOCKET5 --
 
 -- Level 70
-local tGlyph = tTab.addFrame("Socket5", -72.5, 218, 82)
-tGlyph.addFrame("Glow",   0,  0, 82).setLevel(7).doHide().addTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Minor.blp")
+local tGlyph = tTab.addFrame("Socket5", -72.5, 218, 82) -- Top-right socket: Minor
+tGlyph.addFrame("Glow",   0,  0, 82).setLevel(7).doHide().addTexture("Interface\\Spellbook\\UI-Glyph-Slot-Minor.blp")
 tGlyph.addFrame("Rune", -25, 25, 32).setLevel(8).setAlpha(0.7).doHide().addTexture("Interface/Spellbook/UI-Glyph-Rune-1")
+tGlyph.frames = tGlyph.frames or {}
 tGlyph.type = "Minor"
 
-tGlyph.addFrame("Overlay", -7, 7, 68).setLevel(9).doHide()
-.addButton("Rune", 0, 0, "Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Minor_Socket.blp", "")
-.setHighlight("Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Highlight.blp")
-.doLeft = function(pButton)
-end
+tGlyph.addFrame("Overlay", -9, 9, 80).setLevel(9).doHide()
 
 -- GLYPH:SOCKET6 --
 
 -- Level 80
-local tGlyph = tTab.addFrame("Socket6", -336, 50.5, 102)
-tGlyph.addFrame("Glow",   0,  0, 102).setLevel(7).doHide().addTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Major.blp")
+local tGlyph = tTab.addFrame("Socket6", -336, 50.5, 102) -- Bottom-left socket: Major
+tGlyph.addFrame("Glow",   0,  0, 102).setLevel(7).doHide().addTexture("Interface\\Spellbook\\UI-Glyph-Slot-Major.blp")
 tGlyph.addFrame("Rune", -29, 29,  44).setLevel(8).setAlpha(0.7).doHide().addTexture("Interface/Spellbook/UI-Glyph-Rune-1")
+tGlyph.frames = tGlyph.frames or {}
 tGlyph.type = "Major"
 
-tGlyph.addFrame("Overlay", -10, 10, 82).setLevel(9).doHide()
-.addButton("Rune", 0, 0, "Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Major_Socket.blp", "")
-.setHighlight("Interface\\AddOns\\MultiBot\\Textures\\Talent_Glyphs_Highlight.blp")
-.doLeft = function(pButton)
-end
+tGlyph.addFrame("Overlay", -12, 12, 96) .setLevel(9).doHide()
 
+-- TAB TALENTS --
 local tTab = MultiBot.talent.addFrame("Tab5", -900, 461, 28, 96, 24)
 tTab.addTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_Tab.blp")
 tTab.wowButton("Talents", -2, 6, 92, 17, 11)
 .doLeft = function(pButton)
-	MultiBot.talent.setText("Title", MultiBot.doReplace(MultiBot.info.talent.Title, "NAME", MultiBot.talent.name))
-	MultiBot.talent.texts["Points"]:Show()
-	MultiBot.talent.frames["Tab1"]:Show()
-	MultiBot.talent.frames["Tab2"]:Show()
-	MultiBot.talent.frames["Tab3"]:Show()
-	MultiBot.talent.frames["Tab4"]:Hide()
+	if gApply then gApply:Hide() end
+    -- Update UI
+    MultiBot.talent.setText("Title", MultiBot.doReplace(MultiBot.info.talent.Title, "NAME", MultiBot.talent.name))
+    MultiBot.talent.texts["Points"]:Show()
+    MultiBot.talent.frames["Tab1"]:Show()
+    MultiBot.talent.frames["Tab2"]:Show()
+    MultiBot.talent.frames["Tab3"]:Show()
+    MultiBot.talent.frames["Tab4"]:Hide()
+	copyBtn:doShow()
 end
 
+-- TAB GLYPHS --
 local tTab = MultiBot.talent.addFrame("Tab6", -800, 461, 28, 96, 24)
 tTab.addTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_Tab.blp")
 tTab.wowButton("Glyphs", -2, 6, 92, 17, 11)
+
 .doLeft = function(pButton)
-	MultiBot.talent.setText("Title", "Glyphs of " .. MultiBot.talent.name)
-	MultiBot.talent.texts["Points"]:Hide()
-	MultiBot.talent.frames["Tab1"]:Hide()
-	MultiBot.talent.frames["Tab2"]:Hide()
-	MultiBot.talent.frames["Tab3"]:Hide()
-	MultiBot.talent.frames["Tab4"]:Show()
+	if gApply then gApply:Hide() end
+    -- UI
+    MultiBot.talent.setText("Title", "|cffffff00" .. MultiBot.info.glyphsglyphsfor .. " |r" .. (MultiBot.talent.name or "?"))
+    MultiBot.talent.texts["Points"]:Hide()
+    MultiBot.talent.frames["Tab1"]:Hide()
+    MultiBot.talent.frames["Tab2"]:Hide()
+    MultiBot.talent.frames["Tab3"]:Hide()
+    MultiBot.talent.frames["Tab4"]:Show()
+	copyBtn:doHide() 
+    local botName = MultiBot.talent.name
+    MultiBot.awaitGlyphs = botName
+    SendChatMessage("glyphs", "WHISPER", nil, botName)
 end
-]]--
+
+-- GLYPHES END --
 
 MultiBot.talent.setGrid = function(pTab)
 	pTab.grid = {}
@@ -2667,6 +3928,7 @@ end
 
 MultiBot.talent.addTalent = function(pTab, pID, pNeeds, pValue, pMax, piX, piY, pTexture, pTips)
 	local tTalent = pTab.addButton(pID, piX * pTab.grid.icons.size - pTab.grid.icons.x, pTab.grid.icons.y - piY * pTab.grid.icons.size, pTexture, pTips[pValue + 1])
+    tTalent:RegisterForClicks("LeftButtonUp", "RightButtonUp") 	-- Added for custom talents accept right and left click
 	tTalent.points = piY * 5 - 5
 	tTalent.needs = pNeeds
 	tTalent.value = pValue
@@ -2713,8 +3975,48 @@ MultiBot.talent.addTalent = function(pTab, pID, pNeeds, pValue, pMax, piX, piY, 
 		MultiBot.talent.doState()
 	end
 	
-	tTalent:SetFrameLevel(8)
-	return tTalent
+	-- Add right click to remove custom Points
+	-- Right click : –1 point
+	tTalent.doRight = function(pButton)
+		if pButton.value == 0 then return end          -- Nothing to remove
+	
+		local tTab   = pButton.parent                  -- Tab (tree)
+		local tValue = tTab.frames[pButton.id]         -- Text 1/5
+	
+		-- Restore the global point
+		MultiBot.talent.points = MultiBot.talent.points + 1
+		MultiBot.talent.setText("Points",
+			MultiBot.info.talent["Points"] .. MultiBot.talent.points)
+	
+		-- -- Update this talent + the tab
+		pButton.value = pButton.value - 1
+		pButton.tip   = pButton.tips[pButton.value + 1]
+		tTab.value    = tTab.value  - 1
+		-- Updates the title at the top of the tree
+		tTab.setText("Title",
+			MultiBot.info.talent[pButton.getClass() .. tTab.id] ..
+			" (" .. tTab.value .. ")")
+	
+		-- Color based on rank
+		local c = (pButton.value == 0)      and "|cffffffff"
+			or (pButton.value < pButton.max) and "|cff4db24d"
+			or "|cffffcc00"
+		tValue.setText("Value",
+			c .. pButton.value .. "/" .. pButton.max .. "|r")
+		if MultiBot.talent.points == 0 and pButton.value == 0 then
+			tValue:Hide()
+		else
+			tValue:Show()
+		end
+	
+		-- -- Re-evaluate the state of all buttons/arrows
+		MultiBot.talent.doState()
+	
+		-- -- Re-display the "Apply" button (modified build)
+		MultiBot.talent.buttons[MultiBot.info.talent.Apply].doShow()
+	end
+		tTalent:SetFrameLevel(8)
+		return tTalent
 end
 
 MultiBot.talent.addValue = function(pTab, pID, piX, piY, pRank, pMax)
@@ -2728,48 +4030,96 @@ MultiBot.talent.addValue = function(pTab, pID, piX, piY, pRank, pMax)
 end
 
 MultiBot.talent.setTalents = function()
-	local tClass = MultiBot.data.talent.talents[MultiBot.talent.class]
-	local tArrow = MultiBot.data.talent.arrows[MultiBot.talent.class]
+    -- 1) Check datas
+    local tClass = MultiBot.data.talent.talents[ MultiBot.talent.class ]
+    if not tClass then
+        print("|cffff0000[MultiBot] No build found for class "
+              .. tostring(MultiBot.talent.class) .. "!|r")
+        return
+    end
+
+    local tArrow = MultiBot.data.talent.arrows[ MultiBot.talent.class ]
+    if not tArrow then
+        print("|cffff0000[MultiBot] No arrow schem found for class "
+              .. tostring(MultiBot.talent.class) .. "!|r")
+        return
+    end
+
+	local activeGroup = GetActiveTalentGroup(true) or 1
 	
-	MultiBot.talent.points = tonumber(GetUnspentTalentPoints(true))
-	MultiBot.talent.setText("Points", MultiBot.info.talent["Points"] .. MultiBot.talent.points)
-	MultiBot.talent.setText("Title", MultiBot.doReplace(MultiBot.info.talent["Title"], "NAME", MultiBot.talent.name))
-	
-	for i = 1, 3 do
-		local tMarker = MultiBot.talent.class .. i
-		local tTab = MultiBot.talent.setGrid(MultiBot.talent.frames["Tab" .. i])
-		tTab.setTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_" .. tMarker .. ".blp")
-		tTab.value = 0
-		tTab.id = i
-		
-		for j = 1, table.getn(tArrow[i]) do
-			local tData = MultiBot.doSplit(tArrow[i][j], ", ")
-			local tNeed = tonumber(tData[1])
-			tTab.arrows[j] = MultiBot.talent.addArrow(tTab, j, tNeed, tData[2], tData[3], tData[4])
-		end
-		
-		for j = 1, table.getn(tClass[i]) do
-			local tTale = MultiBot.doSplit(MultiBot.doSplit(GetTalentLink(i, j, true), "|")[3], ":")[2]
-			local iName, iIcon, iTier, iColumn, iRank = GetTalentInfo(i, j, true)
-			local tData = MultiBot.doSplit(tClass[i][j], ", ")
-			local tMaxi = table.getn(tData) - 4
-			local tNeed = tonumber(tData[1])
-			local tRank = tonumber(iRank)
-			local tTips = {}
-			
-			tTab.value = tTab.value + tRank
-			table.insert(tTips, "|cff4e96f7|Htalent:" .. tTale ..":-1|h[" .. iName .. "]|h|r")
-			for k = 5, table.getn(tData) do	table.insert(tTips, "|cff4e96f7|Htalent:" .. tTale ..":" .. (k - 5) .. "|h[" .. iName .. "]|h|r") end
-			
-			MultiBot.talent.addTalent(tTab, j, tNeed, tRank, tMaxi, tData[2], tData[3], tData[4], tTips)
-			MultiBot.talent.addValue(tTab, j, tData[2], tData[3], tRank, tMaxi)
-		end
-		
-		tTab.setText("Title", MultiBot.info.talent[tMarker] .. " (" .. tTab.value .. ")")
-	end
-	
-	MultiBot.talent.doState()
+    -- No talents loaded yet ? we retry in 0,1 s
+    if not GetTalentInfo(1, 1, true) then
+        TimerAfter(0.1, MultiBot.talent.setTalents)
+        return
+    end
+
+    -- 2) Frame update
+    MultiBot.talent.points = tonumber(GetUnspentTalentPoints(true))
+    MultiBot.talent.setText("Points",
+        MultiBot.info.talent["Points"] .. MultiBot.talent.points)
+    MultiBot.talent.setText("Title",
+        MultiBot.doReplace(MultiBot.info.talent["Title"], "NAME",
+                           MultiBot.talent.name))
+
+    for i = 1, 3 do
+        local tMarker = MultiBot.talent.class .. i
+        local tTab    = MultiBot.talent.setGrid(
+                            MultiBot.talent.frames["Tab" .. i])
+        tTab.setTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_" ..
+                        tMarker .. ".blp")
+        tTab.value, tTab.id = 0, i
+
+        -- arrows
+        for j = 1, #tArrow[i] do
+            local tData = MultiBot.doSplit(tArrow[i][j], ", ")
+            local tNeed = tonumber(tData[1])
+            tTab.arrows[j] = MultiBot.talent.addArrow(
+                                 tTab, j, tNeed, tData[2], tData[3], tData[4])
+        end
+
+        -- talents
+        for j = 1, #tClass[i] do
+            local link = GetTalentLink(i,j,true,nil,activeGroup)
+            
+            local tTale = MultiBot.doSplit(MultiBot.doSplit(link, "|")[3], ":")[2]
+
+            local iName, iIcon, iTier, iColumn, iRank = GetTalentInfo(i, j, true, nil, activeGroup)
+
+            if not iName then
+                TimerAfter(0.1, MultiBot.talent.setTalents)
+                return
+            end
+
+            local tData = MultiBot.doSplit(tClass[i][j], ", ")
+            local tMax  = #tData - 4
+            local tNeed = tonumber(tData[1])
+            local tRank = tonumber(iRank)
+            local tTips = {}
+
+            tTab.value = tTab.value + tRank
+            table.insert(tTips,
+                "|cff4e96f7|Htalent:" .. tTale ..":-1|h[" .. iName .. "]|h|r")
+            for k = 5, #tData do
+                table.insert(tTips,
+                    "|cff4e96f7|Htalent:" .. tTale ..":" .. (k - 5) ..
+                    "|h[" .. iName .. "]|h|r")
+            end
+
+            MultiBot.talent.addTalent(
+                tTab, j, tNeed, tRank, tMax,
+                tData[2], tData[3], tData[4], tTips)
+            MultiBot.talent.addValue(
+                tTab, j, tData[2], tData[3], tRank, tMax)
+        end
+
+        tTab.setText("Title",
+            MultiBot.info.talent[tMarker] .. " (" .. tTab.value .. ")")
+    end
+
+    -- 3) Final display
+    MultiBot.talent.doState()
 	MultiBot.talent:Show()
+	MultiBot.auto.talent = false
 end
 
 MultiBot.talent.doState = function()
@@ -2821,6 +4171,403 @@ MultiBot.talent.doClear = function()
 		tTab.arrows = {}
 	end
 end
+
+--[[
+Add a custom tab to talents windows to make custom builds (Tab7)
+]]--
+
+local tTab = MultiBot.talent.addFrame("Tab7", -700, 461, 28, 96, 24)
+tTab.addTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_Tab.blp")
+local tBtn = tTab.wowButton("Custom Talents", -2, 6, 92, 17, 11)
+
+-- 1) FONCTION to INITIALIZE CUSTOM TAB
+function MultiBot.talent.setTalentsCustom()
+    -- Protection if data from Talents still not.
+    if not GetTalentInfo(1, 1, true) then
+        TimerAfter(0.05, MultiBot.talent.setTalentsCustom)
+        return
+    end
+    -- 0) visual Reset
+    MultiBot.talent.doClear()
+    MultiBot.talent.custom = true
+
+    -- 1) Load existing datas class/arrows
+    local tClass = MultiBot.data.talent.talents[ MultiBot.talent.class ]
+    local tArrow = MultiBot.data.talent.arrows[  MultiBot.talent.class ]
+    if not (tClass and tArrow) then
+        print("|cffff0000[MultiBot] Class data missing for custom talents!|r")
+        return
+    end
+
+    -- 2) Available points (level - 9)
+    local unit  = MultiBot.toUnit(MultiBot.talent.name)
+    local level = UnitLevel(unit) or 80
+    MultiBot.talent.points = math.max(level - 9, 0)
+
+    MultiBot.talent.setText("Points",   MultiBot.info.talent["Points"] .. MultiBot.talent.points)
+	MultiBot.talent.setText("Title", "|cffffff00" .. MultiBot.info.talentscustomtalentsfor .. " |r" .. (MultiBot.talent.name or "?"))
+
+    -- 3) Construction of the 3 empty trees
+    for i = 1, 3 do
+        local marker = MultiBot.talent.class .. i
+        local pTab   = MultiBot.talent.setGrid( MultiBot.talent.frames["Tab"..i] )
+        pTab.setTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_"..marker..".blp")
+        pTab.value, pTab.id = 0, i
+
+        -- arrows/requireds
+        for j = 1, #tArrow[i] do
+            local d = MultiBot.doSplit(tArrow[i][j], ", ")
+            local need = tonumber(d[1])
+            pTab.arrows[j] = MultiBot.talent.addArrow(pTab, j, need, d[2], d[3], d[4])
+        end
+
+        -- talents (rank 0 everywhere)
+        for j = 1, #tClass[i] do
+            local data = MultiBot.doSplit(tClass[i][j], ", ")
+            local max  = #data - 4
+            local need = tonumber(data[1])
+            local tips = {}
+            local link = GetTalentLink(i,j,true)
+            local tale = MultiBot.doSplit(MultiBot.doSplit(link,"|")[3],":")[2]
+            local name, icon = GetTalentInfo(i, j, true)
+            table.insert(tips, "|cff4e96f7|Htalent:"..tale..":-1|h["..name.."]|h|r")
+            for k=5,#data do
+                table.insert(tips, "|cff4e96f7|Htalent:"..tale..":"..(k-5) .."|h["..name.."]|h|r")
+            end
+
+            MultiBot.talent.addTalent(pTab, j, need, 0, max, data[2], data[3], data[4], tips)
+            MultiBot.talent.addValue (pTab, j, data[2], data[3], 0, max)
+        end
+
+        pTab.setText("Title", MultiBot.info.talent[marker] .. " (0)")
+    end
+
+    -- 4) Ajustement final + affichage
+    MultiBot.talent.texts["Points"]:Show()
+    MultiBot.talent.frames["Tab1"]:Show()
+    MultiBot.talent.frames["Tab2"]:Show()
+    MultiBot.talent.frames["Tab3"]:Show()
+    MultiBot.talent.frames["Tab4"]:Hide()   -- glyphs
+	if gApply then gApply:Hide() end
+	copyBtn:doHide()
+    MultiBot.talent.doState()
+    MultiBot.talent:Show()
+end
+
+-- CALLBACK OF BUTTON (CUSTOM TAB)
+tBtn.doLeft = function(btn)
+    MultiBot.talent.setTalentsCustom()
+end
+
+-- RETURN FROM CUSTOM TO TALENTS
+local tabTalentsBtn = MultiBot.talent.frames["Tab5"]
+                     and MultiBot.talent.frames["Tab5"].buttons
+                     and MultiBot.talent.frames["Tab5"].buttons["Talents"]
+if tabTalentsBtn then
+    local oldTalentsClick = tabTalentsBtn.doLeft
+    tabTalentsBtn.doLeft = function(btn)
+        if MultiBot.talent.custom then
+            MultiBot.talent.custom = false
+            MultiBot.talent.setTalents()   -- Rebuild the actual spec tree
+            if oldTalentsClick then
+                oldTalentsClick(btn)
+            end			
+        else
+            if oldTalentsClick then oldTalentsClick(btn) end
+        end
+    end
+end
+
+-- END TAB CUSTOM TAMENTS --
+
+--[[
+Add a new tab to use custom Glyphs (Tab8)
+]]--
+
+local gTab = MultiBot.talent.addFrame("Tab8", -600, 461, 28, 96, 24)
+gTab.addTexture("Interface\\AddOns\\MultiBot\\Textures\\Talent_Tab.blp")
+local gBtn = gTab.wowButton("Custom Glyphs", -2, 6, 92, 17, 11)
+
+-- 1) Cache for tooltips
+local glyphTip
+
+-- 2) Detect Major / Minor glyph via tooltip
+local function GetGlyphItemType(itemID)
+    if not glyphTip then
+        glyphTip = CreateFrame("GameTooltip","MBHiddenTip",nil,"GameTooltipTemplate")
+        glyphTip:SetOwner(UIParent,"ANCHOR_NONE")
+    end
+    glyphTip:ClearLines()
+    glyphTip:SetHyperlink("item:"..itemID..":0:0:0:0:0:0:0")
+    for i = 2, glyphTip:NumLines() do
+        local line = _G[glyphTip:GetName().."TextLeft"..i]
+        local txt = (line and line:GetText() or ""):lower()
+        if txt:find("major glyph") then return "Major" end
+        if txt:find("minor glyph") then return "Minor" end
+    end
+    return nil
+end
+
+-- 3) Build the itemID→classKey table once
+local function BuildGlyphClassTable()
+    if MultiBot.__glyphClass then return end
+    if not MultiBot.data or not MultiBot.data.talent or not MultiBot.data.talent.glyphs then return end
+    MultiBot.__glyphClass = {}
+    for clsKey, data in pairs(MultiBot.data.talent.glyphs) do
+        for id in pairs(data.Major or {}) do
+            MultiBot.__glyphClass[id] = clsKey
+        end
+        for id in pairs(data.Minor or {}) do
+            MultiBot.__glyphClass[id] = clsKey
+        end
+    end
+end
+
+-- Preloading during ADDON_LOADED
+local initFrame = CreateFrame("Frame")
+initFrame:RegisterEvent("ADDON_LOADED")
+initFrame:SetScript("OnEvent", function(self, event, name)
+    if name == "MultiBot" then
+        BuildGlyphClassTable()
+        self:UnregisterEvent("ADDON_LOADED")
+    end
+end)
+
+-- Send true if a least a glyph socket are filled
+local function HasPendingGlyph()
+    for i = 1, 6 do
+        if parentTab4.frames["Socket"..i].item ~= 0 then
+            return true
+        end
+    end
+    return false
+end
+
+-- 4) Oups i drag the wrong glyph
+local function ClearGlyphSocket(socketFrame)
+    socketFrame.item = 0          -- plus d’ID enregistré
+
+    -- partie visuelle
+    if socketFrame.frames.Rune  then socketFrame.frames.Rune:Hide()  end
+    if socketFrame.frames.IconBtn then
+        local btn = socketFrame.frames.IconBtn
+        if btn.icon then btn.icon:SetTexture(nil) end
+        if btn.bg   then btn.bg:Show()            end
+        btn.glyphID = nil
+        btn:Show()          -- on laisse le bouton visible pour un futur drop
+    end
+
+    if gApply then
+	   if HasPendingGlyph() then
+	      gApply:Show()
+	   else
+	      gApply:Hide()
+	    end
+	end	
+end
+
+-- 5) Shared drag/click handler
+local function CG_OnReceiveDrag(self)
+    local typ, itemID = GetCursorInfo()
+    if typ ~= "item" then return end
+
+    BuildGlyphClassTable()
+    local socket = self:GetParent()
+	
+	-- Reject drop if required level is not reached
+local botUnit = MultiBot.toUnit(MultiBot.talent.name)
+local lvl     = UnitLevel(botUnit or "player")
+	
+local idx = socket:GetID()
+
+if idx == 0 then
+    idx = tonumber(socket:GetName():match("Socket(%d+)"))
+end
+if lvl < socketReq[idx] then
+    UIErrorsFrame:AddMessage(MultiBot.info.glyphssocketnotunlocked,1,0.3,0.3,1)
+    return
+end
+
+    local unit   = MultiBot.toUnit(MultiBot.talent.name)
+    local _, cf  = UnitClass(unit or "player")
+    local classKey = (cf == "DEATHKNIGHT") and "DeathKnight" or (cf:sub(1,1)..cf:sub(2):lower())
+    local gDB = (MultiBot.data.talent.glyphs or {})[classKey] or {}
+
+    local glyphClass = MultiBot.__glyphClass and MultiBot.__glyphClass[itemID]
+    if glyphClass and glyphClass ~= classKey then
+        UIErrorsFrame:AddMessage(MultiBot.info.glyphswrongclass, 1,0.3,0.3,1)
+        return
+    end
+
+    local gType, info
+    if gDB.Major and gDB.Major[itemID] then
+        gType, info = "Major", gDB.Major[itemID]
+    elseif gDB.Minor and gDB.Minor[itemID] then
+        gType, info = "Minor", gDB.Minor[itemID]
+    else
+        gType = GetGlyphItemType(itemID)
+        if not gType then
+            UIErrorsFrame:AddMessage(MultiBot.info.glyphsunknowglyph,1,0.3,0.3,1)
+            return
+        end
+    end
+
+    if gType ~= (socket.type or "Major") then
+        UIErrorsFrame:AddMessage(MultiBot.info.glyphsglyphtype .. gType .. " : " .. MultiBot.info.glyphsglyphsocket, 1, 0.3, 0.3, 1)
+        return
+    end
+
+    if info then
+        local reqLvl = tonumber((strsplit(",%s*", info)))
+        if reqLvl and reqLvl > lvl then
+            UIErrorsFrame:AddMessage(MultiBot.info.glyphsleveltoolow,1,0.3,0.3,1)
+            return
+        end
+    end
+
+    if socket.frames.Glow    then socket.frames.Glow:Show()    end
+    if socket.frames.Overlay then socket.frames.Overlay:Show() end
+    if self.bg then self.bg:Hide() end
+
+    local runeIdx = info and select(2, strsplit(",%s*", info)) or "1"
+    local r = socket.frames.Rune
+    if r then
+        (r.texture or r):SetTexture("Interface/Spellbook/UI-Glyph-Rune-"..runeIdx)
+        r:Show()
+    end
+    -- local tex = select(10, GetItemInfo(itemID)) or GetSpellTexture(itemID) or "Interface\\Icons\\INV_Misc_QuestionMark"
+	local tex = select(10, GetItemInfo(itemID)) or GetSpellTexture(itemID) or "Interface\\AddOns\\MultiBot\\Textures\\UI-GlyphFrame-Glow.blp"
+    self.icon:SetTexture(tex)
+    self.glyphID = itemID
+    socket.item = itemID
+    ClearCursor()
+    gApply:Show()
+end
+
+--[[-- 6) Create the Apply button
+	gApply = MultiBot.talent.wowButton("Apply Glyphs", -474, 966, 100, 20, 12)
+	gApply:Hide()  -- Always hidden until a modification is made
+	gApply:SetScript("OnClick", function()
+    -- 1) Collect the 6 IDs (0 if slot is empty)
+    local ids = {}
+    for i = 1, 6 do
+        ids[i] = MultiBot.talent.frames["Tab4"].frames["Socket"..i].item or 0
+    end
+
+    -- 2) Local DEBUG message
+    local payload = "glyph equip "..table.concat(ids, " ")
+    DEFAULT_CHAT_FRAME:AddMessage(
+        ("|cff66ccff[DBG]|r %s  :  %s")
+        :format(MultiBot.talent.name or "?", payload)
+    )
+
+    -- 3) Send the new unique command to the bot
+    SendChatMessage(payload, "WHISPER", nil, MultiBot.talent.name)
+
+    -- 4) Hide the button again until the next modification
+    gApply:Hide()
+end)]]--
+
+-- 7) Prepare Tab4 for custom mode
+function MultiBot.talent.showCustomGlyphs()
+    MultiBot.talent.texts["Points"]:Hide()
+    for i=1,3 do MultiBot.talent.frames["Tab"..i]:Hide() end
+    -- local parentTab4 = MultiBot.talent.frames["Tab4"]
+    parentTab4:Show()
+
+    for i=1,6 do
+        local s = parentTab4.frames["Socket"..i]
+        if s then
+		    s:SetID(i) -- Add an ID to the socket
+		    -- Check the bot's level
+            local botUnit  = MultiBot.toUnit(MultiBot.talent.name)
+			local lvl      = UnitLevel(botUnit or "player")
+			local unlocked = lvl >= socketReq[i] -- Ajout pour test
+			-- Ensure the Overlay already has its "empty circle" texture
+			local ov = s.frames.Overlay
+			if ov and not ov.texture then
+				ov.texture = ov:CreateTexture(nil, "BORDER")
+				ov.texture:SetAllPoints(ov)
+				local base = "Interface\\AddOns\\MultiBot\\Textures\\"
+				ov.texture:SetTexture(
+					base .. (s.type == "Major"
+							and "gliph_majeur_layout.blp"
+							or  "gliph_mineur_layout.blp"))
+			end
+
+        -- If the slot is not yet available, hide everything  
+        if not unlocked then
+            if s.frames.Glow    then s.frames.Glow:Hide()    end
+            if s.frames.Overlay then s.frames.Overlay:Hide() end
+            if s.frames.Rune    then s.frames.Rune:Hide()    end
+            if s.frames.IconBtn then s.frames.IconBtn:Hide() end
+            s.locked = true
+        else
+            s.locked = false
+			
+            if s.frames.Glow    then s.frames.Glow:Show()    end
+            if s.frames.Overlay then s.frames.Overlay:Show() end
+            if s.frames.Rune    then s.frames.Rune:Hide()    end
+
+            local btn = s.frames.IconBtn
+            if not btn then
+                btn = CreateFrame("Button", nil, s)
+                btn:SetAllPoints(s)
+                btn.bg = btn:CreateTexture(nil, "BACKGROUND")
+                btn.bg:SetAllPoints(s)
+                local texSlot = (s.type == "Minor") and
+                                 "Interface\\Spellbook\\UI-Glyph-Slot-Minor.blp" or
+                                 "Interface\\Spellbook\\UI-Glyph-Slot-Major.blp"
+                btn.bg:SetTexture(texSlot)
+                local ic = btn:CreateTexture(nil, "ARTWORK")
+                ic:SetPoint("CENTER", btn, "CENTER", -9, 8)
+                ic:SetSize(s:GetWidth()*0.66, s:GetHeight()*0.66)
+                ic:SetTexCoord(0.15, 0.85, 0.15, 0.85)
+                btn.icon = ic
+                s.frames.IconBtn = btn
+            end
+			
+			if not btn.bg then
+				btn.bg = btn:CreateTexture(nil, "BACKGROUND")
+				btn.bg:SetAllPoints(s)
+				local texSlot = (s.type == "Minor") and
+								"Interface\\Spellbook\\UI-Glyph-Slot-Minor.blp" or
+								"Interface\\Spellbook\\UI-Glyph-Slot-Major.blp"
+				btn.bg:SetTexture(texSlot)
+			end
+
+            btn.bg:Show()
+            btn.icon:SetTexture(nil)
+            btn.icon:Show()
+            btn.glyphID = nil
+			
+            btn:RegisterForDrag("LeftButton")
+            btn:RegisterForClicks("LeftButtonUp")
+			
+            btn:SetScript("OnEnter", ShowGlyphTooltip)
+            btn:SetScript("OnLeave", HideGlyphTooltip)
+            btn:SetScript("OnReceiveDrag", CG_OnReceiveDrag)
+			btn:SetScript("OnClick", CG_OnReceiveDrag)
+			-- Yesss i can remove the wrong glyph!
+			btn:SetScript("OnMouseUp", function(self, button)
+				if button == "RightButton" then
+					ClearGlyphSocket(self:GetParent())
+				end
+			end)
+            s.item = 0
+        end
+    end
+end 
+    gApply:Hide()
+	if copyBtn then copyBtn:doHide() end
+	if tApply then tApply:Hide() end
+    MultiBot.talent.setText("Title", "|cffffff00" .. MultiBot.info.glyphscustomglyphsfor .. " |r" .. (MultiBot.talent.name or "?"))
+end
+
+-- 8) Assignation du clic onglet
+gBtn.doLeft = MultiBot.talent.showCustomGlyphs
+
+-- EN TAB CUSTOM GLYPHS --
 
 -- RTSC --
 
