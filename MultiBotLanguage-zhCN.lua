@@ -1777,6 +1777,14 @@ MultiBot.tips.druid.dps.dps =
 "|cffff0000左键单击以启用或禁用DPS策略|r\n"..
 "|cf9999999(执行命令: 机器人)|r";
 
+MultiBot.tips.druid.dps.offheal =
+"辅助治疗|cffffffff\n"..
+"禁用输出模式并启用辅助治疗模式，\n"..
+"机器人将以造成伤害为主，但在必要时进行治疗。\n"..
+"仅适用于野性形态德鲁伊。|r\n\n"..
+"|cffff0000左键点击以启用或禁用辅助治疗|r\n"..
+"|cff999999（执行顺序：Bot）|r";
+
 MultiBot.tips.druid.tankAssist = 
 "坦克辅助|cffffffff\n"..
 "启用坦克辅助策略。\n"..
@@ -2203,6 +2211,14 @@ MultiBot.tips.paladin.dps.dps =
 "同一时间只能激活这些策略中的一个。|r\n\n"..
 "|cffff0000左键单击以启用或禁用DPS策略|r\n"..
 "|cf9999999(执行命令: 机器人)|r";
+
+MultiBot.tips.paladin.dps.offheal =
+"辅助治疗|cffffffff\n"..
+"禁用输出模式并启用辅助治疗模式，\n"..
+"机器人将以造成伤害为主，但在必要时进行治疗。\n"..
+"仅适用于圣骑士。|r\n\n"..
+"|cffff0000左键点击以启用或禁用辅助治疗|r\n"..
+"|cff999999（执行顺序：Bot）|r";
 
 MultiBot.tips.paladin.tankAssist = 
 "坦克辅助|cffffffff\n"..

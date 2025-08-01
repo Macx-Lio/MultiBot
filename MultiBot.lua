@@ -1920,6 +1920,14 @@ MultiBot.tips.druid.dps.dps =
 "|cffff0000Left-Click to enable or disable DPS|r\n"..
 "|cf9999999(Execution-Order: Bot)|r";
 
+MultiBot.tips.druid.dps.offheal = 
+"OffHeal|cffffffff\n"..
+"This disable dps mode and enable offheal, \n"..
+"The bots will now focus damage but heal when necessary.\n"..
+"Only for feral duid.|r\n\n"..
+"|cffff0000Left-Click to enable or disable OffHeal|r\n"..
+"|cf9999999(Execution-Order: Bot)|r";
+
 MultiBot.tips.druid.tankAssist = 
 "Tank-Assist|cffffffff\n"..
 "It enables the Tank-Assist-Strategies.\n"..
@@ -2362,6 +2370,14 @@ MultiBot.tips.paladin.dps.dps =
 "Tank, DPS and Heal are mutually exclusive.\n"..
 "Only one of these Strategies can be activated.|r\n\n"..
 "|cffff0000Left-Click to enable or disable DPS|r\n"..
+"|cf9999999(Execution-Order: Bot)|r";
+
+MultiBot.tips.paladin.dps.offheal = 
+"OffHeal|cffffffff\n"..
+"This disable dps mode and enable offheal, \n"..
+"The bots will now focus damage but heal when necessary.\n"..
+"Only for feral duid.|r\n\n"..
+"|cffff0000Left-Click to enable or disable OffHeal|r\n"..
 "|cf9999999(Execution-Order: Bot)|r";
 
 MultiBot.tips.paladin.tankAssist = 

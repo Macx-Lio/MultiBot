@@ -1793,6 +1793,14 @@ MultiBot.tips.druid.dps.dps =
 "|cffff0000Clic gauche pour activer ou désactiver DPS|r\n"..
 "|cff9999999(Ordre d'exécution : Bot)|r";
 
+MultiBot.tips.druid.dps.offheal =
+"OffHeal|cffffffff\n"..
+"Désactive le mode DPS et active le mode OffHeal,\n"..
+"Les bots se concentreront sur les dégâts mais soigneront si nécessaire.\n"..
+"Uniquement pour les druides farouches.|r\n\n"..
+"|cffff0000Clic gauche pour activer ou désactiver OffHeal|r\n"..
+"|cff999999(Ordre d'exécution : Bot)|r";
+
 MultiBot.tips.druid.tankAssist = 
 "Assistance Tank|cffffffff\n"..
 "Ceci active les stratégies d'assistance Tank.\n"..
@@ -2221,6 +2229,14 @@ MultiBot.tips.paladin.dps.dps =
 "Tank, DPS et Soins sont mutuellement exclusifs.\n"..
 "Seule l'une de ces stratégies peut être activée.|r\n\n"..
 "|cffff0000Clic gauche pour activer ou désactiver DPS|r\n"..
+"|cff999999(Ordre d'exécution : Bot)|r";
+
+MultiBot.tips.paladin.dps.offheal =
+"OffHeal|cffffffff\n"..
+"Désactive le mode DPS et active le mode OffHeal,\n"..
+"Les bots se concentreront sur les dégâts mais soigneront si nécessaire.\n"..
+"Uniquement pour les paladins.|r\n\n"..
+"|cffff0000Clic gauche pour activer ou désactiver OffHeal|r\n"..
 "|cff999999(Ordre d'exécution : Bot)|r";
 
 MultiBot.tips.paladin.tankAssist = 

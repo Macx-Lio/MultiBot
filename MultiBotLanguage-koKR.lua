@@ -1776,6 +1776,14 @@ MultiBot.tips.druid.dps.dps =
 "|cffff0000DPS 정책을 활성화 또는 비활성화하려면 왼쪽 클릭|r\n"..
 "|cf9999999(명령 실행: 로봇)|r";
 
+MultiBot.tips.druid.dps.offheal =
+"오프힐|cffffffff\n"..
+"DPS 모드를 비활성화하고 오프힐 모드를 활성화합니다.\n"..
+"봇은 주로 피해를 입히지만 필요 시 치유를 수행합니다.\n"..
+"야성 드루이드 전용입니다.|r\n\n"..
+"|cffff0000좌클릭으로 오프힐 활성화 또는 비활성화|r\n"..
+"|cff999999(실행 순서: 봇)|r";
+
 MultiBot.tips.druid.tankAssist = 
 "탱크 지원|cffffffff\n"..
 "탱크 지원 전략을 구현합니다.\n"..
@@ -2190,6 +2198,14 @@ MultiBot.tips.paladin.dps.dps =
 "한 번에 하나의 정책만 활성화될 수 있습니다.|r\n\n"..
 "|cffff0000DPS 정책을 활성화 또는 비활성화하려면 왼쪽 클릭|r\n"..
 "|cf9999999(명령 실행: 로봇)|r";
+
+MultiBot.tips.paladin.dps.offheal =
+"오프힐|cffffffff\n"..
+"DPS 모드를 비활성화하고 오프힐 모드를 활성화합니다.\n"..
+"봇은 주로 피해를 입히지만 필요 시 치유를 수행합니다.\n"..
+"성기사 전용입니다.|r\n\n"..
+"|cffff0000좌클릭으로 오프힐 활성화 또는 비활성화|r\n"..
+"|cff999999(실행 순서: 봇)|r";
 
 MultiBot.tips.paladin.tankAssist = 
 "탱크 지원|cffffffff\n"..
