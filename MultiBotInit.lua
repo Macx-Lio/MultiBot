@@ -1469,6 +1469,13 @@ tBotPopup:SetScript("OnDragStart", tBotPopup.StartMoving)
 tBotPopup:SetScript("OnDragStop",  tBotPopup.StopMovingOrSizing)
 tBotPopup:Hide()
 
+-- AJOUT ON VIDE TOUT
+tBotPopup:SetScript("OnHide", function()
+    MultiBot.BotQuestsIncompleted = {}
+    ClearBotContent()
+end)
+-- Fin de l’ajout
+
 local closeBtn = CreateFrame("Button", nil, tBotPopup, "UIPanelCloseButton")
 closeBtn:SetPoint("TOPRIGHT", -2, -2)
 
@@ -1680,6 +1687,13 @@ tBotCompPopup:RegisterForDrag("LeftButton")
 tBotCompPopup:SetScript("OnDragStart", tBotCompPopup.StartMoving)
 tBotCompPopup:SetScript("OnDragStop",  tBotCompPopup.StopMovingOrSizing)
 tBotCompPopup:Hide()
+
+-- AJOUT ON VIDE TOUT
+tBotCompPopup:SetScript("OnHide", function()
+    MultiBot.BotQuestsCompleted = {}
+    ClearCompContent()
+end)
+-- Fin de l’ajout
 
 local closeBtn2 = CreateFrame("Button", nil, tBotCompPopup, "UIPanelCloseButton")
 closeBtn2:SetPoint("TOPRIGHT", -2, -2)
@@ -1900,6 +1914,15 @@ tBotAllPopup:SetScript("OnDragStart", tBotAllPopup.StartMoving)
 tBotAllPopup:SetScript("OnDragStop",  tBotAllPopup.StopMovingOrSizing)
 tBotAllPopup:Hide()
 
+-- AJOUT ON VIDE TOUT
+tBotAllPopup:SetScript("OnHide", function()
+    MultiBot.BotQuestsAll         = {}
+    MultiBot.BotQuestsCompleted   = {}
+    MultiBot.BotQuestsIncompleted = {}
+    MultiBot.ClearAllContent()
+end)
+-- Fin de l’ajout
+
 -- On expose immédiatement pour qu'il existe dans SendAll
 MultiBot.tBotAllPopup = tBotAllPopup
 
@@ -1922,12 +1945,35 @@ scrollAll:SetScrollChild(contentAll)
 tBotAllPopup.content = contentAll
 
 -- Helper pour vider le contenu
+-- function MultiBot.ClearAllContent()
+--     for _, child in ipairs({ contentAll:GetChildren() }) do
+--         child:Hide()
+--         child:SetParent(nil)
+--     end
+--     if contentAll.text then contentAll.text:SetText("") end
+-- end
+
+
 function MultiBot.ClearAllContent()
+    -- 1) Frames (boutons, lignes, etc.)
     for _, child in ipairs({ contentAll:GetChildren() }) do
         child:Hide()
         child:SetParent(nil)
     end
-    if contentAll.text then contentAll.text:SetText("") end
+
+    -- 2) Regions (FontStrings, Textures) – les headers sont ici
+    for _, region in ipairs({ contentAll:GetRegions() }) do
+        region:Hide()                        -- on la masque
+        if region:GetObjectType() == "FontString" then
+            region:SetText("")               -- on vide le texte pour éviter les résidus
+        elseif region:GetObjectType() == "Texture" then
+            region:SetTexture(nil)           -- on efface la texture éventuelle
+        end
+    end
+
+    if contentAll.text then
+        contentAll.text:SetText("")
+    end
 end
 
 -- Build pour un seul bot
