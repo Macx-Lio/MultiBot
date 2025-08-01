@@ -12,6 +12,55 @@ MultiBot.data.classes.input = {
 [10] = "Warrior"
 }
 
+-- GLYPHS
+MultiBot.info.glyphssocketnotunlocked =
+"This socket is not yet unlocked.";
+
+MultiBot.info.glyphswrongclass =
+"This glyph is not for the bot's class.";
+
+MultiBot.info.glyphsunknowglyph =
+"Unable to identify this glyph.";
+
+MultiBot.info.glyphsglyphtype =
+"Glyphe type ";
+
+MultiBot.info.glyphsglyphsocket =
+"wrong socket.";
+
+MultiBot.info.glyphsleveltoolow =
+"Level too low for this glyph.";
+
+MultiBot.info.glyphscustomglyphsfor =
+"Custom Glyphs for";
+
+MultiBot.info.glyphsglyphsfor =
+"Glyphs for";
+
+MultiBot.info.talentscustomtalentsfor =
+"Custom Talents for";
+
+-- Hunters
+MultiBot.info.hunterpeteditentervalue =
+"Enter value";
+
+MultiBot.info.hunterpetcreaturelist =
+"Pets List by Name";
+
+MultiBot.info.hunterpetnewname =
+"New pet name";
+
+MultiBot.info.hunterpetid =
+"Pet ID";
+
+MultiBot.info.hunterpetentersomething =
+"Enter Something here...";
+
+MultiBot.info.hunterpetrandomfamily =
+"Random by Family";
+
+-- end Hunters
+
 -- INFO --
 
 MultiBot.info.command =
@@ -1040,6 +1089,16 @@ MultiBot.tips.game.appear =
 "|cffff0000Left-Click to appear at your Target|r\n"..
 "|cff999999(Execution-Order: Target)|r";
 
+MultiBot.tips.game.delsvwarning =
+"|cffff4444WARNING|r : you are about to delete ALL MultiBot saved variables.\nThis action is irreversible.\n\nDo you want to continue?";
+
+MultiBot.tips.game.delsv =
+"Delete Saved Variables\n|cffffffff"..
+"This button will permanently erase all data from the MultiBot SavedVariables file (MultiBot.lua).\n"..
+"This action cannot be undone. Use with caution!|r\n\n"..
+"|cffff0000Left-Click to Delete|r\n"..
+"|cff999999(Executed at System Level)|r";
+
 -- QUESTS --
 
 MultiBot.tips.quests.master =
@@ -1047,7 +1106,7 @@ MultiBot.tips.quests.master =
 "This Control shows the current List of Quests.\n"..
 "Left-Click the Pages to share the Quest with your bots.\n"..
 "Right-Click the Pages to abandon your and your Bots Quest.\n"..
-"The Execution-Order shows the Receiver for Commandos.|r\n\n"..
+"The Execution-Order shows the Receiver for Commands.|r\n\n"..
 "|cffff0000Left-Click to show or hide the Options|r\n"..
 "|cff999999(Execution-Order: System)|r\n\n"..
 "|cffff0000Right-Click to refresh the Options|r\n"..
@@ -1058,6 +1117,106 @@ MultiBot.tips.quests.accept =
 "This Button orders Bots to take every Quest of the targeted NPC.\n\n"..
 "|cffff0000Left-Click to take every Quest|r\n"..
 "|cff999999(Execution-Order: Raid, Party)|r";
+
+MultiBot.tips.quests.main =
+"Open Quests Menu\n|cffffffff"..
+"This Button open the quests menu.\n\n"..
+"|cffff0000Left-Click to open|r\n"..
+"|cff999999(Execution-Order: System)|r";
+
+MultiBot.tips.quests.talk =
+"Talk to NPC\n|cffffffff"..
+"This button tells the bots to talk to the selected NPC in order to take or return a quest.\n\n"..
+"|cffff0000Left-Click to order|r\n"..
+"|cff999999(Execution-Order: Raid, Party)|r";
+
+MultiBot.tips.quests.talkerror =
+"Please select an NPC to talk to.";
+
+MultiBot.tips.quests.questcomperror = 
+"Please target a bot to ask its quests.";
+
+MultiBot.tips.quests.sendwhisp =
+"Ask to the bot";
+
+MultiBot.tips.quests.sendpartyraid = 
+"Ask to Group or Raid.";
+
+MultiBot.tips.quests.completed = 
+"Completed Quests\n|cffffffff"..
+"This button allows you to ask a bot or all bots for the list of completed quests.\n\n"..
+"|cffff0000Left-Click to open submenu|r\n"..
+"|cff999999(Execution-Order: Raid, Party, bot)|r";
+
+MultiBot.tips.quests.incompleted = 
+"Incomplete Quests\n|cffffffff"..
+"This button allows you to ask a bot or all bots for the list of incomplete quests.\n\n"..
+"|cffff0000Left-Click to open submenu|r\n"..
+"|cff999999(Execution-Order: Raid, Party, bot)|r";
+
+MultiBot.tips.quests.allcompleted = 
+"All Quests\n|cffffffff"..
+"This button allows you to ask a bot or all bots for the list of All Quests.\n\n"..
+"|cffff0000Left-Click to open submenu|r\n"..
+"|cff999999(Execution-Order: Raid, Party, bot)|r";
+
+MultiBot.tips.quests.incomplist = 
+"Current quests from the bot(s)";
+
+MultiBot.tips.quests.complist = 
+"List of completed quests of the bot(s)";
+
+MultiBot.tips.quests.alllist = 
+"All quests of the bot(s)";
+
+MultiBot.tips.quests.compheader = 
+"** Complete Quests **";
+
+MultiBot.tips.quests.incompheader = 
+"** Incomplete Quests **";
+
+MultiBot.tips.quests.botsword = 
+"Bots : "; 
+
+-- USE GOBs --
+MultiBot.tips.quests.gobsmaster =
+"Use GoBs Menu\n|cffffffff"..
+"This button open the use Game Objects Menu.|r\n\n"..
+"|cffff0000Left-Click to Open|r\n"..
+"|cff999999(Execution-Order: System)|r";
+
+MultiBot.tips.quests.gobenter = 
+"Use Game Object\n|cffffffff"..
+"This button opent a prompt to enter Game Object Name.\n\n"..
+"|cffff0000Left-Click to open prompt|r\n"..
+"|cff999999(Execution-Order: Bot)|r";
+
+MultiBot.tips.quests.gobsearch = 
+"Search for Game Object\n|cffffffff"..
+"This button opent a frame that shows Game Object that bots can use.\n\n"..
+"|cffff0000Left-Click to open frame|r\n"..
+"|cff999999(Execution-Order: System)|r";
+
+MultiBot.tips.quests.goberrorname = 
+"Please enter a valid Game Object Name.";
+
+MultiBot.tips.quests.gobselectboterror = 
+"Please select the bot to send the command to.";
+
+MultiBot.tips.quests.gobsnameerror =
+"Please enter a name.";
+
+MultiBot.tips.quests.gobctrlctocopy =
+"CTRL + C To Copy";
+
+MultiBot.tips.quests.gobselectall = 
+"Select All";
+
+MultiBot.tips.quests.gobsfound = 
+"Game Objects Found";
+
+MultiBot.tips.quests.gobpromptname = 
+"Game Object Name";
 
 -- DRINK --
 
@@ -1638,6 +1797,36 @@ MultiBot.tips.druid.tank =
 "|cf9999999(Execution-Order: Bot)|r";
 
 -- HUNTER --
+
+MultiBot.tips.hunter.pet.master = 
+"Pet Commands|cffffffff\n"..
+"Opens a bar with multiple pet summoning options.|r\n\n"..
+"|cffff0000Left-Click to show options|r\n"..
+"|cff999999(Execution Order: System)|r";
+
+MultiBot.tips.hunter.pet.name = 
+"Summon a pet by |cff00ff00its name|r\n"..
+"|cffffffffOpen a list of available pets and click a name to summon.|r\n\n"..
+"|cffff0000Left-Click to open the list|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.hunter.pet.id = 
+"Summon a pet by |cff00ff00DB ID|r\n"..
+"|cffffffffUse a creature's database ID to summon it directly.|r\n\n"..
+"|cffff0000Left-Click to enter an ID|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.hunter.pet.family = 
+"Summon random pet by |cff00ff00FAMILY|r\n"..
+"|cffffffffChoose a pet family to summon a random pet from that type.|r\n\n"..
+"|cffff0000Left-Click to select a family|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.hunter.pet.rename = 
+"Rename your current pet\n"..
+"|cffffffffOpens a prompt to set a new name for your active pet.|r\n\n"..
+"|cffff0000Left-Click to rename|r\n"..
+"|cff999999(Execution Order: Bot)|r";
 
 MultiBot.tips.hunter.naspect.master =
 "Non-Combat-Buff|cffffffff\n"..
@@ -2277,6 +2466,105 @@ MultiBot.tips.shaman.tankAssist =
 
 -- WARLOCK --
 
+-- NEW
+MultiBot.tips.warlock.curses = {}
+MultiBot.tips.warlock.stones = {}
+MultiBot.tips.warlock.pets = {}
+
+MultiBot.tips.warlock.stones.master = 
+"Weapon Stone Select|cffffffff\n"..
+"Choose which weapon stone the bot will apply.|r\n\n"..
+"|cffff0000Left-click to open menu|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.stones.spellstone = 
+"Spellstone|cffffffff\n"..
+"Apply Spellstone (non-combat strategy)|r\n\n"..
+"|cffff0000Left-click to Apply|r\n"..
+"|cffff0000Left-click again to Remove|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.stones.firestone = 
+"Firestone|cffffffff\n"..
+"Apply Firestone (non-combat strategy)|r\n\n"..
+"|cffff0000Left-click to Apply|r\n"..
+"|cffff0000Left-click again to Remove|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.pets.master = 
+"Pet Select|cffffffff\n"..
+"Choose which demon the bot should summon.|r\n\n"..
+"|cffff0000Left-click to Apply|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.pets.imp = 
+"Imp|cffffffff\n"..
+"Summon Imp|r\n\n"..
+"|cffff0000Left-click to Summon|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.pets.voidwalker = 
+"Voidwalker|cffffffff\n"..
+"Summon Voidwalker|r\n\n"..
+"|cffff0000Left-click to Summon|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.pets.succubus = 
+"Succubus|cffffffff\n"..
+"Summon Succubus|r\n\n"..
+"|cffff0000Left-click to Summon|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.pets.felhunter = 
+"Felhunter|cffffffff\n"..
+"Summon Felhunter|r\n\n"..
+"|cffff0000Left-click to Summon|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.pets.felguard = 
+"Felguard|cffffffff\n"..
+"Summon Felguard|r\n\n"..
+"|cffff0000Left-click to Summon|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.curses.master =
+"Curse Select|cffffffff\n"..
+"This Control allows you to select, a curse to apply.|r\n\n"..
+"|cffff0000Left-click to open the curse menu\n"..
+"and choose which curse the bot will apply.\n"..
+"The currently active curse is shown greyed-out.|r\n"..
+"|cff999999(Execution Order: Bot)|r";
+
+MultiBot.tips.warlock.curses.agony = 
+"Curse of Agony|cffffffff|r\n\n"..
+"|cffff0000Left-Click to apply this curse.|r\n"..
+"|cff999999(Execution-Order: Bot)|r";
+
+MultiBot.tips.warlock.curses.elements = 
+"Curse of the Elements|cffffffff|r\n\n"..
+"|cffff0000Left-Click to apply this curse.|r\n"..
+"|cff999999(Execution-Order: Bot)|r";
+
+MultiBot.tips.warlock.curses.exhaustion = 
+"Curse of Exhaustion|cffffffff|r\n\n"..
+"|cffff0000Left-Click to apply this curse.|r\n"..
+"|cff999999(Execution-Order: Bot)|r";
+
+MultiBot.tips.warlock.curses.doom = 
+"Curse of Doom|cffffffff|r\n\n"..
+"|cffff0000Left-Click to apply this curse.|r\n"..
+"|cff999999(Execution-Order: Bot)|r";
+
+MultiBot.tips.warlock.curses.weakness = 
+"Curse of Weakness|cffffffff|r\n\n"..
+"|cffff0000Left-Click to apply this curse.|r\n"..
+"|cff999999(Execution-Order: Bot)|r";
+
+MultiBot.tips.warlock.curses.tongues = 
+"Curse of Tongues|cffffffff|r\n\n"..
+"|cffff0000Left-Click to apply this curse.|r\n"..
+"|cff999999(Execution-Order: Bot)|r";
+
 MultiBot.tips.warlock.buff.master =
 "Buff|cffffffff\n"..
 "This Control allows you to select, enable or disable the default Buff.|r\n\n"..
@@ -2394,6 +2682,19 @@ MultiBot.tips.warrior.tank =
 "|cf9999999(Execution-Order: Bot)|r";
 
 -- EVERY --
+MultiBot.tips.every.misc =
+"Miscellaneous|cffffffff\n"..
+"Opens the menu of miscellaneous actions.\n"..
+"Includes: Wipe, Autogear, etc.|r\n\n"..
+"|cffff0000Left-click to toggle this menu|r\n"..
+"|cff999999(Execution order: System)|r"
+
+MultiBot.tips.every.autogear =
+"AutoGear|cffffffff\n"..
+"Automatically equips this Bot based on\n"..
+"your AutoGear limits (quality / GearScore).|r\n\n"..
+"|cffff0000Left-click to start AutoGear|r\n"..
+"|cff999999(Execution order: Bot)|r";
 
 MultiBot.tips.every.summon =
 "Summon|cffffffff\n"..
@@ -2452,6 +2753,547 @@ MultiBot.tips.every.talent =
 "|cffff0000Left-Click to open or close the Talents|r\n"..
 "|cff999999(Execution-Order: Bot)|r";
 
+-- WIPE COMMAND --
+
+MultiBot.tips.every.wipe = 
+"Wipe|cffffffff\n"..
+"Fully resets the bot by killing it and resurrecting it,\n".. 
+"useful to clear its state (position, health, mana, etc.).|r\n\n"..
+"|cffff0000Left-click: sends the wipe command to the selected bot|r\n"..
+"|cff999999(Execution order: Bot)|r";
+
+-- SET TALENTS --
+
+MultiBot.tips.every.settalent =
+"Set Talents|cffffffff\n"..
+"Displays a menu of available specializations (PvE/PvP) for the selected bot.\n"..
+"Secondary specialization unlocks at level 40.|r\n\n"..
+"|cffff0000Left-click to toggle the bot's talent template selector|r\n"..
+"|cff999999(Execution order: Bot)|r"
+ 
+-- DeathKnight
+MultiBot.tips.spec.dkbloodpve =
+  "Blood – PvE|cffffffff\n"..
+  "Focused on self-healing and survivability in PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.dkbloodpvp =
+  "Blood – PvP|cffffffff\n"..
+  "Ideal for flag control and durability in PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.dkbfrostpve =
+  "Frost – PvE|cffffffff\n"..
+  "Optimized for burst damage and slows in PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.dkbfrostpvp =
+  "Frost – PvP|cffffffff\n"..
+  "High burst and crowd control for PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.dkunhopve =
+  "Unholy – PvE|cffffffff\n"..
+  "Strong AoE and pet synergy in PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.dkunhopvp =
+  "Unholy – PvP|cffffffff\n"..
+  "Persistent DOT pressure in PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.dkdoublepve =
+  "Double Template – PvE|cffffffff\n"..
+  "Quickly test two builds in PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+
+-- Druid
+MultiBot.tips.spec.druidbalpve =
+  "Balance – PvE|cffffffff\n"..
+  "Eclipse bursts and magic damage optimized for PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.druidbalpvp =
+  "Balance – PvP|cffffffff\n"..
+  "Starfall and roots for PvP crowd control.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.druidcatpve =
+  "Feral (Cat) – PvE|cffffffff\n"..
+  "Hybrid melee DPS for raid contributions.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.druidcatpvp =
+  "Feral (Cat) – PvP|cffffffff\n"..
+  "Bleeds and burst for PvP skirmishes.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.druidbearpve =
+  "Feral (Bear) – PvE|cffffffff\n"..
+  "Primary raid tank with high survivability.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.druidrestopve =
+  "Restoration – PvE|cffffffff\n"..
+  "Powerful HoTs for raid healing.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.druidrestopvp =
+  "Restoration – PvP|cffffffff\n"..
+  "Shields and CC to survive in PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+
+-- Hunter
+MultiBot.tips.spec.huntbmpve =
+  "Beast Mastery – PvE|cffffffff\n"..
+  "Pet-focused damage and utility in PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.huntbmpvp =
+  "Beast Mastery – PvP|cffffffff\n"..
+  "Burst and CC immunity via your pet in PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.huntmarkpve =
+  "Marksmanship – PvE|cffffffff\n"..
+  "High single-target burst with precision shots.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.huntmarkpvp =
+  "Marksmanship – PvP|cffffffff\n"..
+  "Burst damage and traps for PvP control.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.huntsurvpve =
+  "Survival – PvE|cffffffff\n"..
+  "Utility and DoTs in PvE encounters.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.huntsurvpvp =
+  "Survival – PvP|cffffffff\n"..
+  "Traps and crowd control for PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+
+-- Mage
+MultiBot.tips.spec.magearcapve =
+  "Arcane – PvE|cffffffff\n"..
+  "Mana management and burst spells for PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.magearcapvp =
+  "Arcane – PvP|cffffffff\n"..
+  "Mobility and shields for PvP skirmishes.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.magefirepve =
+  "Fire – PvE|cffffffff\n"..
+  "Ignites and AoE flame bursts for PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.magefirepvp =
+  "Fire – PvP|cffffffff\n"..
+  "Scorch and crowd control for PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.magefrostfirepve =
+  "Frostfire – PvE|cffffffff\n"..
+  "Combines fire and frost for unique burst.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.magefrostpve =
+  "Frost – PvE|cffffffff\n"..
+  "Fingers of Frost and slows for PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.magefrostpvp =
+  "Frost – PvP|cffffffff\n"..
+  "Shatter combos and roots for PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+
+-- Paladin
+MultiBot.tips.spec.paladinholypve =
+  "Holy – PvE|cffffffff\n"..
+  "Powerful raid healing.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.paladinholypvp =
+  "Holy – PvP|cffffffff\n"..
+  "Bubble and dispels for PvP survival.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.paladinprotpve =
+  "Protection – PvE|cffffffff\n"..
+  "Main raid tanking.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.paladinprotpvp =
+  "Protection – PvP|cffffffff\n"..
+  "Flag carrying and durability in PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.paladinretpve =
+  "Retribution – PvE|cffffffff\n"..
+  "Offensive burst and support.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.paladinretpvp =
+  "Retribution – PvP|cffffffff\n"..
+  "Control and burst in PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+
+-- Priest
+MultiBot.tips.spec.priestdiscipve =
+  "Discipline – PvE|cffffffff\n"..
+  "Absorbs and shields for raid support.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"..
+  "|cffff0000Right-click to set as secondary spec|r\n"..
+  "|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.priestdiscipvp =
+  "Discipline – PvP|cffffffff\n"..
+  "Burst healing and Penances for PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.priestholypve =
+  "Holy – PvE|cffffffff\n"..
+  "Sanctuary and CoH for raid healing.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.priestholypvp =
+  "Holy – PvP|cffffffff\n"..
+  "Guardian Spirit and burst heal in PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.priestshadowpve =
+  "Shadow – PvE|cffffffff\n"..
+  "DOT pressure and Insanity for PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.priestshadowpvp =
+  "Shadow – PvP|cffffffff\n"..
+  "Silence and pressure in PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+
+-- Rogue
+MultiBot.tips.spec.rogassapve =
+  "Assassination – PvE|cffffffff\n"..
+  "Poisons and DOTs for sustained DPS.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.rogassapvp =
+  "Assassination – PvP|cffffffff\n"..
+  "Vendetta and burst for PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.rogcombatpve =
+  "Combat – PvE|cffffffff\n"..
+  "Cleave and energy for sustained DPS.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.rogcombatpvp =
+  "Combat – PvP|cffffffff\n"..
+  "Extended burst for PvP skirmishes.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.rogsubtipve =
+  "Subtlety – PvE|cffffffff\n"..
+  "Backstab and energy for intense DPS.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.rogsubtipvp =
+  "Subtlety – PvP|cffffffff\n"..
+  "Shadowdance and control for PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+
+-- Shaman
+MultiBot.tips.spec.shamanelempve =
+  "Elemental – PvE|cffffffff\n"..
+  "Lava Burst and Maelstrom optimized for PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.shamanelempvp =
+  "Elemental – PvP|cffffffff\n"..
+  "Burst and knockbacks for PvP skirmishes.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.shamanenhpve =
+  "Enhancement – PvE|cffffffff\n"..
+  "Dual-wield and Maelstrom for PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.shamanenhpvp =
+  "Enhancement – PvP|cffffffff\n"..
+  "Wolves and burst damage for PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.shamanrestopve =
+  "Restoration – PvE|cffffffff\n"..
+  "Chain Heal and raid support in PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.shamanrestopvp =
+  "Restoration – PvP|cffffffff\n"..
+  "Earth Shield and survival in PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+
+-- Warlock
+MultiBot.tips.spec.warlockafflipve =
+  "Affliction – PvE|cffffffff\n"..
+  "Long-duration DOTs for PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.warlockafflipvp =
+  "Affliction – PvP|cffffffff\n"..
+  "Constant pressure DOTs in PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.warlockdemonopve =
+  "Demonology – PvE|cffffffff\n"..
+  "Metamorphosis and pets for PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.warlockdemonopvp =
+  "Demonology – PvP|cffffffff\n"..
+  "Felguard and burst for PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.warlockdestrupve =
+  "Destruction – PvE|cffffffff\n"..
+  "Chaos Bolt and heavy burst in PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.warlockdestrupvp =
+  "Destruction – PvP|cffffffff\n"..
+  "Burst and fear control for PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+
+-- Warrior
+MultiBot.tips.spec.warriorarmspve =
+  "Arms – PvE|cffffffff\n"..
+  "Execute and burst for PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.warriorarmspvp =
+  "Arms – PvP|cffffffff\n"..
+  "Mortal Strike and control for PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.warriorfurypve =
+  "Fury – PvE|cffffffff\n"..
+  "Whirlwind and rage for sustained DPS.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.warriorfurypvp =
+  "Fury – PvP|cffffffff\n"..
+  "Sustain and self-healing in PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.warriorprotecpve =
+  "Protection – PvE|cffffffff\n"..
+  "Tanking and toughness for PvE.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+
+MultiBot.tips.spec.warriorprotecpvp =
+  "Protection – PvP|cffffffff\n"..
+  "Control and resilience in PvP.\n"..
+  "Secondary spec unlocked at level 40.|r\n\n"..
+  "|cffff0000Left-click to set as primary spec|r\n"
+  .."|cffff0000Right-click to set as secondary spec|r\n"
+  .."|cff999999(Execution order: Bot)|r";
+  
 -- RTSC --
 
 MultiBot.tips.rtsc.master = 

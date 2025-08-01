@@ -12,6 +12,56 @@ MultiBot.data.classes.input = {
 [10] = "Guerrero"
 }
 
+-- GLYPHS
+MultiBot.info.glyphssocketnotunlocked =
+"Este hueco aún no está desbloqueado.";
+
+MultiBot.info.glyphswrongclass =
+"Esta glifa no es para la clase del bot.";
+
+MultiBot.info.glyphsunknowglyph =
+"No se puede identificar esta glifa.";
+
+MultiBot.info.glyphsglyphtype =
+"Tipo de glifa ";
+
+MultiBot.info.glyphsglyphsocket =
+"hueco incorrecto.";
+
+MultiBot.info.glyphsleveltoolow =
+"Nivel demasiado bajo para esta glifa.";
+
+MultiBot.info.glyphscustomglyphsfor =
+"Glifas personalizadas para";
+
+MultiBot.info.glyphsglyphsfor =
+"Glifas para";
+
+MultiBot.info.talentscustomtalentsfor =
+"Talentos personalizados para";
+
+-- Hunter --
+
+MultiBot.info.hunterpeteditentervalue =
+"Ingresar valor";
+
+MultiBot.info.hunterpetcreaturelist =
+"Lista de mascotas por nombre";
+
+MultiBot.info.hunterpetnewname =
+"Nuevo nombre de mascota";
+
+MultiBot.info.hunterpetid =
+"ID de mascota";
+
+MultiBot.info.hunterpetentersomething =
+"Ingrese algo aquí...";
+
+MultiBot.info.hunterpetrandomfamily =
+"Aleatoria por familia";
+
+-- End Hunter --
+
 -- INFO --
 
 MultiBot.info.command =
@@ -1041,23 +1091,134 @@ MultiBot.tips.game.appear =
 "|cffff0000Clic izquierdo para aparecer junto a tu objetivo|r\n"..
 "|cff999999(Orden de ejecución: Objetivo)|r";
 
+MultiBot.tips.game.delsvwarning =
+"|cffff4444ADVERTENCIA|r: Estás a punto de borrar TODAS las variables guardadas de MultiBot.\nEsta acción es irreversible.\n\n¿Deseas continuar?";
+
+MultiBot.tips.game.delsv =
+"Eliminar variables guardadas\n|cffffffff"..
+"Este botón borrará permanentemente todos los datos del archivo de variables guardadas de MultiBot (MultiBot.lua).\n"..
+"Esta acción no se puede deshacer. ¡Úsalo con precaución!|r\n\n"..
+"|cffff0000Clic izquierdo para eliminar|r\n"..
+"|cff999999(Ejecutado a nivel de sistema)|r";
+
 -- QUESTS --
 
 MultiBot.tips.quests.master =
-"Quest-Control\n|cffffffff"..  -- Línea que se mantiene en inglés
+"Control de Misiones\n|cffffffff"..
 "Este control muestra la lista actual de misiones.\n"..
-"Clic izquierdo en las páginas para compartir la misión con tus bots.\n"..
-"Clic derecho para abandonarla tanto tú como los bots.\n"..
-"El orden de ejecución muestra quién recibirá los comandos.|r\n\n"..
-"|cffff0000Clic izquierdo para mostrar u ocultar las Opciones|r\n"..
+"Haz clic izquierdo en las páginas para compartir la misión con tus bots.\n"..
+"Haz clic derecho en las páginas para abandonar tu misión y la de tus bots.\n"..
+"El orden de ejecución muestra el receptor de los comandos.|r\n\n"..
+"|cffff0000Clic izquierdo para mostrar u ocultar las opciones|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r\n\n"..
-"|cffff0000Clic derecho para actualizar las Opciones|r\n"..
+"|cffff0000Clic derecho para actualizar las opciones|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r";
+
 MultiBot.tips.quests.accept =
-"Quest-Accpet\n|cffffffff"..
-"Este botón ordena a los bots que acepten todas las misiones del NPC seleccionado.\n\n"..
+"Aceptar misiones\n|cffffffff"..
+"Este botón ordena a los bots aceptar todas las misiones del PNJ seleccionado.\n\n"..
 "|cffff0000Clic izquierdo para aceptar todas las misiones|r\n"..
 "|cff999999(Orden de ejecución: Banda, Grupo)|r";
+
+MultiBot.tips.quests.main =
+"Abrir el menú de misiones\n|cffffffff"..
+"Este botón abre el menú de misiones.\n\n"..
+"|cffff0000Clic izquierdo para abrir|r\n"..
+"|cff999999(Orden de ejecución: Sistema)|r";
+
+MultiBot.tips.quests.talk =
+"Hablar con PNJ\n|cffffffff"..
+"Este botón ordena a los bots hablar con el PNJ seleccionado para tomar o entregar una misión.\n\n"..
+"|cffff0000Clic izquierdo para ordenar|r\n"..
+"|cff999999(Orden de ejecución: Banda, Grupo)|r";
+
+MultiBot.tips.quests.talkerror =
+"Por favor selecciona un PNJ para hablar.";
+
+MultiBot.tips.quests.questcomperror = 
+"Por favor selecciona un bot para consultar sus misiones.";
+
+MultiBot.tips.quests.sendwhisp =
+"Preguntar al bot";
+
+MultiBot.tips.quests.sendpartyraid = 
+"Preguntar al grupo o banda.";
+
+MultiBot.tips.quests.completed = 
+"Misiones completadas\n|cffffffff"..
+"Este botón te permite pedir a un bot o a todos los bots la lista de misiones completadas.\n\n"..
+"|cffff0000Clic izquierdo para abrir el submenú|r\n"..
+"|cff999999(Orden de ejecución: Banda, Grupo, bot)|r";
+
+MultiBot.tips.quests.incompleted = 
+"Misiones incompletas\n|cffffffff"..
+"Este botón te permite pedir a un bot o a todos los bots la lista de misiones incompletas.\n\n"..
+"|cffff0000Clic izquierdo para abrir el submenú|r\n"..
+"|cff999999(Orden de ejecución: Banda, Grupo, bot)|r";
+
+MultiBot.tips.quests.allcompleted = 
+"Todas las misiones\n|cffffffff"..
+"Este botón te permite pedirle a un bot o a todos los bots la lista de todas las misiones.\n\n"..
+"|cffff0000Clic izquierdo para abrir el submenú|r\n"..
+"|cff999999(Orden de ejecución: Banda, Grupo, bot)|r";
+
+MultiBot.tips.quests.incomplist = 
+"Misiones actuales del/de los bot(s)";
+
+MultiBot.tips.quests.complist = 
+"Lista de misiones completadas del/de los bot(s)";
+
+MultiBot.tips.quests.alllist = 
+"Todas las misiones del/de los bot(s)";
+
+MultiBot.tips.quests.compheader = 
+"** Misiones completadas **";
+
+MultiBot.tips.quests.incompheader = 
+"** Misiones incompletas **";
+
+MultiBot.tips.quests.botsword = 
+"Bots : ";
+
+-- USAR GOBs --
+MultiBot.tips.quests.gobsmaster =
+"Menú de Objetos del Juego\n|cffffffff"..
+"Este botón abre el menú para usar objetos del juego.|r\n\n"..
+"|cffff0000Clic izquierdo para abrir|r\n"..
+"|cff999999(Orden de ejecución: Sistema)|r";
+
+MultiBot.tips.quests.gobenter = 
+"Usar objeto del juego\n|cffffffff"..
+"Este botón abre un cuadro para ingresar el nombre del objeto del juego.\n\n"..
+"|cffff0000Clic izquierdo para abrir el cuadro|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.quests.gobsearch = 
+"Buscar objeto del juego\n|cffffffff"..
+"Este botón abre una ventana que muestra los objetos del juego que los bots pueden usar.\n\n"..
+"|cffff0000Clic izquierdo para abrir la ventana|r\n"..
+"|cff999999(Orden de ejecución: Sistema)|r";
+
+MultiBot.tips.quests.goberrorname = 
+"Por favor ingresa un nombre de objeto válido.";
+
+MultiBot.tips.quests.gobselectboterror = 
+"Por favor selecciona el bot al que enviar el comando.";
+
+MultiBot.tips.quests.gobsnameerror =
+"Por favor ingresa un nombre.";
+
+MultiBot.tips.quests.gobctrlctocopy =
+"CTRL + C para copiar";
+
+MultiBot.tips.quests.gobselectall = 
+"Seleccionar todo";
+
+MultiBot.tips.quests.gobsfound = 
+"Objetos del juego encontrados";
+
+MultiBot.tips.quests.gobpromptname = 
+"Nombre del objeto del juego";
 
 -- DRINK --
 
@@ -1638,6 +1799,36 @@ MultiBot.tips.druid.tank =
 "|cff9999999(Orden de ejecución: Bot)|r";
 
 -- HUNTER --
+
+MultiBot.tips.hunter.pet.master = 
+"Comandos de mascota|cffffffff\n"..
+"Abre una barra con múltiples opciones para invocar mascotas.|r\n\n"..
+"|cffff0000Clic izquierdo para mostrar opciones|r\n"..
+"|cff999999(Orden de ejecución: Sistema)|r";
+
+MultiBot.tips.hunter.pet.name = 
+"Invocar una mascota por |cff00ff00nombre|r\n"..
+"|cffffffffAbre una lista de mascotas disponibles y haz clic en un nombre para invocar.|r\n\n"..
+"|cffff0000Clic izquierdo para abrir la lista|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.hunter.pet.id = 
+"Invocar una mascota por |cff00ff00ID de BD|r\n"..
+"|cffffffffUsa el ID de base de datos de una criatura para invocarla directamente.|r\n\n"..
+"|cffff0000Clic izquierdo para ingresar un ID|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.hunter.pet.family = 
+"Invocar una mascota aleatoria por |cff00ff00FAMILIA|r\n"..
+"|cffffffffElige una familia de mascotas para invocar una al azar de ese tipo.|r\n\n"..
+"|cffff0000Clic izquierdo para seleccionar una familia|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.hunter.pet.rename = 
+"Renombrar tu mascota actual\n"..
+"|cffffffffAbre un cuadro de diálogo para asignar un nuevo nombre a tu mascota activa.|r\n\n"..
+"|cffff0000Clic izquierdo para renombrar|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
 
 MultiBot.tips.hunter.naspect.master =
 "Non-Combat-Buff|cffffffff\n"..  -- Línea en inglés
@@ -2277,6 +2468,106 @@ MultiBot.tips.shaman.tankAssist =
 
 -- WARLOCK --
 
+-- NEW
+MultiBot.tips.warlock.curses = {}
+MultiBot.tips.warlock.stones = {}
+MultiBot.tips.warlock.pets = {}
+
+MultiBot.tips.warlock.stones.master = 
+"Seleccionar piedra de arma|cffffffff\n"..
+"Elige qué piedra de arma aplicará el bot.|r\n\n"..
+"|cffff0000Clic izquierdo para abrir el menú|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.stones.spellstone = 
+"Piedra de hechizo|cffffffff\n"..
+"Aplicar piedra de hechizo (estrategia fuera de combate)|r\n\n"..
+"|cffff0000Clic izquierdo para aplicar|r\n"..
+"|cffff0000Clic izquierdo de nuevo para quitar|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.stones.firestone = 
+"Piedra de fuego|cffffffff\n"..
+"Aplicar piedra de fuego (estrategia fuera de combate)|r\n\n"..
+"|cffff0000Clic izquierdo para aplicar|r\n"..
+"|cffff0000Clic izquierdo de nuevo para quitar|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.pets.master = 
+"Selección de mascota|cffffffff\n"..
+"Elige qué demonio debe invocar el bot.|r\n\n"..
+"|cffff0000Clic izquierdo para aplicar|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.pets.imp = 
+"Diablillo|cffffffff\n"..
+"Invocar Diablillo|r\n\n"..
+"|cffff0000Clic izquierdo para invocar|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.pets.voidwalker = 
+"Errante del vacío|cffffffff\n"..
+"Invocar Errante del vacío|r\n\n"..
+"|cffff0000Clic izquierdo para invocar|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.pets.succubus = 
+"Súcubo|cffffffff\n"..
+"Invocar Súcubo|r\n\n"..
+"|cffff0000Clic izquierdo para invocar|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.pets.felhunter = 
+"Acechador vil|cffffffff\n"..
+"Invocar Acechador vil|r\n\n"..
+"|cffff0000Clic izquierdo para invocar|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.pets.felguard = 
+"Guardián vil|cffffffff\n"..
+"Invocar Guardián vil|r\n\n"..
+"|cffff0000Clic izquierdo para invocar|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.curses.master =
+"Selección de maldición|cffffffff\n"..
+"Este control te permite seleccionar una maldición para aplicar.|r\n\n"..
+"|cffff0000Clic izquierdo para abrir el menú de maldiciones\n"..
+"y elegir cuál aplicará el bot.\n"..
+"La maldición activa se muestra atenuada.|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.curses.agony = 
+"Maldición de Agonía|cffffffff|r\n\n"..
+"|cffff0000Clic izquierdo para aplicar esta maldición.|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.curses.elements = 
+"Maldición de los Elementos|cffffffff|r\n\n"..
+"|cffff0000Clic izquierdo para aplicar esta maldición.|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.curses.exhaustion = 
+"Maldición de Agotamiento|cffffffff|r\n\n"..
+"|cffff0000Clic izquierdo para aplicar esta maldición.|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.curses.doom = 
+"Maldición de Fatalidad|cffffffff|r\n\n"..
+"|cffff0000Clic izquierdo para aplicar esta maldición.|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.curses.weakness = 
+"Maldición de Debilidad|cffffffff|r\n\n"..
+"|cffff0000Clic izquierdo para aplicar esta maldición.|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.warlock.curses.tongues = 
+"Maldición de los Lenguajes|cffffffff|r\n\n"..
+"|cffff0000Clic izquierdo para aplicar esta maldición.|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+
 MultiBot.tips.warlock.buff.master =
 "Buff|cffffffff\n".. 
 "Este control permite seleccionar, activar o desactivar la mejora predeterminada.|r\n\n".. 
@@ -2394,7 +2685,20 @@ MultiBot.tips.warrior.tank =
 "|cf9999999(Execution-Order: Bot)|r";
 
 -- EVERY --
-MultiBot.tips.every = {}       -- ← nouvelle ligne
+
+MultiBot.tips.every.misc =
+"Misceláneo|cffffffff\n"..
+"Abre el menú de acciones misceláneas.\n"..
+"Incluye: Wipe, Autogear, etc.|r\n\n"..
+"|cffff0000Clic izquierdo para mostrar/ocultar este menú|r\n"..
+"|cff999999(Orden de ejecución: Sistema)|r"
+
+MultiBot.tips.every.autogear =
+"AutoGear|cffffffff\n"..
+"Equipa automáticamente este Bot según\n"..
+"tus límites de AutoGear (calidad / Puntuación de equipo).|r\n\n"..
+"|cffff0000Clic izquierdo para iniciar AutoGear|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
 
 MultiBot.tips.every.summon =
 "Summon|cffffffff\n".. 
@@ -2452,6 +2756,529 @@ MultiBot.tips.every.talent =
 "Se abre con un retardo mientras el sistema carga los valores de talentos.|r\n\n".. 
 "|cffff0000Clic izquierdo para abrir o cerrar los talentos|r\n".. 
 "|cff999999(Execution-Order: Bot)|r";
+
+-- WIPE COMMAND --
+
+MultiBot.tips.every.wipe = 
+"Wipe|cffffffff\n"..
+"Restablece completamente el bot matándolo y resucitándolo,\n".. 
+"útil para limpiar su estado (posición, salud, maná, etc.).|r\n\n"..
+"|cffff0000Clic izquierdo: envía el comando wipe al bot seleccionado|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r";
+
+
+-- SET TALENTS -- 
+
+MultiBot.tips.every.settalent =
+"Seleccionar talentos|cffffffff\n"..
+"Muestra un menú de especializaciones disponibles (PvE/PvP) para el bot seleccionado.\n"..
+"La especialización secundaria se desbloquea al nivel 40.|r\n\n"..
+"|cffff0000Clic izquierdo para alternar el selector de plantillas de talentos del bot|r\n"..
+"|cff999999(Orden de ejecución: Bot)|r"
+
+MultiBot.tips.spec.dkbloodpve =
+  "Sangre – PvE|cffffffff\n"..
+  "Especialización centrada en la autocuración y la supervivencia en PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.dkbloodpvp =
+  "Sangre – PvP|cffffffff\n"..
+  "Ideal para controlar la bandera y resistir en JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.dkbfrostpve =
+  "Escarcha – PvE|cffffffff\n"..
+  "Optimizada para ráfagas y ralentizaciones en PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.dkbfrostpvp =
+  "Escarcha – PvP|cffffffff\n"..
+  "Ráfagas rápidas y control para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.dkunhopve =
+  "Profano – PvE|cffffffff\n"..
+  "Especialización de área y sinergia con mascota en PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.dkunhopvp =
+  "Profano – PvP|cffffffff\n"..
+  "Presión constante de DoTs en JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.dkdoublepve =
+  "Doble plantilla – PvE|cffffffff\n"..
+  "Permite probar rápidamente dos builds en PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.druidbalpve =
+  "Equilibrio – PvE|cffffffff\n"..
+  "Explosión mágica y fases de Eclipse optimizadas para PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.druidbalpvp =
+  "Equilibrio – PvP|cffffffff\n"..
+  "Lluvia de estrellas y raíces para el control en JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.druidcatpve =
+  "Feral (Gato) – PvE|cffffffff\n"..
+  "Híbrido de daño cuerpo a cuerpo feroz para bandas.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.druidcatpvp =
+  "Feral (Gato) – PvP|cffffffff\n"..
+  "Sangrados y ráfagas para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.druidbearpve =
+  "Feral (Oso) – PvE|cffffffff\n"..
+  "Tanque sólido para bandas y gran supervivencia.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.druidrestopve =
+  "Restauración – PvE|cffffffff\n"..
+  "Curaciones HoT potentes para bandas.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.druidrestopvp =
+  "Restauración – PvP|cffffffff\n"..
+  "Control y supervivencia en JcJ gracias a curas y escudos.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.huntbmpve =
+  "Dominio de bestias – PvE|cffffffff\n"..
+  "Enfocado en la mascota para daño y utilidad en PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.huntbmpvp =
+  "Dominio de bestias – PvP|cffffffff\n"..
+  "Ráfaga y control gracias a la mascota en JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.huntmarkpve =
+  "Puntería – PvE|cffffffff\n"..
+  "Disparos potentes y daño a un solo objetivo optimizado.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.huntmarkpvp =
+  "Puntería – PvP|cffffffff\n"..
+  "Ráfagas rápidas y trampas para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.huntsurvpve =
+  "Supervivencia – PvE|cffffffff\n"..
+  "Utilidad y daño en el tiempo para PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.huntsurvpvp =
+  "Supervivencia – PvP|cffffffff\n"..
+  "Trampas y control en JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.magearcapve =
+  "Arcanos – PvE|cffffffff\n"..
+  "Ráfagas mágicas y gestión de maná para PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.magearcapvp =
+  "Arcanos – PvP|cffffffff\n"..
+  "Movilidad y escudos para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.magefirepve =
+  "Fuego – PvE|cffffffff\n"..
+  "Igniciones y AoE optimizadas para PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.magefirepvp =
+  "Fuego – PvP|cffffffff\n"..
+  "Bola de fuego rápida y control para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.magefrostfirepve =
+  "Frostfire – PvE|cffffffff\n"..
+  "Fusión de fuego y escarcha para ráfagas únicas.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.magefrostpve =
+  "Escarcha – PvE|cffffffff\n"..
+  "Dedos de escarcha y ralentizaciones en PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.magefrostpvp =
+  "Escarcha – PvP|cffffffff\n"..
+  "Shatter y raíces para el control en JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.paladinholypve =
+  "Sagrado – PvE|cffffffff\n"..
+  "Sanaciones poderosas para el grupo en PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.paladinholypvp =
+  "Sagrado – PvP|cffffffff\n"..
+  "Burbuja y disipaciones para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.paladinprotpve =
+  "Protección – PvE|cffffffff\n"..
+  "Tanque principal para bandas y mazmorras.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.paladinprotpvp =
+  "Protección – PvP|cffffffff\n"..
+  "Portador de bandera y supervivencia en JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.paladinretpve =
+  "Reprensión – PvE|cffffffff\n"..
+  "Ráfagas y apoyo ofensivo.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.paladinretpvp =
+  "Reprensión – PvP|cffffffff\n"..
+  "Control y ráfagas en JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.priestdiscipve =
+  "Disciplina – PvE|cffffffff\n"..
+  "Absorciones y escudos para el grupo.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.priestdiscipvp =
+  "Disciplina – PvP|cffffffff\n"..
+  "Sanación explosiva y Penitencia en JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.priestholypve =
+  "Sagrado – PvE|cffffffff\n"..
+  "Santuarios y sanación en área para el grupo.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.priestholypvp =
+  "Sagrado – PvP|cffffffff\n"..
+  "Espíritu guardián y sanación intensa en JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.priestshadowpve =
+  "Sombra – PvE|cffffffff\n"..
+  "Presión de DoTs y demencia para PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.priestshadowpvp =
+  "Sombra – PvP|cffffffff\n"..
+  "Silencio y presión continua en JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.rogassapve =
+  "Asesinato – PvE|cffffffff\n"..
+  "Venenos y DoTs para daño constante.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.rogassapvp =
+  "Asesinato – PvP|cffffffff\n"..
+  "Vendetta y daño explosivo para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.rogcombatpve =
+  "Combate – PvE|cffffffff\n"..
+  "Cleave y energía para daño sostenido.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.rogcombatpvp =
+  "Combate – PvP|cffffffff\n"..
+  "Daño prolongado en ráfagas para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.rogsubtipve =
+  "Sutileza – PvE|cffffffff\n"..
+  "Backstab y energía para alto DPS.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.rogsubtipvp =
+  "Sutileza – PvP|cffffffff\n"..
+  "Danza de las sombras y control para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.shamanelempve =
+  "Elemental – PvE|cffffffff\n"..
+  "Explosión de lava y oleada de maná para PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.shamanelempvp =
+  "Elemental – PvP|cffffffff\n"..
+  "Ráfagas y retrocesos para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.shamanenhpve =
+  "Mejora – PvE|cffffffff\n"..
+  "Doble arma y oleadas de hechizos para PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.shamanenhpvp =
+  "Mejora – PvP|cffffffff\n"..
+  "Lobos y ráfagas para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.shamanrestopve =
+  "Restauración – PvE|cffffffff\n"..
+  "Sanación en cadena y apoyo al grupo.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.shamanrestopvp =
+  "Restauración – PvP|cffffffff\n"..
+  "Escudo de tierra y supervivencia en JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.warlockafflipve =
+  "Aflicción – PvE|cffffffff\n"..
+  "DoTs prolongados y presión constante en PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.warlockafflipvp =
+  "Aflicción – PvP|cffffffff\n"..
+  "Presión constante con DoTs en JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.warlockdemonopve =
+  "Demonología – PvE|cffffffff\n"..
+  "Metamorfosis y mascotas para PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.warlockdemonopvp =
+  "Demonología – PvP|cffffffff\n"..
+  "Guardia vil y ráfagas para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.warlockdestrupve =
+  "Destrucción – PvE|cffffffff\n"..
+  "Descarga de caos y daño explosivo para PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.warlockdestrupvp =
+  "Destrucción – PvP|cffffffff\n"..
+  "Ráfagas y miedo para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.warriorarmspve =
+  "Armas – PvE|cffffffff\n"..
+  "Ejecutar y daño explosivo para PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.warriorarmspvp =
+  "Armas – PvP|cffffffff\n"..
+  "Golpe mortal y control para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.warriorfurypve =
+  "Furia – PvE|cffffffff\n"..
+  "Torbellino y generación de ira para PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.warriorfurypvp =
+  "Furia – PvP|cffffffff\n"..
+  "Sostenimiento y autocuración en JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.warriorprotecpve =
+  "Protección – PvE|cffffffff\n"..
+  "Tanking y supervivencia para PvE.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
+
+MultiBot.tips.spec.warriorprotecpvp =
+  "Protección – PvP|cffffffff\n"..
+  "Control y resistencia para JcJ.\n"..
+  "Secundaria desbloqueada al nivel 40.|r\n\n"..
+  "|cffff0000Clic izquierdo: establecer como especialización principal|r\n"..
+  "|cffff0000Clic derecho: establecer como especialización secundaria|r\n"..
+  "|cff999999(Orden de ejecución: Bot)|r";
 
 -- RTSC --
 
