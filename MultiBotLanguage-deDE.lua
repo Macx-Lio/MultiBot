@@ -2458,24 +2458,23 @@ MultiBot.tips.warlock.stones = {}
 MultiBot.tips.warlock.pets = {}
 
 MultiBot.tips.warlock.stones.master = 
-"Steinauswahl|cffffffff\n"..
+"Waffenstein-Auswahl|cffffffff\n"..
 "Wähle, welchen Waffenstein der Bot anwenden soll.|r\n\n"..
-"|cffff0000Linksklick zum Anwenden|r\n"..
-"|cffff0000Rechtsklick zum Entfernen|r\n"..
+"|cffff0000Linksklick, um das Menü zu öffnen|r\n"..
 "|cff999999(Ausführungsreihenfolge: Bot)|r";
 
 MultiBot.tips.warlock.stones.spellstone = 
 "Zauberstein|cffffffff\n"..
-"Wendet Zauberstein an (außerhalb des Kampfes)|r\n\n"..
+"Zauberstein anwenden (Strategie außerhalb des Kampfes)|r\n\n"..
 "|cffff0000Linksklick zum Anwenden|r\n"..
-"|cffff0000Rechtsklick zum Entfernen|r\n"..
+"|cffff0000Erneut Linksklick zum Entfernen|r\n"..
 "|cff999999(Ausführungsreihenfolge: Bot)|r";
 
 MultiBot.tips.warlock.stones.firestone = 
 "Feuerstein|cffffffff\n"..
-"Wendet Feuerstein an (außerhalb des Kampfes)|r\n\n"..
+"Feuerstein anwenden (Strategie außerhalb des Kampfes)|r\n\n"..
 "|cffff0000Linksklick zum Anwenden|r\n"..
-"|cffff0000Rechtsklick zum Entfernen|r\n"..
+"|cffff0000Erneut Linksklick zum Entfernen|r\n"..
 "|cff999999(Ausführungsreihenfolge: Bot)|r";
 
 MultiBot.tips.warlock.pets.master = 

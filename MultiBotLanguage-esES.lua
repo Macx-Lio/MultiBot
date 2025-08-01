@@ -2474,24 +2474,23 @@ MultiBot.tips.warlock.stones = {}
 MultiBot.tips.warlock.pets = {}
 
 MultiBot.tips.warlock.stones.master = 
-"Selección de piedra|cffffffff\n"..
+"Seleccionar piedra de arma|cffffffff\n"..
 "Elige qué piedra de arma aplicará el bot.|r\n\n"..
-"|cffff0000Clic izquierdo para aplicar|r\n"..
-"|cffff0000Clic derecho para eliminar|r\n"..
+"|cffff0000Clic izquierdo para abrir el menú|r\n"..
 "|cff999999(Orden de ejecución: Bot)|r";
 
 MultiBot.tips.warlock.stones.spellstone = 
 "Piedra de hechizo|cffffffff\n"..
-"Aplica Piedra de hechizo (estrategia fuera de combate)|r\n\n"..
+"Aplicar piedra de hechizo (estrategia fuera de combate)|r\n\n"..
 "|cffff0000Clic izquierdo para aplicar|r\n"..
-"|cffff0000Clic derecho para eliminar|r\n"..
+"|cffff0000Clic izquierdo de nuevo para quitar|r\n"..
 "|cff999999(Orden de ejecución: Bot)|r";
 
 MultiBot.tips.warlock.stones.firestone = 
 "Piedra de fuego|cffffffff\n"..
-"Aplica Piedra de fuego (estrategia fuera de combate)|r\n\n"..
+"Aplicar piedra de fuego (estrategia fuera de combate)|r\n\n"..
 "|cffff0000Clic izquierdo para aplicar|r\n"..
-"|cffff0000Clic derecho para eliminar|r\n"..
+"|cffff0000Clic izquierdo de nuevo para quitar|r\n"..
 "|cff999999(Orden de ejecución: Bot)|r";
 
 MultiBot.tips.warlock.pets.master = 

@@ -161,14 +161,16 @@ MultiBot.addWarlock = function(pFrame, pCombat, pNormal)
 	-- STONES (Spellstone / Firestone) --
 	
 	local btnStones = pFrame.addButton("StonesSelect", -150, 0,
-					"inv_misc_orb_05",
-					MultiBot.tips.warlock.stones.master)
+						"inv_misc_orb_05",
+						MultiBot.tips.warlock.stones.master)
 	
 	local fStones = pFrame.addFrame("Stones", -152, 30)
 	fStones:Hide()
-	fStones.activeStone = nil
+	fStones.activeStone = nil -- nil = aucune pierre activée
 	
-	btnStones.doLeft = function()  MultiBot.ShowHideSwitch(fStones) end
+	btnStones.doLeft = function()
+		MultiBot.ShowHideSwitch(fStones)
+	end
 	
 	-- Handles buttons
 	local stoneButtons = {}
@@ -178,49 +180,59 @@ MultiBot.addWarlock = function(pFrame, pCombat, pNormal)
 		{"Firestone",  "firestone",  "inv_ammo_firetar"},
 	}
 	
-	-- Helper : desaturate icons
+	-- Helper : (dé)saturer les icônes
 	local function UpdateStoneIcons(active)
 		for label, b in pairs(stoneButtons) do
 			if b.icon then
-				b.icon:SetDesaturated(label == active)   -- true if actif, else false
+				-- Active  => icône colorée (SetDesaturated(false))
+				-- Inactive => grisée (SetDesaturated(true))
+				b.icon:SetDesaturated(label ~= active)
 			end
+		end
+		-- Bouton principal : grisé si aucune pierre active
+		if btnStones.icon then
+			btnStones.icon:SetDesaturated(active == nil)
 		end
 	end
 	
+	-- Mise à jour d'état : active -> inactive ; inactive -> active
+	local function ToggleStone(pButton, label, cmd)
+		if fStones.activeStone == label then
+			-- La pierre est déjà active on la désactive
+			SendChatMessage("nc -" .. cmd, "WHISPER", nil, pButton.getName())
+			fStones.activeStone = nil
+		else
+			-- Nouvelle activation ► on active celle-ci et désactive l'autre le cas échéant
+			if fStones.activeStone then
+				local oldLabel = fStones.activeStone
+				local oldCmd   = (oldLabel == "Spellstone") and "spellstone" or "firestone"
+				SendChatMessage("nc -" .. oldCmd, "WHISPER", nil, pButton.getName())
+			end
+			SendChatMessage("nc +" .. cmd, "WHISPER", nil, pButton.getName())
+			fStones.activeStone = label
+		end
+		UpdateStoneIcons(fStones.activeStone)
+		fStones:Hide()
+	end
+	
+	-- Création des boutons Spellstone / Firestone
 	for i, v in ipairs(stoneList) do
 		local label, cmd, icon = unpack(v)
-		local b = fStones.addButton("Stone"..label, 0, (i-1)*26, icon,
+		local b = fStones.addButton("Stone" .. label, 0, (i - 1) * 26, icon,
 									MultiBot.tips.warlock.stones[label:lower()])
-		stoneButtons[label] = b     -- we store here
+		stoneButtons[label] = b
 	
-		-- LEFT Click => activate
+		-- LEFT Click => toggle (activation / désactivation)
 		b.doLeft = function(pButton)
-			--[[DEFAULT_CHAT_FRAME:AddMessage(
-				("[MB DEBUG] > %s : nc +%s"):format(pButton.getName(), cmd), 0.9,0.9,0.2)]]--
-	
-			SendChatMessage("nc +"..cmd, "WHISPER", nil, pButton.getName())
-	
-			fStones.activeStone = label
-			UpdateStoneIcons(label)
-			fStones:Hide()
+			ToggleStone(pButton, label, cmd)
 		end
 	
-		-- RIGHT Click => desactivate
-		b.doRight = function(pButton)
-			--[[DEFAULT_CHAT_FRAME:AddMessage(
-				("[MB DEBUG] > %s : nc -%s"):format(pButton.getName(), cmd), 0.9,0.5,0.5)]]--
-	
-			SendChatMessage("nc -" .. cmd, "WHISPER", nil, pButton.getName())
-	
-			if fStones.activeStone == label then
-				fStones.activeStone = nil
-			end
-			UpdateStoneIcons(fStones.activeStone)
-			fStones:Hide()
-		end
+		-- RIGHT Click identique au gauche (usage facultatif)
+		b.doRight = b.doLeft
 	end
 	
-	-- Gray the stone already active at login
+	-- État par défaut : les deux pierres sont inactives icônes grisées
+	-- On vérifie quand même si une commande est déjà active (reconnexion)
 	for _, v in ipairs(stoneList) do
 		local label, cmd = v[1], v[2]
 		if MultiBot.isInside(pNormal, cmd) then
@@ -230,7 +242,7 @@ MultiBot.addWarlock = function(pFrame, pCombat, pNormal)
 	end
 	UpdateStoneIcons(fStones.activeStone)
 	
-	-- Reflects the current status each time it is opened
+	-- Réactualise les icônes à chaque affichage du menu
 	fStones:SetScript("OnShow", function(self)
 		UpdateStoneIcons(self.activeStone)
 	end)

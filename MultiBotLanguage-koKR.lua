@@ -2457,25 +2457,24 @@ MultiBot.tips.warlock.stones = {}
 MultiBot.tips.warlock.pets = {}
 
 -- Pierres d’arme
-MultiBot.tips.warlock.stones.master =
-"무기 돌 선택|cffffffff\n"..
-"봇이 적용할 무기 돌을 선택합니다.|r\n\n"..
-"|cffff0000왼쪽 클릭으로 적용|r\n"..
-"|cffff0000오른쪽 클릭으로 제거|r\n"..
+MultiBot.tips.warlock.stones.master = 
+"무기석 선택|cffffffff\n"..
+"봇이 사용할 무기석을 선택합니다.|r\n\n"..
+"|cffff0000좌클릭으로 메뉴 열기|r\n"..
 "|cff999999(실행 순서: 봇)|r";
 
-MultiBot.tips.warlock.stones.spellstone =
+MultiBot.tips.warlock.stones.spellstone = 
 "주문석|cffffffff\n"..
-"전투 외 전략용 주문석을 적용합니다.|r\n\n"..
-"|cffff0000왼쪽 클릭으로 적용|r\n"..
-"|cffff0000오른쪽 클릭으로 제거|r\n"..
+"주문석 적용 (비전투 전략)|r\n\n"..
+"|cffff0000좌클릭으로 적용|r\n"..
+"|cffff0000다시 좌클릭으로 제거|r\n"..
 "|cff999999(실행 순서: 봇)|r";
 
-MultiBot.tips.warlock.stones.firestone =
-"불꽃석|cffffffff\n"..
-"전투 외 전략용 불꽃석을 적용합니다.|r\n\n"..
-"|cffff0000왼쪽 클릭으로 적용|r\n"..
-"|cffff0000오른쪽 클릭으로 제거|r\n"..
+MultiBot.tips.warlock.stones.firestone = 
+"화염석|cffffffff\n"..
+"화염석 적용 (비전투 전략)|r\n\n"..
+"|cffff0000좌클릭으로 적용|r\n"..
+"|cffff0000다시 좌클릭으로 제거|r\n"..
 "|cff999999(실행 순서: 봇)|r";
 
 -- Familiers

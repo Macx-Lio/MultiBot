@@ -2647,24 +2647,23 @@ MultiBot.tips.warlock.stones = {}
 MultiBot.tips.warlock.pets = {}
 
 MultiBot.tips.warlock.stones.master = 
-"Stone Select|cffffffff\n"..
+"Weapon Stone Select|cffffffff\n"..
 "Choose which weapon stone the bot will apply.|r\n\n"..
-"|cffff0000Left-click to Apply|r\n"..
-"|cffff0000Right-click to Remove|r\n"..
+"|cffff0000Left-click to open menu|r\n"..
 "|cff999999(Execution Order: Bot)|r";
 
 MultiBot.tips.warlock.stones.spellstone = 
 "Spellstone|cffffffff\n"..
 "Apply Spellstone (non-combat strategy)|r\n\n"..
 "|cffff0000Left-click to Apply|r\n"..
-"|cffff0000Right-click to Remove|r\n"..
+"|cffff0000Left-click again to Remove|r\n"..
 "|cff999999(Execution Order: Bot)|r";
 
 MultiBot.tips.warlock.stones.firestone = 
 "Firestone|cffffffff\n"..
 "Apply Firestone (non-combat strategy)|r\n\n"..
 "|cffff0000Left-click to Apply|r\n"..
-"|cffff0000Right-click to Remove|r\n"..
+"|cffff0000Left-click again to Remove|r\n"..
 "|cff999999(Execution Order: Bot)|r";
 
 MultiBot.tips.warlock.pets.master = 

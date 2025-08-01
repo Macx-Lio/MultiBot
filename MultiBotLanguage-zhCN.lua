@@ -3089,25 +3089,24 @@ MultiBot.tips.warlock.stones = {}
 MultiBot.tips.warlock.pets = {}
 
 MultiBot.tips.warlock.stones.master = 
-"宝石选择|cffffffff\n"..
-"选择机器人将应用的武器宝石。|r\n\n"..
-"|cffff0000左键点击应用|r\n"..
-"|cffff0000右键点击移除|r\n"..
-"|cff999999(执行顺序：机器人)|r";
+"武器魔石选择|cffffffff\n"..
+"选择机器人将使用哪种武器魔石。|r\n\n"..
+"|cffff0000左键点击打开菜单|r\n"..
+"|cff999999（执行顺序：机器人）|r";
 
 MultiBot.tips.warlock.stones.spellstone = 
 "法术石|cffffffff\n"..
 "应用法术石（非战斗策略）|r\n\n"..
-"|cffff0000左键点击应用|r\n"..
-"|cffff0000右键点击移除|r\n"..
-"|cff999999(执行顺序：机器人)|r";
+"|cffff0000左键点击以应用|r\n"..
+"|cffff0000再次左键点击以移除|r\n"..
+"|cff999999（执行顺序：机器人）|r";
 
 MultiBot.tips.warlock.stones.firestone = 
 "火焰石|cffffffff\n"..
 "应用火焰石（非战斗策略）|r\n\n"..
-"|cffff0000左键点击应用|r\n"..
-"|cffff0000右键点击移除|r\n"..
-"|cff999999(执行顺序：机器人)|r";
+"|cffff0000左键点击以应用|r\n"..
+"|cffff0000再次左键点击以移除|r\n"..
+"|cff999999（执行顺序：机器人）|r";
 
 MultiBot.tips.warlock.pets.master = 
 "宠物选择|cffffffff\n"..
