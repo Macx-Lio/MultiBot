@@ -611,74 +611,95 @@ MultiBot.tips.beast.call =
 -- 创建机器人 --
 
 MultiBot.tips.creator.master = 
-"创造者控制\n|cffffffff".. 
-"使用此控制，你可以按职业创建随机机器人。\n".. 
-"默认限制是每个账号最多40个随机机器人。\n".. 
-"没有命令可以在使用后删除它们。\n".. 
-"所以将它们添加到你的好友列表中以便重用。\n".. 
-"执行命令时显示命令的接收者。|r\n\n".. 
-"|cffff0000左键点击显示或隐藏选项|r\n".. 
-"|cff999999(执行命令: 系统)|r";
+"创建控制台\n|cffffffff"..
+"这个控制器允许你按职业创建机器人。\n"..
+"每个账号默认最多可创建40个机器人。\n"..
+"创建后无法通过指令删除。\n"..
+"建议将它们添加为好友以便重复使用。\n"..
+"执行顺序将显示命令的接收者。|r\n\n"..
+"|cffff0000左键点击以展开或收起选项|r\n"..
+"|cff999999（执行顺序：系统）|r";
 
 MultiBot.tips.creator.warrior =
-"创建战士\n|cffffffff".. 
-"此按钮将创建一个作为战士的随机机器人。|r\n\n".. 
-"|cffff0000左键点击创建战士|r\n".. 
-"|cff999999(执行命令: 系统)|r";
+"创建-战士\n|cffffffff"..
+"这个按钮会创建一个战士机器人。|r\n\n"..
+"|cffff0000左键点击选择战士的性别。|r\n"..
+"|cff999999（执行顺序：系统）|r";
 
 MultiBot.tips.creator.warlock =
-"创建术士\n|cffffffff".. 
-"此按钮将创建一个作为术士的随机机器人。|r\n\n".. 
-"|cffff0000左键点击创建术士|r\n".. 
-"|cff999999(执行命令: 系统)|r";
+"创建-术士\n|cffffffff"..
+"这个按钮会创建一个术士机器人。|r\n\n"..
+"|cffff0000左键点击选择术士的性别。|r\n"..
+"|cff999999（执行顺序：系统）|r";
 
 MultiBot.tips.creator.shaman =
-"创建萨满\n|cffffffff".. 
-"此按钮将创建一个作为萨满的随机机器人。|r\n\n".. 
-"|cffff0000左键点击创建萨满|r\n".. 
-"|cff999999(执行命令: 系统)|r";
+"创建-萨满\n|cffffffff"..
+"这个按钮会创建一个萨满机器人。|r\n\n"..
+"|cffff0000左键点击选择萨满的性别。|r\n"..
+"|cff999999（执行顺序：系统）|r";
 
 MultiBot.tips.creator.rogue =
-"创建潜行者\n|cffffffff".. 
-"此按钮将创建一个作为潜行者的随机机器人。|r\n\n".. 
-"|cffff0000左键点击创建潜行者|r\n".. 
-"|cff999999(执行命令: 系统)|r";
+"创建-潜行者\n|cffffffff"..
+"这个按钮会创建一个潜行者机器人。|r\n\n"..
+"|cffff0000左键点击选择潜行者的性别。|r\n"..
+"|cff999999（执行顺序：系统）|r";
 
 MultiBot.tips.creator.priest =
-"创建牧师\n|cffffffff".. 
-"此按钮将创建一个作为牧师的随机机器人。|r\n\n".. 
-"|cffff0000左键点击创建牧师|r\n".. 
-"|cff999999(执行命令: 系统)|r";
+"创建-牧师\n|cffffffff"..
+"这个按钮会创建一个牧师机器人。|r\n\n"..
+"|cffff0000左键点击选择牧师的性别。|r\n"..
+"|cff999999（执行顺序：系统）|r";
 
 MultiBot.tips.creator.paladin =
-"创建圣骑士\n|cffffffff".. 
-"此按钮将创建一个作为圣骑士的随机机器人。|r\n\n".. 
-"|cffff0000左键点击创建圣骑士|r\n".. 
-"|cff999999(执行命令: 系统)|r";
+"创建-圣骑士\n|cffffffff"..
+"这个按钮会创建一个圣骑士机器人。|r\n\n"..
+"|cffff0000左键点击选择圣骑士的性别|r\n"..
+"|cff999999（执行顺序：系统）|r";
 
 MultiBot.tips.creator.mage =
-"创建法师\n|cffffffff".. 
-"此按钮将创建一个作为法师的随机机器人。|r\n\n".. 
-"|cffff0000左键点击创建法师|r\n".. 
-"|cff999999(执行命令: 系统)|r";
+"创建-法师\n|cffffffff"..
+"这个按钮会创建一个法师机器人。|r\n\n"..
+"|cffff0000左键点击选择法师的性别。|r\n"..
+"|cff999999（执行顺序：系统）|r";
 
 MultiBot.tips.creator.hunter =
-"创建猎人\n|cffffffff".. 
-"此按钮将创建一个作为猎人的随机机器人。|r\n\n".. 
-"|cffff0000左键点击创建猎人|r\n".. 
-"|cff999999(执行命令: 系统)|r";
+"创建-猎人\n|cffffffff"..
+"这个按钮会创建一个猎人机器人。|r\n\n"..
+"|cffff0000左键点击选择猎人的性别。|r\n"..
+"|cff999999（执行顺序：系统）|r";
 
 MultiBot.tips.creator.druid =
-"创建德鲁伊\n|cffffffff".. 
-"此按钮将创建一个作为德鲁伊的随机机器人。|r\n\n".. 
-"|cffff0000左键点击创建德鲁伊|r\n".. 
-"|cff999999(执行命令: 系统)|r";
+"创建-德鲁伊\n|cffffffff"..
+"这个按钮会创建一个德鲁伊机器人。|r\n\n"..
+"|cffff0000左键点击选择德鲁伊的性别。|r\n"..
+"|cff999999（执行顺序：系统）|r";
 
 MultiBot.tips.creator.deathknight =
-"创建死亡骑士\n|cffffffff".. 
-"此按钮将创建一个作为死亡骑士的随机机器人。|r\n\n".. 
-"|cffff0000左键点击创建死亡骑士|r\n".. 
-"|cff999999(执行命令: 系统)|r";
+"创建-死亡骑士\n|cffffffff"..
+"这个按钮会创建一个死亡骑士机器人。|r\n\n"..
+"|cffff0000左键点击选择死亡骑士的性别。|r\n"..
+"|cff999999（执行顺序：系统）|r";
+
+MultiBot.tips.creator.notarget = 
+"你没有目标。";
+
+MultiBot.tips.creator.gendermale = 
+"创建一位男性伙伴。\n|cffffffff"..
+"强壮、果断，总是准备战斗……或者喝酒。|r\n\n"..
+"|cffff0000左键点击以创建|r\n"..
+"|cff999999（执行顺序：系统）|r";
+
+MultiBot.tips.creator.genderfemale = 
+"创建一位女性伙伴。\n|cffffffff"..
+"优雅、致命，绝不可低估。|r\n\n"..
+"|cffff0000左键点击以创建|r\n"..
+"|cff999999（执行顺序：系统）|r";
+
+MultiBot.tips.creator.genderrandom = 
+"创建一个随机性别的机器人。\n|cffffffff"..
+"命运将做出选择！|r\n\n"..
+"|cffff0000左键点击以创建|r\n"..
+"|cff999999（执行顺序：系统）|r";
 
 MultiBot.tips.creator.inspect =
 "检查目标\n|cffffffff"..

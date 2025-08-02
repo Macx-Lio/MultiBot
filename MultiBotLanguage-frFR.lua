@@ -622,7 +622,7 @@ MultiBot.tips.beast.call =
 MultiBot.tips.creator.master = 
 "Contrôle du créateur\n|cffffffff"..
 "Ce contrôle vous permet de créer des Bots par classe.\n"..
-"La limite par défaut est de 40 Bots aléatoires par compte.\n"..
+"La limite par défaut est de 40 Bots par compte.\n"..
 "Il n'existe pas de commande pour les supprimer après utilisation.\n"..
 "Invitez-les donc dans votre liste d'amis pour les réutiliser.\n"..
 "L'ordre d'exécution montre les destinataires des commandes.|r\n\n"..
@@ -630,63 +630,84 @@ MultiBot.tips.creator.master =
 "|cff999999(Ordre d'exécution : Système)|r";
 
 MultiBot.tips.creator.warrior =
-"Créer un guerrier\n|cffffffff"..
-"Ce bouton créera un Bot Guerrier.|r\n\n"..
-"|cffff0000Clic gauche pour créer un guerrier|r\n"..
+"Créer-Guerrier\n|cffffffff"..
+"Ce bouton créera un bot Guerrier.|r\n\n"..
+"|cffff0000Clic-Gauche pour choisir le sexe de votre Guerrier.|r\n"..
 "|cff999999(Ordre d'exécution : Système)|r";
 
 MultiBot.tips.creator.warlock =
-"Créer un démoniste\n|cffffffff"..
-"Ce bouton créera un Bot Démoniste.|r\n\n"..
-"|cffff0000Clic gauche pour créer un démoniste|r\n"..
+"Créer-Démoniste\n|cffffffff"..
+"Ce bouton créera un bot Démoniste.|r\n\n"..
+"|cffff0000Clic-Gauche pour choisir le sexe de votre Démoniste.|r\n"..
 "|cff999999(Ordre d'exécution : Système)|r";
 
 MultiBot.tips.creator.shaman =
-"Créer un chaman\n|cffffffff"..
-"Ce bouton créera un Bot Chaman.|r\n\n"..
-"|cffff0000Clic gauche pour créer un chaman|r\n"..
+"Créer-Chaman\n|cffffffff"..
+"Ce bouton créera un bot Chaman.|r\n\n"..
+"|cffff0000Clic-Gauche pour choisir le sexe de votre Chaman.|r\n"..
 "|cff999999(Ordre d'exécution : Système)|r";
 
 MultiBot.tips.creator.rogue =
-"Créer un voleur\n|cffffffff"..
-"Ce bouton créera un Bot Voleur.|r\n\n"..
-"|cffff0000Clic gauche pour créer un voleur|r\n"..
+"Créer-Voleur\n|cffffffff"..
+"Ce bouton créera un bot Voleur.|r\n\n"..
+"|cffff0000Clic-Gauche pour choisir le sexe de votre Voleur.|r\n"..
 "|cff999999(Ordre d'exécution : Système)|r";
 
 MultiBot.tips.creator.priest =
-"Créer un prêtre\n|cffffffff"..
-"Ce bouton créera un Bot Prêtre.|r\n\n"..
-"|cffff0000Clic gauche pour créer un prêtre|r\n"..
+"Créer-Prêtre\n|cffffffff"..
+"Ce bouton créera un bot Prêtre.|r\n\n"..
+"|cffff0000Clic-Gauche pour choisir le sexe de votre Prêtre.|r\n"..
 "|cff999999(Ordre d'exécution : Système)|r";
 
 MultiBot.tips.creator.paladin =
-"Créer un paladin\n|cffffffff"..
-"Ce bouton créera un Bot Paladin.|r\n\n"..
-"|cffff0000Clic gauche pour créer un paladin|r\n"..
+"Créer-Paladin\n|cffffffff"..
+"Ce bouton créera un bot Paladin.|r\n\n"..
+"|cffff0000Clic-Gauche pour choisir le sexe de votre Paladin|r\n"..
 "|cff999999(Ordre d'exécution : Système)|r";
 
 MultiBot.tips.creator.mage =
-"Créer un mage\n|cffffffff"..
-"Ce bouton créera un Bot Mage.|r\n\n"..
-"|cffff0000Clic gauche pour créer un mage|r\n"..
+"Créer-Mage\n|cffffffff"..
+"Ce bouton créera un bot Mage.|r\n\n"..
+"|cffff0000Clic-Gauche pour choisir le sexe de votre Mage.|r\n"..
 "|cff999999(Ordre d'exécution : Système)|r";
 
 MultiBot.tips.creator.hunter =
-"Créer un chasseur\n|cffffffff"..
-"Ce bouton créera un Bot Chasseur.|r\n\n"..
-"|cffff0000Clic gauche pour créer un chasseur|r\n"..
+"Créer-Chasseur\n|cffffffff"..
+"Ce bouton créera un bot Chasseur.|r\n\n"..
+"|cffff0000Clic-Gauche pour choisir le sexe de votre Chasseur.|r\n"..
 "|cff999999(Ordre d'exécution : Système)|r";
 
 MultiBot.tips.creator.druid =
-"Créer un druide\n|cffffffff"..
-"Ce bouton créera un Bot Druide.|r\n\n"..
-"|cffff0000Clic gauche pour créer un druide|r\n"..
+"Créer-Druide\n|cffffffff"..
+"Ce bouton créera un bot Druide.|r\n\n"..
+"|cffff0000Clic-Gauche pour choisir le sexe de votre Druide.|r\n"..
 "|cff999999(Ordre d'exécution : Système)|r";
 
 MultiBot.tips.creator.deathknight =
-"Créer un DK\n|cffffffff"..
-"Ce bouton créera un Bot DK.|r\n\n"..
-"|cffff0000Clic gauche pour créer un DK|r\n"..
+"Créer-Chevalier de la mort\n|cffffffff"..
+"Ce bouton créera un bot Chevalier de la mort.|r\n\n"..
+"|cffff0000Clic-Gauche pour choisir le sexe de votre Chevalier de la mort.|r\n"..
+"|cff999999(Ordre d'exécution : Système)|r";
+
+MultiBot.tips.creator.notarget = 
+"Je n'ai pas de cible.";
+
+MultiBot.tips.creator.gendermale = 
+"Crée un compagnon masculin.\n|cffffffff"..
+"Fort, courageux, toujours prêt pour la bataille... ou une chope.|r\n\n"..
+"|cffff0000Clic-Gauche pour créer|r\n"..
+"|cff999999(Ordre d'exécution : Système)|r";
+
+MultiBot.tips.creator.genderfemale = 
+"Crée un compagnon féminin.\n|cffffffff"..
+"Gracieuse, redoutable, et à ne jamais sous-estimer.|r\n\n"..
+"|cffff0000Clic-Gauche pour créer|r\n"..
+"|cff999999(Ordre d'exécution : Système)|r";
+
+MultiBot.tips.creator.genderrandom = 
+"Crée un bot avec un sexe aléatoire.\n|cffffffff"..
+"Les vents du destin en décideront !|r\n\n"..
+"|cffff0000Clic-Gauche pour créer|r\n"..
 "|cff999999(Ordre d'exécution : Système)|r";
 
 MultiBot.tips.creator.inspect =

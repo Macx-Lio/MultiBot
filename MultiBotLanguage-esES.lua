@@ -616,73 +616,94 @@ MultiBot.tips.beast.call =
 -- CREATOR --
 
 MultiBot.tips.creator.master = 
-"Creator-Control\n|cffffffff"..  -- Línea que se mantiene en inglés
-"Con este botón puedes crear bots aleatorios por clase.\n"..
-"El límite predeterminado es de 40 bots aleatorios por cuenta.\n"..
-"No hay comando para eliminarlos después de usarlos.\n"..
-"Asi que agrégalos a tu lista de amigos para reutilizarlos.\n"..
-"El orden de ejecución muestra quién recibirá los comandos.|r\n\n"..
-"|cffff0000Clic izquierdo para mostrar u ocultar las Opciones|r\n"..
+"Control del Creador\n|cffffffff"..
+"Este control te permite crear bots por clase.\n"..
+"El límite predeterminado es de 40 bots por cuenta.\n"..
+"No existe ningún comando para eliminarlos después de crearlos.\n"..
+"Por eso, agrégales como amigos para poder reutilizarlos.\n"..
+"El orden de ejecución muestra quién recibe los comandos.|r\n\n"..
+"|cffff0000Clic izquierdo para mostrar u ocultar las opciones|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r";
 
 MultiBot.tips.creator.warrior =
-"Create-Warrior\n|cffffffff"..  -- Línea que se mantiene en inglés
-"Este botón creará un bot aleatorio como Guerrero.|r\n\n"..
-"|cffff0000Clic izquierdo para crear un Guerrero|r\n"..
+"Crear-Guerrero\n|cffffffff"..
+"Este botón creará un bot Guerrero.|r\n\n"..
+"|cffff0000Clic izquierdo para elegir el género de tu Guerrero.|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r";
 
 MultiBot.tips.creator.warlock =
-"Create-Warlock\n|cffffffff"..  -- Línea que se mantiene en inglés
-"Este botón creará un bot aleatorio como Brujo.|r\n\n"..
-"|cffff0000Clic izquierdo para crear un Brujo|r\n"..
+"Crear-Brujo\n|cffffffff"..
+"Este botón creará un bot Brujo.|r\n\n"..
+"|cffff0000Clic izquierdo para elegir el género de tu Brujo.|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r";
 
 MultiBot.tips.creator.shaman =
-"Create-Shaman\n|cffffffff"..  -- Línea que se mantiene en inglés
-"Este botón creará un bot aleatorio como Chamán.|r\n\n"..
-"|cffff0000Clic izquierdo para crear un Chamán|r\n"..
+"Crear-Chamán\n|cffffffff"..
+"Este botón creará un bot Chamán.|r\n\n"..
+"|cffff0000Clic izquierdo para elegir el género de tu Chamán.|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r";
 
 MultiBot.tips.creator.rogue =
-"Create-Rogue\n|cffffffff"..  -- Línea que se mantiene en inglés
-"Este botón creará un bot aleatorio como Pícaro.|r\n\n"..
-"|cffff0000Clic izquierdo para crear un Pícaro|r\n"..
+"Crear-Pícaro\n|cffffffff"..
+"Este botón creará un bot Pícaro.|r\n\n"..
+"|cffff0000Clic izquierdo para elegir el género de tu Pícaro.|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r";
 
 MultiBot.tips.creator.priest =
-"Create-Priest\n|cffffffff"..  -- Línea que se mantiene en inglés
-"Este botón creará un bot aleatorio como Sacerdote.|r\n\n"..
-"|cffff0000Clic izquierdo para crear un Sacerdote|r\n"..
+"Crear-Sacerdote\n|cffffffff"..
+"Este botón creará un bot Sacerdote.|r\n\n"..
+"|cffff0000Clic izquierdo para elegir el género de tu Sacerdote.|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r";
 
 MultiBot.tips.creator.paladin =
-"Create-Paladin\n|cffffffff"..  -- Línea que se mantiene en inglés
-"Este botón creará un bot aleatorio como Paladín.|r\n\n"..
-"|cffff0000Clic izquierdo para crear un Paladín|r\n"..
+"Crear-Paladín\n|cffffffff"..
+"Este botón creará un bot Paladín.|r\n\n"..
+"|cffff0000Clic izquierdo para elegir el género de tu Paladín|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r";
 
 MultiBot.tips.creator.mage =
-"Create-Mage\n|cffffffff"..  -- Línea que se mantiene en inglés
-"Este botón creará un bot aleatorio como Mago.|r\n\n"..
-"|cffff0000Clic izquierdo para crear un Mago|r\n"..
+"Crear-Mago\n|cffffffff"..
+"Este botón creará un bot Mago.|r\n\n"..
+"|cffff0000Clic izquierdo para elegir el género de tu Mago.|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r";
 
 MultiBot.tips.creator.hunter =
-"Create-Hunter\n|cffffffff"..  -- Línea que se mantiene en inglés
-"Este botón creará un bot aleatorio como Cazador.|r\n\n"..
-"|cffff0000Clic izquierdo para crear un Cazador|r\n"..
+"Crear-Cazador\n|cffffffff"..
+"Este botón creará un bot Cazador.|r\n\n"..
+"|cffff0000Clic izquierdo para elegir el género de tu Cazador.|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r";
 
 MultiBot.tips.creator.druid =
-"Create-Druid\n|cffffffff"..  -- Línea que se mantiene en inglés
-"Este botón creará un bot aleatorio como Druida.|r\n\n"..
-"|cffff0000Clic izquierdo para crear un Druida|r\n"..
+"Crear-Druida\n|cffffffff"..
+"Este botón creará un bot Druida.|r\n\n"..
+"|cffff0000Clic izquierdo para elegir el género de tu Druida.|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r";
 
 MultiBot.tips.creator.deathknight =
-"Create-DeathKnight\n|cffffffff"..  -- Línea que se mantiene en inglés
-"Este botón creará un bot aleatorio como Caballero de la Muerte.|r\n\n"..
-"|cffff0000Clic izquierdo para crear un Caballero de la Muerte|r\n"..
+"Crear-Caballero de la Muerte\n|cffffffff"..
+"Este botón creará un bot Caballero de la Muerte.|r\n\n"..
+"|cffff0000Clic izquierdo para elegir el género de tu Caballero de la Muerte.|r\n"..
+"|cff999999(Orden de ejecución: Sistema)|r";
+
+MultiBot.tips.creator.notarget = 
+"No tengo un objetivo.";
+
+MultiBot.tips.creator.gendermale = 
+"Crea un compañero masculino.\n|cffffffff"..
+"Fuerte, valiente y siempre listo para la batalla... o una jarra.|r\n\n"..
+"|cffff0000Clic izquierdo para crear|r\n"..
+"|cff999999(Orden de ejecución: Sistema)|r";
+
+MultiBot.tips.creator.genderfemale = 
+"Crea un compañero femenino.\n|cffffffff"..
+"Elegante, feroz y nunca debe subestimarse.|r\n\n"..
+"|cffff0000Clic izquierdo para crear|r\n"..
+"|cff999999(Orden de ejecución: Sistema)|r";
+
+MultiBot.tips.creator.genderrandom = 
+"Crea un bot con género aleatorio.\n|cffffffff"..
+"¡El destino lo decidirá!|r\n\n"..
+"|cffff0000Clic izquierdo para crear|r\n"..
 "|cff999999(Orden de ejecución: Sistema)|r";
 
 MultiBot.tips.creator.inspect =

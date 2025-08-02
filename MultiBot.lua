@@ -93,6 +93,53 @@ MultiBot.data.classes.output = {
 [10] = "Warrior"
 }
 
+--  Compatibility API for refactored
+if not IsInRaid then
+  -- Client 3.3.5 compatibility
+  function IsInRaid()
+    return GetNumRaidMembers() > 0
+  end
+end
+
+if not IsInGroup then
+  function IsInGroup()              -- Define if it's a raid or party
+    return IsInRaid() or GetNumPartyMembers() > 0
+  end
+end
+
+if not GetNumGroupMembers then
+  -- Wrath : "raid" only
+  function GetNumGroupMembers()
+    return GetNumRaidMembers()
+  end
+end
+
+if not GetNumSubgroupMembers then
+  -- Number of members in party (without player) in Wrath
+  function GetNumSubgroupMembers()
+    return GetNumPartyMembers()
+  end
+end
+
+--  AddClassToTarget Wrapper
+-- Usage : MultiBot.AddClassToTarget("warlock"        ) -- Random
+--         MultiBot.AddClassToTarget("warlock","male" ) -- Male
+--         MultiBot.AddClassToTarget("warlock","female") -- Female
+MultiBot.AddClassToTarget = function(classCmd, gender)
+  if not classCmd then return end             -- secure that
+  local msg = ".playerbot bot addclass " .. classCmd
+  if gender then                                 -- male / female / 0 / 1
+	msg = msg .. " " .. gender
+	print("[DBG] Message de sortie :" ,msg)
+  end
+  SendChatMessage(msg, "SAY")
+end
+
+-- Init Wrapper
+function MultiBot.InitAuto(name)
+  SendChatMessage(".playerbot bot init=auto " .. name, "SAY")
+end
+
 -- INFO --
 
 MultiBot.info = {}
@@ -715,72 +762,93 @@ MultiBot.tips.beast.call =
 MultiBot.tips.creator = {}
 MultiBot.tips.creator.master = 
 "Creator-Control\n|cffffffff"..
-"With this Control you can create Random-Bots by Class.\n"..
-"The default Limit is 40 Random-Bots per Account.\n"..
+"With this Control you can create Bots by Class.\n"..
+"The default Limit is 40 Bots per Account.\n"..
 "There is no command to delete them after use.\n"..
 "So invite them to your Friendlist for reuse.\n"..
-"The Execution-Order shows the Receiver for Commandos.|r\n\n"..
+"The Execution-Order shows the Receiver for Commands.|r\n\n"..
 "|cffff0000Left-Click to show or hide the Options|r\n"..
 "|cff999999(Execution-Order: System)|r";
 
 MultiBot.tips.creator.warrior =
 "Create-Warrior\n|cffffffff"..
-"This Button will create a Random-Bot as Warrior.|r\n\n"..
-"|cffff0000Left-Click to create Warrior|r\n"..
+"This Button will create a Bot as Warrior.|r\n\n"..
+"|cffff0000Left-Click to choose your Warrior gender.|r\n"..
 "|cff999999(Execution-Order: System)|r";
 
 MultiBot.tips.creator.warlock =
 "Create-Warlock\n|cffffffff"..
-"This Button will create a Random-Bot as Warlock.|r\n\n"..
-"|cffff0000Left-Click to create Warlock|r\n"..
+"This Button will create a Bot as Warlock.|r\n\n"..
+"|cffff0000Left-Click to choose your Warlock gender.|r\n"..
 "|cff999999(Execution-Order: System)|r";
 
 MultiBot.tips.creator.shaman =
 "Create-Shaman\n|cffffffff"..
-"This Button will create a Random-Bot as Shaman.|r\n\n"..
-"|cffff0000Left-Click to create Shaman|r\n"..
+"This Button will create a Bot as Shaman.|r\n\n"..
+"|cffff0000Left-Click to choose your Shaman gender.|r\n"..
 "|cff999999(Execution-Order: System)|r";
 
 MultiBot.tips.creator.rogue =
 "Create-Rogue\n|cffffffff"..
-"This Button will create a Random-Bot as Rogue.|r\n\n"..
-"|cffff0000Left-Click to create Rogue|r\n"..
+"This Button will create a Bot as Rogue.|r\n\n"..
+"|cffff0000Left-Click to choose your Rogue gender.|r\n"..
 "|cff999999(Execution-Order: System)|r";
 
 MultiBot.tips.creator.priest =
 "Create-Priest\n|cffffffff"..
-"This Button will create a Random-Bot as Priest.|r\n\n"..
-"|cffff0000Left-Click to create Priest|r\n"..
+"This Button will create a Bot as Priest.|r\n\n"..
+"|cffff0000Left-Click to choose your Priest gender.|r\n"..
 "|cff999999(Execution-Order: System)|r";
 
 MultiBot.tips.creator.paladin =
 "Create-Paladin\n|cffffffff"..
-"This Button will create a Random-Bot as Paladin.|r\n\n"..
-"|cffff0000Left-Click to create Paladin|r\n"..
+"This Button will create a Bot as Paladin.|r\n\n"..
+"|cffff0000Left-Click to choose your Paladin gender|r\n"..
 "|cff999999(Execution-Order: System)|r";
 
 MultiBot.tips.creator.mage =
 "Create-Mage\n|cffffffff"..
-"This Button will create a Random-Bot as Mage.|r\n\n"..
-"|cffff0000Left-Click to create Mage|r\n"..
+"This Button will create a Bot as Mage.|r\n\n"..
+"|cffff0000Left-Click to choose your Mage gender.|r\n"..
 "|cff999999(Execution-Order: System)|r";
 
 MultiBot.tips.creator.hunter =
 "Create-Hunter\n|cffffffff"..
-"This Button will create a Random-Bot as Hunter.|r\n\n"..
-"|cffff0000Left-Click to create Hunter|r\n"..
+"This Button will create a Bot as Hunter.|r\n\n"..
+"|cffff0000Left-Click to choose your Hunter gender.|r\n"..
 "|cff999999(Execution-Order: System)|r";
 
 MultiBot.tips.creator.druid =
 "Create-Druid\n|cffffffff"..
-"This Button will create a Random-Bot as Druid.|r\n\n"..
-"|cffff0000Left-Click to create Druid|r\n"..
+"This Button will create a Bot as Druid.|r\n\n"..
+"|cffff0000Left-Click to choose your Druid gender.|r\n"..
 "|cff999999(Execution-Order: System)|r";
 
 MultiBot.tips.creator.deathknight =
 "Create-DeathKnight\n|cffffffff"..
-"This Button will create a Random-Bot as DeathKnight.|r\n\n"..
-"|cffff0000Left-Click to create DeathKnight|r\n"..
+"This Button will create a Bot as DeathKnight.|r\n\n"..
+"|cffff0000Left-Click to choose your DeathKnight gender.|r\n"..
+"|cff999999(Execution-Order: System)|r";
+
+MultiBot.tips.creator.notarget = 
+"I dont have a Target.";
+
+MultiBot.tips.creator.gendermale = 
+"Creates a male companion.\n|cffffffff"..
+"Strong, bold, and always ready for battle... or ale.|r\n\n"..
+"|cffff0000Left-Click to Create|r\n"..
+"|cff999999(Execution-Order: System)|r";
+
+MultiBot.tips.creator.genderfemale = 
+"Creates a female companion.\n|cffffffff"..
+"Graceful, fierce, and not to be underestimated.|r\n\n"..
+"|cffff0000Left-Click to Create|r\n"..
+"|cff999999(Execution-Order: System)|r";
+
+MultiBot.tips.creator.genderrandom = 
+"Creates a bot with a random gender.\n|cffffffff"..
+"The winds of fate shall decide!|r\n\n"..
+"|cffff0000Left-Click to Create|r\n"..
 "|cff999999(Execution-Order: System)|r";
 
 MultiBot.tips.creator.inspect =
@@ -800,8 +868,7 @@ MultiBot.tips.creator.init =
 "|cffff0000Right-Click to Auto-Initialize your Group|r\n"..
 "|cff999999(Execution-Order: Raid, Party)|r";
 
--- UNIT --
-
+-- INIT --
 MultiBot.tips.unit = {}
 MultiBot.tips.unit.selfbot =
 "Selfbot\n"..

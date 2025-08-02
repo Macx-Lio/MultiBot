@@ -336,106 +336,253 @@ end
 
 -- CREATOR --
 
-tLeft.addButton("Creator", -0, 0, "inv_helmet_145a", MultiBot.tips.creator.master).doHide()
-.doLeft = function(pButton)
-	MultiBot.ShowHideSwitch(pButton.parent.frames["Creator"])
-	MultiBot.frames["MultiBar"].frames["Units"]:Hide()
+-- tLeft.addButton("Creator", -0, 0, "inv_helmet_145a", MultiBot.tips.creator.master).doHide()
+-- .doLeft = function(pButton)
+-- 	MultiBot.ShowHideSwitch(pButton.parent.frames["Creator"])
+-- 	MultiBot.frames["MultiBar"].frames["Units"]:Hide()
+-- end
+-- 
+-- local tCreator = tLeft.addFrame("Creator", -2, 34)
+-- tCreator:Hide()
+-- 
+-- tCreator.addButton("Warrior", 0, 0, "Interface\\AddOns\\MultiBot\\Icons\\addclass_warrior.blp", MultiBot.tips.creator.warrior)
+-- .doLeft = function(pButton)
+-- 	SendChatMessage(".playerbot bot addclass warrior", "SAY")
+-- end
+-- 
+-- tCreator.addButton("Warlock", 0, 30, "Interface\\AddOns\\MultiBot\\Icons\\addclass_warlock.blp", MultiBot.tips.creator.warlock)
+-- .doLeft = function(pButton)
+-- 	SendChatMessage(".playerbot bot addclass warlock", "SAY")
+-- end
+-- 
+-- tCreator.addButton("Shaman", 0, 60, "Interface\\AddOns\\MultiBot\\Icons\\addclass_shaman.blp", MultiBot.tips.creator.shaman)
+-- .doLeft = function(pButton)
+-- 	SendChatMessage(".playerbot bot addclass shaman", "SAY")
+-- end
+-- 
+-- tCreator.addButton("Rogue", 0, 90, "Interface\\AddOns\\MultiBot\\Icons\\addclass_rogue.blp", MultiBot.tips.creator.rogue)
+-- .doLeft = function(pButton)
+-- 	SendChatMessage(".playerbot bot addclass rogue", "SAY")
+-- end
+-- 
+-- tCreator.addButton("Priest", 0, 120, "Interface\\AddOns\\MultiBot\\Icons\\addclass_priest.blp", MultiBot.tips.creator.priest)
+-- .doLeft = function(pButton)
+-- 	SendChatMessage(".playerbot bot addclass priest", "SAY")
+-- end
+-- 
+-- tCreator.addButton("Paladin", 0, 150, "Interface\\AddOns\\MultiBot\\Icons\\addclass_paladin.blp", MultiBot.tips.creator.paladin)
+-- .doLeft = function(pButton)
+-- 	SendChatMessage(".playerbot bot addclass paladin", "SAY")
+-- end
+-- 
+-- tCreator.addButton("Mage", 0, 180, "Interface\\AddOns\\MultiBot\\Icons\\addclass_mage.blp", MultiBot.tips.creator.mage)
+-- .doLeft = function(pButton)
+-- 	SendChatMessage(".playerbot bot addclass mage", "SAY")
+-- end
+-- 
+-- tCreator.addButton("Hunter", 0, 210, "Interface\\AddOns\\MultiBot\\Icons\\addclass_hunter.blp", MultiBot.tips.creator.hunter)
+-- .doLeft = function(pButton)
+-- 	SendChatMessage(".playerbot bot addclass hunter", "SAY")
+-- end
+-- 
+-- tCreator.addButton("Druid", 0, 240, "Interface\\AddOns\\MultiBot\\Icons\\addclass_druid.blp", MultiBot.tips.creator.druid)
+-- .doLeft = function(pButton)
+-- 	SendChatMessage(".playerbot bot addclass druid", "SAY")
+-- end
+-- 
+-- tCreator.addButton("DeathKnight", 0, 270, "Interface\\AddOns\\MultiBot\\Icons\\addclass_deathknight.blp", MultiBot.tips.creator.deathknight)
+-- .doLeft = function(pButton)
+-- 	SendChatMessage(".playerbot bot addclass dk", "SAY")
+-- end
+-- 
+-- tCreator.addButton("Inspect", 0, 300, "Interface\\AddOns\\MultiBot\\Icons\\filter_none.blp", MultiBot.tips.creator.inspect)
+-- .doLeft = function(pButton)
+-- 	local tName = UnitName("target")
+-- 	if(tName == nil or tName == "Unknown Entity") then return SendChatMessage("I dont have a Target.", "SAY") end
+-- 	InspectUnit(tName)
+-- end
+-- 
+-- local tButton = tCreator.addButton("Init", 0, 330, "inv_misc_enggizmos_27", MultiBot.tips.creator.init)
+-- tButton.doRight = function(pButton)
+-- 	if(GetNumRaidMembers() > 0) then
+-- 		for i = 1, GetNumRaidMembers() do
+-- 			local tName = UnitName("raid" .. i)
+-- 			if(MultiBot.isRoster("players", tName))	then SendChatMessage(MultiBot.doReplace(MultiBot.info.player, "NAME", tName), "SAY")
+-- 			elseif(MultiBot.isRoster("members", tName)) then SendChatMessage(MultiBot.doReplace(MultiBot.info.member, "NAME", tName), "SAY")
+-- 			elseif(tName ~= UnitName("player")) then SendChatMessage(".playerbot bot init=auto " .. tName, "SAY")
+-- 			end
+-- 		end
+-- 		
+-- 		return
+-- 	end
+-- 	
+-- 	if(GetNumPartyMembers() > 0) then
+-- 		for i = 1, GetNumPartyMembers() do
+-- 			local tName = UnitName("party" .. i)
+-- 			if(MultiBot.isRoster("players", tName))	then SendChatMessage(MultiBot.doReplace(MultiBot.info.player, "NAME", tName), "SAY")
+-- 			elseif(MultiBot.isRoster("members", tName)) then SendChatMessage(MultiBot.doReplace(MultiBot.info.member, "NAME", tName), "SAY")
+-- 			elseif(tName ~= UnitName("player")) then SendChatMessage(".playerbot bot init=auto " .. tName, "SAY")
+-- 			end
+-- 		end
+-- 		
+-- 		return
+-- 	end
+-- 	
+-- 	SendChatMessage(MultiBot.info.group, "SAY")
+-- end
+-- tButton.doLeft = function(pButton)
+-- 	local tName = UnitName("target")
+-- 	if(tName == nil or tName == "Unknown Entity") then return SendChatMessage(MultiBot.info.target, "SAY") end
+-- 	if(MultiBot.isRoster("players", tName)) then return SendChatMessage(MultiBot.info.players, "SAY") end
+-- 	if(MultiBot.isRoster("members", tName)) then return SendChatMessage(MultiBot.info.members, "SAY") end
+-- 	SendChatMessage(".playerbot bot init=auto " .. tName, "SAY")
+-- end
+
+--  CREATOR refactored --
+local GENDER_BUTTONS = {
+  { label = "Male",     gender = "male",    icon = "Interface\\Icons\\INV_Misc_Toy_02",        tip = MultiBot.tips.creator.gendermale      },
+  { label = "Femelle",  gender = "female",  icon = "Interface\\Icons\\INV_Misc_Toy_04",        tip = MultiBot.tips.creator.genderfemale    },
+  { label = "Aléatoire",gender = nil,       icon = "Interface\\Buttons\\UI-GroupLoot-Dice-Up", tip = MultiBot.tips.creator.genderrandom    },
+}
+
+local CLASS_BUTTONS = {
+  { name = "Warrior",     y =   0, icon = "Interface\\AddOns\\MultiBot\\Icons\\addclass_warrior.blp",     cmd = "warrior"     },
+  { name = "Warlock",     y =  30, icon = "Interface\\AddOns\\MultiBot\\Icons\\addclass_warlock.blp",     cmd = "warlock"     },
+  { name = "Shaman",      y =  60, icon = "Interface\\AddOns\\MultiBot\\Icons\\addclass_shaman.blp",      cmd = "shaman"      },
+  { name = "Rogue",       y =  90, icon = "Interface\\AddOns\\MultiBot\\Icons\\addclass_rogue.blp",       cmd = "rogue"       },
+  { name = "Priest",      y = 120, icon = "Interface\\AddOns\\MultiBot\\Icons\\addclass_priest.blp",      cmd = "priest"      },
+  { name = "Paladin",     y = 150, icon = "Interface\\AddOns\\MultiBot\\Icons\\addclass_paladin.blp",     cmd = "paladin"     },
+  { name = "Mage",        y = 180, icon = "Interface\\AddOns\\MultiBot\\Icons\\addclass_mage.blp",        cmd = "mage"        },
+  { name = "Hunter",      y = 210, icon = "Interface\\AddOns\\MultiBot\\Icons\\addclass_hunter.blp",      cmd = "hunter"      },
+  { name = "Druid",       y = 240, icon = "Interface\\AddOns\\MultiBot\\Icons\\addclass_druid.blp",       cmd = "druid"       },
+  { name = "DeathKnight", y = 270, icon = "Interface\\AddOns\\MultiBot\\Icons\\addclass_deathknight.blp", cmd = "dk"          }
+}
+
+local function AddClassButton(frame, info)
+  -- 1. Main class button
+  local classBtn = frame.addButton(info.name, 0, info.y, info.icon,
+                                   MultiBot.tips.creator[string.lower(info.name)])
+
+  -- 2. Sub buttons (Male / Female / Random)
+  classBtn.genderButtons = {}
+  local xOffset = 30
+  local step    = 30
+
+  for idx, g in ipairs(GENDER_BUTTONS) do
+    local gBtn = frame.addButton(g.label,
+                                 xOffset + (idx-1)*step,
+                                 info.y,
+                                 g.icon,
+                                 g.tip)
+
+    gBtn:Hide()                         -- hided at start
+
+    gBtn.doLeft = function()
+      MultiBot.AddClassToTarget(info.cmd, g.gender)   -- Send command
+    end
+
+    table.insert(classBtn.genderButtons, gBtn)
+  end
+
+  -- 3. When we click in class button => toggle the 3 gender buttons
+  classBtn.doLeft = function(btn)
+    local show = not btn.genderButtons[1]:IsShown()
+
+    -- Hide those of the other class to keep display clean
+    for _, other in ipairs(frame.buttons or {}) do
+      if other ~= btn and other.genderButtons then
+        for _, b in ipairs(other.genderButtons) do b:Hide() end
+      end
+    end
+
+    -- Display / hide buttons from the clicked class
+    for _, b in ipairs(btn.genderButtons) do
+      if show then b:Show() else b:Hide() end
+    end
+  end
+
+  -- We keep main buttons for the global toggle
+  frame.buttons = frame.buttons or {}
+  table.insert(frame.buttons, classBtn)
 end
+
+
+--  Creator
+tLeft.addButton("Creator", -0, 0, "inv_helmet_145a", MultiBot.tips.creator.master)
+  .doLeft = function(btn)
+    MultiBot.ShowHideSwitch(btn.parent.frames["Creator"])
+    MultiBot.frames["MultiBar"].frames["Units"]:Hide()
+  end
 
 local tCreator = tLeft.addFrame("Creator", -2, 34)
 tCreator:Hide()
+-- hook OnHide to clos sub buttons
+tCreator:HookScript("OnHide", function(self)
+  -- self.buttons content all main buttons
+  if self.buttons then
+    for _, btn in ipairs(self.buttons) do
+      if btn.genderButtons then
+        for _, gBtn in ipairs(btn.genderButtons) do gBtn:Hide() end
+      end
+    end
+  end
+end)
 
-tCreator.addButton("Warrior", 0, 0, "Interface\\AddOns\\MultiBot\\Icons\\addclass_warrior.blp", MultiBot.tips.creator.warrior)
-.doLeft = function(pButton)
-	SendChatMessage(".playerbot bot addclass warrior", "SAY")
+for _, data in ipairs(CLASS_BUTTONS) do
+  AddClassButton(tCreator, data)
 end
 
-tCreator.addButton("Warlock", 0, 30, "Interface\\AddOns\\MultiBot\\Icons\\addclass_warlock.blp", MultiBot.tips.creator.warlock)
-.doLeft = function(pButton)
-	SendChatMessage(".playerbot bot addclass warlock", "SAY")
-end
-
-tCreator.addButton("Shaman", 0, 60, "Interface\\AddOns\\MultiBot\\Icons\\addclass_shaman.blp", MultiBot.tips.creator.shaman)
-.doLeft = function(pButton)
-	SendChatMessage(".playerbot bot addclass shaman", "SAY")
-end
-
-tCreator.addButton("Rogue", 0, 90, "Interface\\AddOns\\MultiBot\\Icons\\addclass_rogue.blp", MultiBot.tips.creator.rogue)
-.doLeft = function(pButton)
-	SendChatMessage(".playerbot bot addclass rogue", "SAY")
-end
-
-tCreator.addButton("Priest", 0, 120, "Interface\\AddOns\\MultiBot\\Icons\\addclass_priest.blp", MultiBot.tips.creator.priest)
-.doLeft = function(pButton)
-	SendChatMessage(".playerbot bot addclass priest", "SAY")
-end
-
-tCreator.addButton("Paladin", 0, 150, "Interface\\AddOns\\MultiBot\\Icons\\addclass_paladin.blp", MultiBot.tips.creator.paladin)
-.doLeft = function(pButton)
-	SendChatMessage(".playerbot bot addclass paladin", "SAY")
-end
-
-tCreator.addButton("Mage", 0, 180, "Interface\\AddOns\\MultiBot\\Icons\\addclass_mage.blp", MultiBot.tips.creator.mage)
-.doLeft = function(pButton)
-	SendChatMessage(".playerbot bot addclass mage", "SAY")
-end
-
-tCreator.addButton("Hunter", 0, 210, "Interface\\AddOns\\MultiBot\\Icons\\addclass_hunter.blp", MultiBot.tips.creator.hunter)
-.doLeft = function(pButton)
-	SendChatMessage(".playerbot bot addclass hunter", "SAY")
-end
-
-tCreator.addButton("Druid", 0, 240, "Interface\\AddOns\\MultiBot\\Icons\\addclass_druid.blp", MultiBot.tips.creator.druid)
-.doLeft = function(pButton)
-	SendChatMessage(".playerbot bot addclass druid", "SAY")
-end
-
-tCreator.addButton("DeathKnight", 0, 270, "Interface\\AddOns\\MultiBot\\Icons\\addclass_deathknight.blp", MultiBot.tips.creator.deathknight)
-.doLeft = function(pButton)
-	SendChatMessage(".playerbot bot addclass dk", "SAY")
-end
-
+--  Inspect
 tCreator.addButton("Inspect", 0, 300, "Interface\\AddOns\\MultiBot\\Icons\\filter_none.blp", MultiBot.tips.creator.inspect)
-.doLeft = function(pButton)
-	local tName = UnitName("target")
-	if(tName == nil or tName == "Unknown Entity") then return SendChatMessage("I dont have a Target.", "SAY") end
-	InspectUnit(tName)
+  .doLeft = function()
+    if UnitExists("target") and UnitIsPlayer("target") then
+      InspectUnit("target")
+    else
+      SendChatMessage(MultiBot.tips.creator.notarget, "SAY")
+    end
+  end
+
+-- Button Init
+local tButton = tCreator.addButton("Init", 0, 330, "inv_misc_enggizmos_27", MultiBot.tips.creator.init)
+
+tButton.doRight = function()
+  local function Iterate(unitPrefix, num)
+    for i = 1, num do
+      local name = UnitName(unitPrefix .. i)
+      if name and name ~= UnitName("player") then
+        if MultiBot.isRoster("players", name) then
+          SendChatMessage(MultiBot.doReplace(MultiBot.info.player, "NAME", name), "SAY")
+        elseif MultiBot.isRoster("members", name) then
+          SendChatMessage(MultiBot.doReplace(MultiBot.info.member, "NAME", name), "SAY")
+        else
+          MultiBot.InitAuto(name)
+        end
+      end
+    end
+  end
+
+  if IsInRaid() then
+    Iterate("raid", GetNumGroupMembers())
+  elseif IsInGroup() then
+    Iterate("party", GetNumSubgroupMembers())
+  else
+    SendChatMessage(MultiBot.info.group, "SAY")
+  end
 end
 
-local tButton = tCreator.addButton("Init", 0, 330, "inv_misc_enggizmos_27", MultiBot.tips.creator.init)
-tButton.doRight = function(pButton)
-	if(GetNumRaidMembers() > 0) then
-		for i = 1, GetNumRaidMembers() do
-			local tName = UnitName("raid" .. i)
-			if(MultiBot.isRoster("players", tName))	then SendChatMessage(MultiBot.doReplace(MultiBot.info.player, "NAME", tName), "SAY")
-			elseif(MultiBot.isRoster("members", tName)) then SendChatMessage(MultiBot.doReplace(MultiBot.info.member, "NAME", tName), "SAY")
-			elseif(tName ~= UnitName("player")) then SendChatMessage(".playerbot bot init=auto " .. tName, "SAY")
-			end
-		end
-		
-		return
-	end
-	
-	if(GetNumPartyMembers() > 0) then
-		for i = 1, GetNumPartyMembers() do
-			local tName = UnitName("party" .. i)
-			if(MultiBot.isRoster("players", tName))	then SendChatMessage(MultiBot.doReplace(MultiBot.info.player, "NAME", tName), "SAY")
-			elseif(MultiBot.isRoster("members", tName)) then SendChatMessage(MultiBot.doReplace(MultiBot.info.member, "NAME", tName), "SAY")
-			elseif(tName ~= UnitName("player")) then SendChatMessage(".playerbot bot init=auto " .. tName, "SAY")
-			end
-		end
-		
-		return
-	end
-	
-	SendChatMessage(MultiBot.info.group, "SAY")
-end
-tButton.doLeft = function(pButton)
-	local tName = UnitName("target")
-	if(tName == nil or tName == "Unknown Entity") then return SendChatMessage(MultiBot.info.target, "SAY") end
-	if(MultiBot.isRoster("players", tName)) then return SendChatMessage(MultiBot.info.players, "SAY") end
-	if(MultiBot.isRoster("members", tName)) then return SendChatMessage(MultiBot.info.members, "SAY") end
-	SendChatMessage(".playerbot bot init=auto " .. tName, "SAY")
+tButton.doLeft = function()
+  if UnitExists("target") and UnitIsPlayer("target") then
+    local name = UnitName("target")
+    if MultiBot.isRoster("players", name) then
+      SendChatMessage(MultiBot.info.players, "SAY")
+    elseif MultiBot.isRoster("members", name) then
+      SendChatMessage(MultiBot.info.members, "SAY")
+    else
+      MultiBot.InitAuto(name)
+    end
+  else
+    SendChatMessage(MultiBot.info.target, "SAY")
+  end
 end
 
 -- UNITS --

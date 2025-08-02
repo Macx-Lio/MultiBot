@@ -611,74 +611,95 @@ MultiBot.tips.beast.call =
 -- CREATOR --
 
 MultiBot.tips.creator.master = 
-"크리에이터 컨트롤\n|cffffffff".. 
-"이 컨트롤을 사용하면 직업별로 무작위 로봇을 만들 수 있습니다.\n".. 
-"계정당 기본 제한은 무작위 봇 40개입니다.\n".. 
-"사용 후 제거할 수 있는 명령은 없습니다.\n".. 
-"친구 목록에 추가해서 다시 사용할 수 있습니다.\n".. 
-"명령이 실행될 때 수신자를 표시합니다.|r\n\n".. 
-"|cffff0000옵션을 표시하거나 숨기려면 왼쪽 클릭|r\n".. 
-"|cff999999(명령 실행: 시스템)|r";
+"봇 생성 제어\n|cffffffff"..
+"이 제어판을 사용하여 직업별 봇을 생성할 수 있습니다.\n"..
+"기본 계정당 제한은 40개의 봇입니다.\n"..
+"생성 후 삭제할 수 있는 명령어는 없습니다.\n"..
+"다시 사용하려면 친구 목록에 추가해 두세요.\n"..
+"실행 순서는 명령을 받는 대상을 표시합니다.|r\n\n"..
+"|cffff0000옵션을 표시하거나 숨기려면 좌클릭하세요|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
 
-MultiBot.tips.creator.warrior = 
-"전사를 만드세요\n|cffffffff".. 
-"이 버튼을 클릭하면 전투기 역할을 하는 무작위 로봇이 생성됩니다.|r\n\n".. 
-"|cffff0000전사를 생성하려면 왼쪽 클릭|r\n".. 
-"|cff999999(명령 실행: 시스템)|r";
+MultiBot.tips.creator.warrior =
+"전사 생성\n|cffffffff"..
+"이 버튼은 전사 봇을 생성합니다.|r\n\n"..
+"|cffff0000좌클릭으로 전사의 성별을 선택하세요.|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
 
-MultiBot.tips.creator.warlock = 
-"워록 생성\n|cffffffff".. 
-"이 버튼을 클릭하면 워록인 무작위 봇이 생성됩니다.|r\n\n".. 
-"|cffff0000왼쪽 클릭해서 흑마법사를 만드세요|r\n".. 
-"|cff999999(명령 실행: 시스템)|r";
+MultiBot.tips.creator.warlock =
+"흑마법사 생성\n|cffffffff"..
+"이 버튼은 흑마법사 봇을 생성합니다.|r\n\n"..
+"|cffff0000좌클릭으로 흑마법사의 성별을 선택하세요.|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
 
-MultiBot.tips.creator.shaman = 
-"샤먼 만들기\n|cffffffff".. 
-"이 버튼을 클릭하면 샤먼 역할을 하는 무작위 봇이 생성됩니다.|r\n\n".. 
-"|cffff0000왼쪽 클릭해서 샤먼을 만들어보세요|r\n".. 
-"|cff999999(명령 실행: 시스템)|r";
+MultiBot.tips.creator.shaman =
+"주술사 생성\n|cffffffff"..
+"이 버튼은 주술사 봇을 생성합니다.|r\n\n"..
+"|cffff0000좌클릭으로 주술사의 성별을 선택하세요.|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
 
-MultiBot.tips.creator.rogue = 
-"스토커 생성\n|cffffffff".. 
-"이 버튼을 클릭하면 스토커 역할을 하는 무작위 봇이 생성됩니다.|r\n\n".. 
-"|cffff0000스토커를 생성하려면 왼쪽 클릭|r\n".. 
-"|cff999999(명령 실행: 시스템)|r";
+MultiBot.tips.creator.rogue =
+"도적 생성\n|cffffffff"..
+"이 버튼은 도적 봇을 생성합니다.|r\n\n"..
+"|cffff0000좌클릭으로 도적의 성별을 선택하세요.|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
 
-MultiBot.tips.creator.priest = 
-"사제 만들기\n|cffffffff".. 
-"이 버튼을 클릭하면 사제 역할을 하는 무작위 봇이 생성됩니다.|r\n\n".. 
-"|cffff0000사제를 만들려면 왼쪽 클릭|r\n".. 
-"|cff999999(명령 실행: 시스템)|r";
+MultiBot.tips.creator.priest =
+"사제 생성\n|cffffffff"..
+"이 버튼은 사제 봇을 생성합니다.|r\n\n"..
+"|cffff0000좌클릭으로 사제의 성별을 선택하세요.|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
 
-MultiBot.tips.creator.paladin = 
-"팔라딘 생성\n|cffffffff".. 
-"이 버튼을 클릭하면 팔라딘 역할을 하는 무작위 봇이 생성됩니다.|r\n\n".. 
-"|cffff0000 왼쪽 클릭으로 팔라딘 생성|r\n".. 
-"|cff999999(명령 실행: 시스템)|r";
+MultiBot.tips.creator.paladin =
+"성기사 생성\n|cffffffff"..
+"이 버튼은 성기사 봇을 생성합니다.|r\n\n"..
+"|cffff0000좌클릭으로 성기사의 성별을 선택하세요|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
 
-MultiBot.tips.creator.mage = 
-"마법사 만들기\n|cffffffff".. 
-"이 버튼을 클릭하면 마법사 역할을 하는 무작위 봇이 생성됩니다.|r\n\n".. 
-"|cffff0000마법사를 만들려면 왼쪽 클릭|r\n".. 
-"|cff999999(명령 실행: 시스템)|r";
+MultiBot.tips.creator.mage =
+"마법사 생성\n|cffffffff"..
+"이 버튼은 마법사 봇을 생성합니다.|r\n\n"..
+"|cffff0000좌클릭으로 마법사의 성별을 선택하세요.|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
 
 MultiBot.tips.creator.hunter =
-"헌터 생성\n|cffffffff".. 
-"이 버튼을 클릭하면 사냥꾼 역할을 하는 무작위 봇이 생성됩니다.|r\n\n".. 
-"|cffff0000사냥꾼을 만들려면 왼쪽 클릭|r\n".. 
-"|cff999999(명령 실행: 시스템)|r";
+"사냥꾼 생성\n|cffffffff"..
+"이 버튼은 사냥꾼 봇을 생성합니다.|r\n\n"..
+"|cffff0000좌클릭으로 사냥꾼의 성별을 선택하세요.|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
 
-MultiBot.tips.creator.druid = 
-"드루이드 생성\n|cffffffff".. 
-"이 버튼을 클릭하면 드루이드 역할을 하는 무작위 봇이 생성됩니다.|r\n\n".. 
-"|cffff0000드루이드를 생성하려면 왼쪽 클릭|r\n".. 
-"|cff999999(명령 실행: 시스템)|r";
+MultiBot.tips.creator.druid =
+"드루이드 생성\n|cffffffff"..
+"이 버튼은 드루이드 봇을 생성합니다.|r\n\n"..
+"|cffff0000좌클릭으로 드루이드의 성별을 선택하세요.|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
 
 MultiBot.tips.creator.deathknight =
-"죽음의 기사 생성\n|cffffffff".. 
-"이 버튼을 클릭하면 죽음의 기사 역할을 하는 무작위 봇이 생성됩니다.|r\n\n".. 
-"|cffff0000왼쪽 클릭으로 죽음의 기사를 생성합니다|r\n".. 
-"|cff999999(명령 실행: 시스템)|r";
+"죽음의 기사 생성\n|cffffffff"..
+"이 버튼은 죽음의 기사 봇을 생성합니다.|r\n\n"..
+"|cffff0000좌클릭으로 죽음의 기사의 성별을 선택하세요.|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
+
+MultiBot.tips.creator.notarget = 
+"대상이 없습니다.";
+
+MultiBot.tips.creator.gendermale = 
+"남성 동료를 생성합니다.\n|cffffffff"..
+"강하고 용감하며 전투나 맥주에 늘 준비된 자.|r\n\n"..
+"|cffff0000좌클릭으로 생성|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
+
+MultiBot.tips.creator.genderfemale = 
+"여성 동료를 생성합니다.\n|cffffffff"..
+"우아하고 강력하며 결코 과소평가할 수 없는 존재.|r\n\n"..
+"|cffff0000좌클릭으로 생성|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
+
+MultiBot.tips.creator.genderrandom = 
+"무작위 성별의 봇을 생성합니다.\n|cffffffff"..
+"운명이 선택할 것입니다!|r\n\n"..
+"|cffff0000좌클릭으로 생성|r\n"..
+"|cff999999(실행 순서: 시스템)|r";
 
 MultiBot.tips.creator.inspect = 
 "타겟 확인\n|cffffffff"..

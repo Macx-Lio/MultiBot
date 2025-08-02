@@ -612,74 +612,95 @@ MultiBot.tips.beast.call =
 -- CREATOR --
 
 MultiBot.tips.creator.master = 
-"Creator-Control\n|cffffffff"..
-"Mit dieser Steuereinheit kann man Random-Bots nach Klassen erzeugen.\n"..
-"Das Standard-Limit liegt bei 40 Random-Bots pro Account.\n"..
-"Es gibt kein Kommando die Bots nach gebrauch zu löschen.\n"..
-"Ladet sie in die Freundesliste ein, um sie wiederzuverwenden.\n"..
-"Die Ausführreihenfolge zeigt die Empfänger des Befehls.|r\n\n"..
-"|cffff0000Linksklicken um die Optionen ein- und auszublenden|r\n"..
-"|cff999999(Ausführreihenfolge: System)|r";
+"Ersteller-Kontrolle\n|cffffffff"..
+"Mit dieser Kontrolle kannst du Bots nach Klasse erstellen.\n"..
+"Die Standardgrenze beträgt 40 Bots pro Account.\n"..
+"Es gibt keinen Befehl, um sie nach der Erstellung zu löschen.\n"..
+"Füge sie deshalb deiner Freundesliste hinzu, um sie wiederverwenden zu können.\n"..
+"Die Ausführungsreihenfolge zeigt, wer die Befehle erhält.|r\n\n"..
+"|cffff0000Linksklick zum Ein-/Ausblenden der Optionen|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
 
 MultiBot.tips.creator.warrior =
-"Krieger erstellen\n|cffffffff"..
-"Diese Schaltfläche erstellt einen Krieger als Random-Bot.|r\n\n"..
-"|cffff0000Linksklicken um einen Krieger zu erstellen|r\n"..
-"|cff999999(Ausführreihenfolge: System)|r";
+"Krieger-Erstellen\n|cffffffff"..
+"Dieser Button erstellt einen Krieger-Bot.|r\n\n"..
+"|cffff0000Linksklick, um das Geschlecht deines Kriegers zu wählen.|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
 
 MultiBot.tips.creator.warlock =
-"Hexenmeister erstellen\n|cffffffff"..
-"Diese Schaltfläche erstellt einen Hexenmeister als Random-Bot.|r\n\n"..
-"|cffff0000Linksklicken um einen Hexenmeister zu erstellen|r\n"..
-"|cff999999(Ausführreihenfolge: System)|r";
+"Hexenmeister-Erstellen\n|cffffffff"..
+"Dieser Button erstellt einen Hexenmeister-Bot.|r\n\n"..
+"|cffff0000Linksklick, um das Geschlecht deines Hexenmeisters zu wählen.|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
 
 MultiBot.tips.creator.shaman =
-"Schamanen erstellen\n|cffffffff"..
-"Diese Schaltfläche erstellt einen Schamanen als Random-Bot.|r\n\n"..
-"|cffff0000Linksklicken um einen Schamanen zu erstellen|r\n"..
-"|cff999999(Ausführreihenfolge: System)|r";
+"Schamane-Erstellen\n|cffffffff"..
+"Dieser Button erstellt einen Schamanen-Bot.|r\n\n"..
+"|cffff0000Linksklick, um das Geschlecht deines Schamanen zu wählen.|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
 
 MultiBot.tips.creator.rogue =
-"Schurken erstellen\n|cffffffff"..
-"Diese Schaltfläche erstellt einen Schurken als Random-Bot.|r\n\n"..
-"|cffff0000Linksklicken um einen Schurken zu erstellen|r\n"..
-"|cff999999(Ausführreihenfolge: System)|r";
+"Schurke-Erstellen\n|cffffffff"..
+"Dieser Button erstellt einen Schurken-Bot.|r\n\n"..
+"|cffff0000Linksklick, um das Geschlecht deines Schurken zu wählen.|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
 
 MultiBot.tips.creator.priest =
-"Priester erstellen\n|cffffffff"..
-"Diese Schaltfläche erstellt einen Priester als Random-Bot.|r\n\n"..
-"|cffff0000Linksklicken um einen Priester zu erstellen|r\n"..
-"|cff999999(Ausführreihenfolge: System)|r";
+"Priester-Erstellen\n|cffffffff"..
+"Dieser Button erstellt einen Priester-Bot.|r\n\n"..
+"|cffff0000Linksklick, um das Geschlecht deines Priesters zu wählen.|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
 
 MultiBot.tips.creator.paladin =
-"Paladin erstellen\n|cffffffff"..
-"Diese Schaltfläche erstellt einen Paladin als Random-Bot.|r\n\n"..
-"|cffff0000Linksklicken um einen Paladin zu erstellen|r\n"..
-"|cff999999(Ausführreihenfolge: System)|r";
+"Paladin-Erstellen\n|cffffffff"..
+"Dieser Button erstellt einen Paladin-Bot.|r\n\n"..
+"|cffff0000Linksklick, um das Geschlecht deines Paladins zu wählen|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
 
 MultiBot.tips.creator.mage =
-"Magier erstellen\n|cffffffff"..
-"Diese Schaltfläche erstellt einen Magier als Random-Bot.|r\n\n"..
-"|cffff0000Linksklicken um einen Magier zu erstellen|r\n"..
-"|cff999999(Ausführreihenfolge: System)|r";
+"Magier-Erstellen\n|cffffffff"..
+"Dieser Button erstellt einen Magier-Bot.|r\n\n"..
+"|cffff0000Linksklick, um das Geschlecht deines Magiers zu wählen.|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
 
 MultiBot.tips.creator.hunter =
-"Jäger erstellen\n|cffffffff"..
-"Diese Schaltfläche erstellt einen Jäger als Random-Bot.|r\n\n"..
-"|cffff0000Linksklicken um einen Jäger zu erstellen|r\n"..
-"|cff999999(Ausführreihenfolge: System)|r";
+"Jäger-Erstellen\n|cffffffff"..
+"Dieser Button erstellt einen Jäger-Bot.|r\n\n"..
+"|cffff0000Linksklick, um das Geschlecht deines Jägers zu wählen.|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
 
 MultiBot.tips.creator.druid =
-"Druide erstellen\n|cffffffff"..
-"Diese Schaltfläche erstellt einen Druiden als Random-Bot.|r\n\n"..
-"|cffff0000Linksklicken um einen Druiden zu erstellen|r\n"..
-"|cff999999(Ausführreihenfolge: System)|r";
+"Druide-Erstellen\n|cffffffff"..
+"Dieser Button erstellt einen Druiden-Bot.|r\n\n"..
+"|cffff0000Linksklick, um das Geschlecht deines Druiden zu wählen.|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
 
 MultiBot.tips.creator.deathknight =
-"Todesritter erstellen\n|cffffffff"..
-"Diese Schaltfläche erstellt einen Todesritter als Random-Bot.|r\n\n"..
-"|cffff0000Linksklicken um einen Todesritter zu erstellen|r\n"..
-"|cff999999(Ausführreihenfolge: System)|r";
+"Todesritter-Erstellen\n|cffffffff"..
+"Dieser Button erstellt einen Todesritter-Bot.|r\n\n"..
+"|cffff0000Linksklick, um das Geschlecht deines Todesritters zu wählen.|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
+
+MultiBot.tips.creator.notarget = 
+"Ich habe kein Ziel.";
+
+MultiBot.tips.creator.gendermale = 
+"Erstellt einen männlichen Begleiter.\n|cffffffff"..
+"Stark, mutig und immer bereit für den Kampf... oder ein Bier.|r\n\n"..
+"|cffff0000Linksklick zum Erstellen|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
+
+MultiBot.tips.creator.genderfemale = 
+"Erstellt eine weibliche Begleiterin.\n|cffffffff"..
+"Anmutig, tödlich und niemals zu unterschätzen.|r\n\n"..
+"|cffff0000Linksklick zum Erstellen|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
+
+MultiBot.tips.creator.genderrandom = 
+"Erstellt einen Bot mit zufälligem Geschlecht.\n|cffffffff"..
+"Das Schicksal wird entscheiden!|r\n\n"..
+"|cffff0000Linksklick zum Erstellen|r\n"..
+"|cff999999(Ausführungsreihenfolge: System)|r";
 
 MultiBot.tips.creator.inspect =
 "Ziel betrachten\n|cffffffff"..
