@@ -936,9 +936,18 @@ MultiBot:SetScript("OnEvent", function()
 		end
 		
 		if(MultiBot.isInside(arg1, "Hello", "你好") and tButton == nil) then
-			local tUnit = MultiBot.toUnit(arg2)
-			local tLocClass, tClass = UnitClass(tUnit)
-			local tLevel = UnitLevel(tUnit)
+			-- local tUnit = MultiBot.toUnit(arg2)
+			-- local tLocClass, tClass = UnitClass(tUnit)
+			-- local tLevel = UnitLevel(tUnit)
+			-- Added to avoid error \MultiBotHandler.lua:940: Usage: UnitClass("unit") If toUnit don't found the author (bot still charging, not yet grouped, etc.), it send nil, and this call break.
+            local tUnit = MultiBot.toUnit(arg2)
+            if not (tUnit and UnitExists(tUnit)) then
+               -- Bot is still not in party/raid we stop
+               return
+            end
+
+            local _, tClass = UnitClass(tUnit)
+            local tLevel    = UnitLevel(tUnit)			
 			
 			tButton = MultiBot.addActive(tClass, tLevel, arg2).setDisable()
 			
